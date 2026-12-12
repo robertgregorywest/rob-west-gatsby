@@ -57,7 +57,7 @@ The `KONTENT_PROJECT_ID` in `.env.template` is a placeholder that Kontent return
 | `npm run build` | Production build into `public/`. |
 | `npx gatsby serve` | Serve the production build locally at <http://localhost:9000>. |
 | `npm run clean` | Delete Gatsby's `.cache/` and `public/`. Try this first when a build behaves strangely. |
-| `npm run ci` | Everything CI checks, in order: unit tests, build, `verify:build`, `check`, then the smoke tests. Run it before pushing. |
+| `npm run ci` | Everything CI checks, in order: unit tests, build, `verify:build`, `check`, then the smoke tests. The pre-push hook runs it. |
 | `npm run ci:build` | `npm run ci` without the smoke tests. CI runs this, then the smoke tests against the deploy preview. |
 | `npm run check` | Typecheck, lint and format check in one go. |
 | `npm test` | Unit tests, then the end-to-end smoke tests. Build first (`npm run build`). |
@@ -69,7 +69,7 @@ The `KONTENT_PROJECT_ID` in `.env.template` is a placeholder that Kontent return
 | `npm run format` | Prettier-format the config files and `src/`. |
 | `npm run format:check` | Check formatting without writing changes. |
 
-Type checking and linting don't run inside `develop` or `build`; run `npm run check` (or its parts) separately. A pre-commit hook (husky and lint-staged) runs ESLint and Prettier on staged files, and CI on GitHub Actions runs `npm run ci:build` on every pull request. It then waits for Netlify's deploy preview and runs the smoke tests against it, so they test the site as Netlify serves it.
+Type checking and linting don't run inside `develop` or `build`; run `npm run check` (or its parts) separately. Husky installs two git hooks: pre-commit runs ESLint and Prettier on staged files (lint-staged), and pre-push runs `npm run ci`, so a push that would fail CI stops locally. CI on GitHub Actions runs `npm run ci:build` on every pull request. It then waits for Netlify's deploy preview and runs the smoke tests against it, so they test the site as Netlify serves it.
 
 `src/gatsby-types.d.ts` holds the types generated from the site's GraphQL queries (the `Queries` namespace). Gatsby writes it on `develop` and `build` (`graphqlTypegen` in `gatsby-config.js`), and it's git-ignored.
 
@@ -87,6 +87,7 @@ src/types/          Ambient declarations for Sass, image and untyped modules
 src/assets/         Icons and global Sass
 scripts/copy-env.js Copies .env.template to .env on install
 scripts/verify-build.js Checks public/ has every article, journal and tag page after a build
+scripts/block-hook-bypass.js Claude Code hook that blocks commits and pushes that skip the git hooks
 e2e/                Playwright smoke tests (unit tests live next to the code as *.test.ts(x))
 netlify.toml        Netlify build command, publish directory and build plugins
 plugins/smoke-tests/ Netlify build plugin that runs the smoke tests before each production deploy
