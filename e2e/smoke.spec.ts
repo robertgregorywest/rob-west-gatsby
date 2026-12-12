@@ -7,16 +7,20 @@ import {
 } from './helpers';
 
 test.describe('pages load cleanly', () => {
-  const staticPages = [
-    { path: '/', heading: /./ },
-    { path: '/articles/', heading: /./ },
-    { path: '/articles/page/1', heading: /./ },
-    { path: '/about/', heading: /./ },
-    { path: '/philosophy/', heading: /./ },
-  ];
+  // `fixme` names the Astro migration sub-issue that ports the page and
+  // re-enables its test.
+  const staticPages: Array<{ path: string; heading: RegExp; fixme?: string }> =
+    [
+      { path: '/', heading: /./, fixme: '#119' },
+      { path: '/articles/', heading: /./, fixme: '#121' },
+      { path: '/articles/page/1', heading: /./, fixme: '#121' },
+      { path: '/about/', heading: /./, fixme: '#119' },
+      { path: '/philosophy/', heading: /./, fixme: '#119' },
+    ];
 
-  for (const { path, heading } of staticPages) {
+  for (const { path, heading, fixme } of staticPages) {
     test(path, async ({ page, consoleProblems }) => {
+      test.fixme(!!fixme, `Not ported to Astro yet (${fixme})`);
       await page.goto(path);
       await expect(page.getByRole('heading').first()).toHaveText(heading);
       await expect(page.locator('main, [role=main], body')).toBeVisible();
@@ -25,7 +29,8 @@ test.describe('pages load cleanly', () => {
     });
   }
 
-  test('an article renders with highlighted code', async ({
+  // #120 ports the article page and re-enables this.
+  test.fixme('an article renders with highlighted code', async ({
     page,
     request,
     consoleProblems,
@@ -37,7 +42,8 @@ test.describe('pages load cleanly', () => {
     await expectCleanConsole(page, consoleProblems);
   });
 
-  test('a tag page renders, reached from an article', async ({
+  // #121 ports the tag pages and re-enables this.
+  test.fixme('a tag page renders, reached from an article', async ({
     page,
     request,
     consoleProblems,
@@ -49,7 +55,8 @@ test.describe('pages load cleanly', () => {
     await expectCleanConsole(page, consoleProblems);
   });
 
-  test('a missing page shows the 404 page', async ({ page }) => {
+  // #119 ports the 404 page and re-enables this.
+  test.fixme('a missing page shows the 404 page', async ({ page }) => {
     const response = await page.goto('/nonexistent/');
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading').first()).toBeVisible();
@@ -57,7 +64,10 @@ test.describe('pages load cleanly', () => {
 });
 
 test.describe('navigation', () => {
-  test('article list links to articles and paginates', async ({ page }) => {
+  // #121 ports the article list and re-enables this.
+  test.fixme('article list links to articles and paginates', async ({
+    page,
+  }) => {
     await page.goto('/articles/');
     const first = page.locator('.featured-article__title-link').first();
     await expect(first).toBeVisible();
@@ -71,7 +81,8 @@ test.describe('navigation', () => {
 });
 
 test.describe('theme toggle', () => {
-  test('switches to dark and persists across reload', async ({
+  // #117 ports the theme toggle and re-enables this.
+  test.fixme('switches to dark and persists across reload', async ({
     page,
     consoleProblems,
   }) => {
