@@ -75,6 +75,25 @@ node "$(npm root -g)/@playwright/cli/node_modules/playwright-core/cli.js" instal
 
 When you finish a UI-affecting task, say which pages you checked and what you observed (console clean, behaviour confirmed), and say what you did **not** check, for example if you only tested the production build and not `gatsby develop`. For visual changes, attach a screenshot to the PR (see the skill's PR attachments section).
 
+## Deploy previews
+
+Netlify builds a deploy preview for every PR at `https://deploy-preview-<PR>--rob-west.netlify.app`. Its `netlify/rob-west/deploy-preview` status and the CI `check` job are both required on `main`. A PR isn't done until both pass.
+
+- Watch both with `gh pr checks <PR>`.
+- When the preview is ready, run the browser checks from [Testing UI changes](#testing-ui-changes) against the preview URL, not localhost. The preview is the only place the Netlify build-cache problem described under `gatsby-node.js` shows up.
+- When the preview fails, read the Netlify build log instead of guessing. The Netlify CLI is installed globally and this checkout is linked to the `rob-west` site (`.netlify/state.json`, git-ignored). If `netlify status` says you aren't logged in or linked, ask the user to run `netlify login` and `netlify link` themselves rather than handling a token.
+
+  ```sh
+  SITE=$(node -p 'require("./.netlify/state.json").siteId')
+  netlify api listSiteDeploys --data "{\"site_id\":\"$SITE\",\"per_page\":5}"  # review_id is the PR number
+  netlify api getDeploy --data '{"deploy_id":"<id>"}'                        # state and error_message
+  netlify logs --source deploy --deploy-id <id> --since 1d                    # full build log, failed builds too
+  ```
+
+  In a successful log, `verify:build` prints `articles N/N, journal pages N/N, tag pages N`.
+
+- Auto-merge is enabled. Queue a merge with `gh pr merge <PR> --auto --squash` only when the user asks for it. GitHub then merges once every required check passes.
+
 ## Skills
 
 Project skills live in `.claude/skills/` and are symlinked into `.agents/skills/` so other agents can discover them. Add new skills under `.claude/skills/<name>/` and add a matching symlink:
