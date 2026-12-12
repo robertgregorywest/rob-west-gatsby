@@ -98,6 +98,13 @@ On a PR, the `check` job waits for that preview (`scripts/wait-for-preview.js`) 
 - `main` requires a PR to be up to date with it before merging, and the rules apply to admins too, so nothing reaches `main` without passing. If `gh pr view <PR> --json mergeStateStatus` says `BEHIND`, run `gh pr update-branch <PR>` and wait for the checks again. Never use `gh pr merge --admin`.
 - Auto-merge is enabled. Queue a merge with `gh pr merge <PR> --auto --squash` only when the user asks for it. GitHub then merges once every required check passes.
 
+## Production deploys
+
+Every production build, from a merge to `main` or from publishing in Kontent (a Netlify build hook that bypasses GitHub), runs the smoke tests against the build output through `plugins/smoke-tests/` before deploying. If they fail, the build fails and nothing is published, so the live site keeps serving the previous deploy. Other contexts skip the plugin.
+
+- After a merge, confirm the production deploy went live: `netlify api listSiteDeploys` (newest first, `context` is `production`) should show it `ready`. If it is `error`, read its log as above. A failure there with no matching PR change usually means content published in Kontent broke a page.
+- Don't weaken the plugin, remove it from `netlify.toml` or skip it to get a deploy out. Fix the cause, or ask the user.
+
 ## Skills
 
 Project skills live in `.claude/skills/` and are symlinked into `.agents/skills/` so other agents can discover them. Add new skills under `.claude/skills/<name>/` and add a matching symlink:
