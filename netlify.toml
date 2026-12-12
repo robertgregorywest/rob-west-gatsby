@@ -7,3 +7,9 @@
   # or tag pages, which otherwise still "succeeds" (see AGENTS.md).
   command = "npm run build && npm run verify:build"
   publish = "public"
+
+# Runs the smoke tests against the build output before every production
+# deploy, including deploys triggered from Kontent, and fails the build (so
+# nothing is published) if they fail. See plugins/smoke-tests/index.js.
+[[plugins]]
+  package = "/plugins/smoke-tests"
