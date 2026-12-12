@@ -57,17 +57,19 @@ The `KONTENT_PROJECT_ID` in `.env.template` is a placeholder that Kontent return
 | `npm run build` | Production build into `public/`. |
 | `npx gatsby serve` | Serve the production build locally at <http://localhost:9000>. |
 | `npm run clean` | Delete Gatsby's `.cache/` and `public/`. Try this first when a build behaves strangely. |
-| `npm run check` | Typecheck, lint and format check in one go. CI runs the same command. |
+| `npm run ci` | Everything CI checks, in order: unit tests, build, `verify:build`, `check`, then the smoke tests. Run it before pushing. |
+| `npm run ci:build` | `npm run ci` without the smoke tests. CI runs this, then the smoke tests against the deploy preview. |
+| `npm run check` | Typecheck, lint and format check in one go. |
 | `npm test` | Unit tests, then the end-to-end smoke tests. Build first (`npm run build`). |
 | `npm run test:unit` | Vitest unit tests (`src/**/*.test.ts(x)`). No build needed. |
-| `npm run test:e2e` | Playwright smoke tests against the production build, on desktop and mobile viewports. Serves `public/` itself; run `npm run build` first. |
+| `npm run test:e2e` | Playwright smoke tests against the production build, on desktop and mobile viewports. Serves `public/` itself; run `npm run build` first. Set `BASE_URL` to test a deployed site instead, such as a deploy preview. |
 | `npm run verify:build` | After a build, check `public/` has every article, journal and tag page Kontent calls for. |
 | `npm run typecheck` | Type-check the project with `tsc --noEmit`. Needs `src/gatsby-types.d.ts`, so run `develop` or `build` once on a fresh checkout. |
 | `npm run lint` | ESLint (flat config in `eslint.config.js`) over all `.js`, `.ts` and `.tsx` files. |
 | `npm run format` | Prettier-format the config files and `src/`. |
 | `npm run format:check` | Check formatting without writing changes. |
 
-Type checking and linting don't run inside `develop` or `build`; run `npm run check` (or its parts) separately. A pre-commit hook (husky and lint-staged) runs ESLint and Prettier on staged files, and CI on GitHub Actions runs the build, `verify:build`, `check`, the unit tests and the smoke tests on every pull request.
+Type checking and linting don't run inside `develop` or `build`; run `npm run check` (or its parts) separately. A pre-commit hook (husky and lint-staged) runs ESLint and Prettier on staged files, and CI on GitHub Actions runs `npm run ci:build` on every pull request. It then waits for Netlify's deploy preview and runs the smoke tests against it, so they test the site as Netlify serves it.
 
 `src/gatsby-types.d.ts` holds the types generated from the site's GraphQL queries (the `Queries` namespace). Gatsby writes it on `develop` and `build` (`graphqlTypegen` in `gatsby-config.js`), and it's git-ignored.
 
