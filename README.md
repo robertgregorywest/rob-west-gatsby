@@ -80,7 +80,7 @@ gatsby-ssr.tsx      Injects the theme script before the body to avoid a flash of
 src/pages/          Static pages (home, about, philosophy, 404)
 src/templates/      Article, article list ("journal") and tag page templates
 src/components/     React components, most with a co-located style.scss
-src/tools/          Helpers for parsing Kontent article data and rich text
+src/lib/            Kontent data layer (kontent.ts: the only route to Kontent), article and pagination helpers
 src/types/          Ambient declarations for Sass, image and untyped modules
 src/assets/         Icons and global Sass
 scripts/copy-env.js Copies .env.template to .env on install
