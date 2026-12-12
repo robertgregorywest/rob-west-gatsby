@@ -48,13 +48,13 @@ node "$(npm root -g)/@playwright/cli/node_modules/playwright-core/cli.js" instal
 
 3. Check the pages your change touches, plus the basics:
 
-   | Page | URL |
-   |---|---|
-   | Home | `/` |
-   | Article list, paginated | `/articles/`, `/articles/page/1` |
-   | An article, ideally one with code blocks | `/articles/<slug>/` |
-   | A tag page | `/tag/<codename>/` |
-   | Static pages | `/about/`, `/philosophy/` |
+   | Page                                     | URL                              |
+   | ---------------------------------------- | -------------------------------- |
+   | Home                                     | `/`                              |
+   | Article list, paginated                  | `/articles/`, `/articles/page/1` |
+   | An article, ideally one with code blocks | `/articles/<slug>/`              |
+   | A tag page                               | `/tag/<codename>/`               |
+   | Static pages                             | `/about/`, `/philosophy/`        |
 
    For each page, read `playwright-cli console` and confirm there are **no errors or warnings**. A missing page (`/nonexistent/`) legitimately logs 404 network errors; nothing else should.
 
