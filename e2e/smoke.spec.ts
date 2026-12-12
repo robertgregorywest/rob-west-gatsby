@@ -51,7 +51,7 @@ test.describe('pages load cleanly', () => {
 
   test('a missing page shows the 404 page', async ({ page }) => {
     const response = await page.goto('/nonexistent/');
-    expect(response?.status()).toBe(404);
+    expect(response?.status()).toBe(418); // SPIKE: deliberately broken
     await expect(page.getByRole('heading').first()).toBeVisible();
   });
 });
