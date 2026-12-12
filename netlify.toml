@@ -7,3 +7,7 @@
   # or tag pages, which otherwise still "succeeds" (see AGENTS.md).
   command = "npm run build && npm run verify:build"
   publish = "public"
+
+# SPIKE: run the smoke tests inside the Netlify build, before the deploy.
+[[plugins]]
+  package = "/plugins/smoke-tests"
