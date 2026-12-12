@@ -1,0 +1,3 @@
+# The same checks as the CI `check` job, so a push that would fail CI stops
+# here instead (see AGENTS.md).
+npm run ci
