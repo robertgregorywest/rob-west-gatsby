@@ -1,22 +1,33 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { test as base, expect, type Page } from '@playwright/test';
+import {
+  test as base,
+  expect,
+  type APIRequestContext,
+  type Page,
+} from '@playwright/test';
 
-const articlesDir = path.join(__dirname, '..', 'public', 'articles');
+let articleWithCode: Promise<string> | undefined;
 
-/** Slug of a built article page that contains highlighted code. */
-export const findArticleWithCode = (): string => {
-  const slug = fs
-    .readdirSync(articlesDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name !== 'page')
-    .map((entry) => entry.name)
-    .find((name) =>
-      fs
-        .readFileSync(path.join(articlesDir, name, 'index.html'), 'utf8')
-        .includes('<span class="hljs-')
-    );
-  if (!slug) throw new Error('No built article contains a code block');
-  return slug;
+/**
+ * Path of an article page whose server-rendered HTML contains highlighted
+ * code. Found through the site's own sitemap, so it works against the local
+ * build and a deployed site alike. The sitemap lists production URLs, so only
+ * their paths are used.
+ */
+export const findArticleWithCode = (
+  request: APIRequestContext
+): Promise<string> => {
+  articleWithCode ??= (async () => {
+    const sitemap = await (await request.get('/sitemap-0.xml')).text();
+    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .flatMap(([, loc]) => (loc ? [new URL(loc).pathname] : []))
+      .filter((p) => /^\/articles\/(?!page\/)[^/]+\/$/.test(p));
+    for (const p of paths) {
+      const html = await (await request.get(p)).text();
+      if (html.includes('<span class="hljs-')) return p;
+    }
+    throw new Error('No article in the sitemap contains a code block');
+  })();
+  return articleWithCode;
 };
 
 /**

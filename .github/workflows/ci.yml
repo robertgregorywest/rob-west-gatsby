@@ -5,65 +5,84 @@ on:
   push:
     branches: [main]
 
-# The job only reads the repo; upload-artifact uses the runtime token, not
-# GITHUB_TOKEN.
+# The job only reads the repo and the commit statuses Netlify posts;
+# upload-artifact uses the runtime token, not GITHUB_TOKEN.
 permissions:
   contents: read
+  statuses: read
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# The steps below are `npm run ci` (see package.json), split so that pull
+# requests run the smoke tests against Netlify's deploy preview instead of a
+# local server. Keep the two in step: a local `npm run ci` should prove what
+# this job proves.
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-          cache: npm
+
+      # Caches npm's download cache rather than node_modules. When the lockfile
+      # changes (every dependency PR), restore-keys falls back to the newest
+      # cache from main, so npm only downloads what changed instead of all of
+      # it.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-
 
       - run: npm ci
 
-      - name: Unit tests
-        run: npm run test:unit
-
-      # Generates src/gatsby-types.d.ts, which typecheck depends on. Sourcing
-      # needs the real Kontent project (the .env.template demo project 404s).
-      # The project ID is not a secret, so these are repository variables
-      # (Settings > Secrets and variables > Actions > Variables).
+      # Unit tests, build, verify:build, then typecheck, lint and format.
+      # The build generates src/gatsby-types.d.ts, which typecheck depends on.
+      # Sourcing needs the real Kontent project (the .env.template demo project
+      # 404s). The project ID is not a secret, so these are repository
+      # variables (Settings > Secrets and variables > Actions > Variables).
+      # verify:build catches createPages silently producing nothing (see
+      # AGENTS.md).
       #
       # The Playwright browser install doesn't depend on the build, so it runs
       # alongside it. `wait` fails the step if the install failed. There is no
       # `--with-deps`: it spent ~30s on apt and the hosted runner image already
       # has Chromium's libraries. If a runner image change breaks that, the
       # smoke tests fail on a missing shared library; add `--with-deps` back.
-      - name: Build (generates GraphQL types) and install Playwright browser
+      - name: Unit tests, build, verify pages, typecheck, lint and format
         run: |
           npx playwright install chromium &
           install=$!
-          npm run build
+          npm run ci:build
           wait "$install"
         env:
           KONTENT_PROJECT_ID: ${{ vars.KONTENT_PROJECT_ID }}
           KONTENT_LANGUAGE_CODENAMES: ${{ vars.KONTENT_LANGUAGE_CODENAMES }}
 
-      # Catches createPages silently producing nothing (see AGENTS.md).
-      - name: Verify built pages
-        run: npm run verify:build
+      # Netlify builds a preview of the pull request's head commit in parallel
+      # with this job and reports it as a commit status. Usually it is ready by
+      # the time this step starts. Fails if the preview fails.
+      - name: Wait for Netlify deploy preview
+        id: preview
+        if: github.event_name == 'pull_request'
+        run: node scripts/wait-for-preview.js
         env:
-          KONTENT_PROJECT_ID: ${{ vars.KONTENT_PROJECT_ID }}
-          KONTENT_LANGUAGE_CODENAMES: ${{ vars.KONTENT_LANGUAGE_CODENAMES }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
 
-      - name: Typecheck, lint and format
-        run: npm run check
-
-      # Serves the production build from the step above.
+      # Pull requests: against the deploy preview, so headers, redirects and
+      # Netlify's own build are what gets tested. Pushes to main: against the
+      # local build from the step above (BASE_URL is empty).
       - name: Smoke tests
         run: npm run test:e2e
+        env:
+          BASE_URL: ${{ steps.preview.outputs.url }}
 
       - uses: actions/upload-artifact@v4
         if: failure()

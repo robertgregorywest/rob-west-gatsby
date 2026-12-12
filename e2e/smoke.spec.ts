@@ -27,9 +27,10 @@ test.describe('pages load cleanly', () => {
 
   test('an article renders with highlighted code', async ({
     page,
+    request,
     consoleProblems,
   }) => {
-    await page.goto(`/articles/${findArticleWithCode()}/`);
+    await page.goto(await findArticleWithCode(request));
     await expect(page.locator('h1').first()).not.toBeEmpty();
     await expect(page.locator('pre code [class*=hljs-]').first()).toBeVisible();
     expect(await brokenImages(page)).toEqual([]);
@@ -38,9 +39,10 @@ test.describe('pages load cleanly', () => {
 
   test('a tag page renders, reached from an article', async ({
     page,
+    request,
     consoleProblems,
   }) => {
-    await page.goto(`/articles/${findArticleWithCode()}/`);
+    await page.goto(await findArticleWithCode(request));
     await page.locator('a[href^="/tag/"]').first().click();
     await expect(page).toHaveURL(/\/tag\//);
     await expect(page.locator('h1, h2').first()).toBeVisible();
