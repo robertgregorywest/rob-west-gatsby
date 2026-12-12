@@ -1,3 +1,12 @@
+/**
+ * Keep this file JavaScript. Gatsby compiles a `gatsby-node.ts` into
+ * `.cache/compiled/`, then on Netlify `gatsby-adapter-netlify` restores its
+ * build cache over `.cache`. The compiled file disappears, `createPages`
+ * silently does nothing, and every article, journal and tag page is missing
+ * while the build still succeeds. Only Netlify shows this, not a local build.
+ * `verify:build`, in the Netlify build command, fails the deploy when it
+ * happens. `gatsby-ssr.tsx` is bundled by webpack and isn't affected.
+ */
 const path = require('path');
 const { paginate } = require('./src/tools/pagination');
 

@@ -88,6 +88,7 @@ src/assets/         Icons and global Sass
 scripts/copy-env.js Copies .env.template to .env on install
 scripts/verify-build.js Checks public/ has every article, journal and tag page after a build
 scripts/block-hook-bypass.js Claude Code hook that blocks commits and pushes that skip the git hooks
+docs/agents/        Browser-check and deploy guides that AGENTS.md links to
 e2e/                Playwright smoke tests (unit tests live next to the code as *.test.ts(x))
 netlify.toml        Netlify build command, publish directory and build plugins
 plugins/smoke-tests/ Netlify build plugin that runs the smoke tests before each production deploy
@@ -102,7 +103,7 @@ Netlify builds and deploys automatically:
 
 Build settings live in [`netlify.toml`](netlify.toml), which overrides the Netlify UI, so changes to them go through a pull request and show up in its deploy preview. Other things to be aware of:
 
-- **Build command:** `npm run build && npm run verify:build`. The second half fails the deploy if the build produced no article, journal or tag pages (see the `gatsby-node.js` note in AGENTS.md), instead of publishing a site without them. Netlify detects npm from `package-lock.json` and installs dependencies first.
+- **Build command:** `npm run build && npm run verify:build`. The second half fails the deploy if the build produced no article, journal or tag pages (see the comment at the top of `gatsby-node.js`), instead of publishing a site without them. Netlify detects npm from `package-lock.json` and installs dependencies first.
 - **Smoke tests before production deploys:** a local build plugin (`plugins/smoke-tests/`) runs the Playwright smoke tests against the build output on every production build, and fails the build if they fail. Nothing is published, so the live site keeps serving the previous deploy. It adds about 25 seconds, with Chromium kept in Netlify's build cache. Deploy previews skip it, because GitHub CI runs the same suite against each preview's live URL.
 - **Node version:** taken from `.node-version`. Without it, Netlify falls back to the version pinned when the site was first built.
 - **Environment variables:** the `KONTENT_*` variables above must be set in the Netlify site settings, because `.env` isn't committed. `verify:build` reads them too.

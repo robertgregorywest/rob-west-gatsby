@@ -1,8 +1,8 @@
 /**
  * Checks that `public/` contains the article, journal and tag pages the
  * Kontent content calls for. If `createPages` in gatsby-node.js silently does
- * nothing (see AGENTS.md), the build still succeeds but those pages are
- * missing. The expected article count comes straight from the Kontent Delivery
+ * nothing (see the comment at the top of that file), the build still succeeds
+ * but those pages are missing. The expected article count comes straight from the Kontent Delivery
  * API, independent of gatsby-node.js.
  *
  * Run after `npm run build`.
