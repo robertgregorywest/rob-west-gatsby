@@ -5,7 +5,8 @@ const port = 9000;
 // BASE_URL points the suite at a deployed site, such as a Netlify deploy
 // preview. Without it, the suite serves the local production build
 // (`npm run build`). Either way it tests a production build, which is what
-// ships: hydration problems only show up there, not in `astro dev`.
+// ships: bundled client scripts only run as they will in production there,
+// not in `astro dev`.
 // An empty BASE_URL (as CI passes on pushes to main) counts as unset.
 const rawBaseURL = process.env.BASE_URL;
 const baseURL = rawBaseURL ? rawBaseURL.replace(/\/$/, '') : undefined;

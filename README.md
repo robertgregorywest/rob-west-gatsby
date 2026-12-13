@@ -1,17 +1,17 @@
 # Rob West's Personal Website
 
-[Personal website](https://robwest.info) built using Kontent and Gatsby.
+[Personal website](https://robwest.info) built using Kontent and Astro.
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/e45b41a6-9bf1-4096-814f-c5904995bb8c/deploy-status)](https://app.netlify.com/sites/rob-west/deploys)
 
-- **Framework:** [Gatsby 5](https://www.gatsbyjs.com/) with React 19, TypeScript and Sass
-- **Content:** [Kontent.ai](https://kontent.ai/) headless CMS, via `@kontent-ai/gatsby-source`
+- **Framework:** [Astro](https://astro.build/) with TypeScript and Sass. No UI framework: components are `.astro` files, and client-side behaviour (theme toggle, image fade-in) is plain TypeScript in `<script>` tags. Astro's client router (`<ClientRouter />`) handles navigation between pages.
+- **Content:** [Kontent.ai](https://kontent.ai/) headless CMS, fetched at build time with `@kontent-ai/delivery-sdk`
 - **Hosting:** [Netlify](https://app.netlify.com/sites/rob-west), deployed from `main`
 - **Package manager:** npm (the project moved off Yarn Classic in 2026; don't reintroduce a `yarn.lock`)
 
 ## Prerequisites
 
-- **Node 24 (LTS).** The version is pinned in [`.node-version`](.node-version), which Netlify also reads. Gatsby 5.16 declares support for Node `<26`, so newer versions print engine warnings.
+- **Node 24 (LTS).** The version is pinned in [`.node-version`](.node-version), which Netlify also reads. Astro needs Node 22.12 or later (even-numbered releases only).
 - **npm 11**, which ships with Node 24.
 
 The easiest way to get the right Node version is [fnm](https://github.com/Schniz/fnm):
@@ -32,7 +32,7 @@ npm ci
 npm run develop
 ```
 
-The site runs at <http://localhost:8000>, with the GraphiQL explorer at <http://localhost:8000/___graphql>.
+The site runs at <http://localhost:4321>.
 
 `npm ci` installs exactly what's in `package-lock.json`. Use `npm install <package>` only when adding or changing dependencies.
 
@@ -43,8 +43,8 @@ Installing runs the `prepare` script, which copies `.env.template` to `.env` if 
 | Variable | Purpose |
 |---|---|
 | `KONTENT_PROJECT_ID` | Kontent.ai project (environment) ID. |
-| `KONTENT_LANGUAGE_CODENAMES` | Comma-separated language codenames to source. |
-| `KONTENT_PREVIEW_ENABLED` | `true` to source unpublished content from the Preview API. |
+| `KONTENT_LANGUAGE_CODENAMES` | Comma-separated language codenames. The site uses the first. |
+| `KONTENT_PREVIEW_ENABLED` | `true` to fetch unpublished content from the Preview API. |
 | `KONTENT_PREVIEW_KEY` | Preview API key. Required when preview is enabled; never commit it. |
 
 The `KONTENT_PROJECT_ID` in `.env.template` is a placeholder that Kontent returns a 404 for, so set `KONTENT_PROJECT_ID` and `KONTENT_LANGUAGE_CODENAMES` in `.env` to the site's real values before building. Only add the preview variables to preview drafts.
@@ -74,23 +74,27 @@ Type checking and linting don't run inside `develop` or `build`; run `npm run ch
 ## Project structure
 
 ```
-gatsby-config.js    Plugins, Kontent source, Sass/PostCSS setup, site metadata
-gatsby-node.js      Creates article, paginated article list and tag pages from Kontent data
-gatsby-ssr.tsx      Injects the theme script before the body to avoid a flash of the wrong theme
-src/pages/          Static pages (home, about, philosophy, 404)
-src/templates/      Article, article list ("journal") and tag page templates
-src/components/     React components, most with a co-located style.scss
-src/lib/            Kontent data layer (kontent.ts: the only route to Kontent), article and pagination helpers
-src/types/          Ambient declarations for Sass, image and untyped modules
+astro.config.mjs    Site URL, trailing slashes, prefetching, sitemap and the KONTENT_* env schema
+src/pages/          Routes: home, about, philosophy, 404, articles/[slug], articles/[...page]
+                    (the paginated journal) and tag/[tag]/[...page]
+src/layouts/        Base.astro: <head>, SEO tags, theme script, Google Analytics, <ClientRouter />
+src/components/     Astro components, most with a co-located style.scss and any client script
+src/lib/            Kontent data layer (kontent.ts: the only route to Kontent), rich text to
+                    HTML (richText.ts), Kontent image URLs, article and pagination helpers
+src/types/          Ambient declarations
 src/assets/         Icons and global Sass
+public/             Files served as they are: robots.txt, manifest.webmanifest, icons
+postcss.config.cjs  PostCSS plugins (lost grid, px to rem)
 scripts/copy-env.js Copies .env.template to .env on install
 scripts/verify-build.js Checks dist/ has every article, journal and tag page after a build
 scripts/block-hook-bypass.js Claude Code hook that blocks commits and pushes that skip the git hooks
 docs/agents/        Browser-check and deploy guides that AGENTS.md links to
-e2e/                Playwright smoke tests (unit tests live next to the code as *.test.ts(x))
+e2e/                Playwright smoke tests (unit tests live next to the code as *.test.ts)
 netlify.toml        Netlify build command, publish directory and build plugins
 plugins/smoke-tests/ Netlify build plugin that runs the smoke tests before each production deploy
 ```
+
+URLs end in a slash (`trailingSlash: 'always'`), as they did on the Gatsby site. Journal pages are zero-based: `/articles/page/1/` is the second page.
 
 ## Deployment
 
@@ -112,8 +116,7 @@ Publishing content in Kontent.ai triggers a production build through a Netlify b
 
 ## Dependency notes
 
-- **Security pins.** The `overrides` block in `package.json` forces transitive dependencies to patched versions that Gatsby hasn't picked up yet. Nested entries (for example `"postcss-modules-scope": { "postcss-selector-parser": ... }`) only apply beneath that package. When Gatsby updates a dependency past a pin, remove the pin.
+- **Security pins.** The `overrides` block in `package.json` forces transitive dependencies to patched versions. When the packages that pull them in move past a pin, remove it.
 - **Checking pins.** After changing overrides, run `npm ls <package>` to confirm the resolved versions, then `npm audit`. `npm ls` can print spurious `invalid` warnings for versions that satisfy their range; that's a known npm quirk when overrides are in use.
-- **Install scripts.** npm 11 blocks dependency install scripts by default. `allowScripts` in `package.json` records them as denied: the native modules (`lmdb`, `msgpackr-extract`, `@parcel/watcher`) use prebuilt binaries, and the rest only print banners or warm caches. If a newly added package needs its install script, run `npm install-scripts approve <package>`.
-- **ESLint 9.** ESLint is held at 9 because `eslint-plugin-jsx-a11y` doesn't yet declare support for ESLint 10. Gatsby bundles its own older ESLint for its internal use, which is separate from the one used by `npm run lint`.
-- **Accepted alerts.** Dependabot alerts for `file-type` and `@parcel/reporter-dev-server` are dismissed. Gatsby 5 can't take the fixed versions, and neither vulnerable path is used when building a static site.
+- **Install scripts.** npm 11 blocks dependency install scripts by default. `allowScripts` in `package.json` records the ones denied. If a newly added package needs its install script, run `npm install-scripts approve <package>`.
+- **ESLint 9.** ESLint is held at 9 because `eslint-plugin-jsx-a11y` (used through `eslint-plugin-astro`) doesn't yet declare support for ESLint 10.

@@ -83,7 +83,7 @@ export const test = base.extend<{
 
 export { expect };
 
-/** Waits for hydration, then asserts nothing was logged to the console. */
+/** Waits for the page to settle, then asserts nothing was logged to the console. */
 export const expectCleanConsole = async (page: Page, problems: string[]) => {
   await page.waitForLoadState('networkidle');
   expect(problems).toEqual([]);

@@ -7,7 +7,7 @@ import { formatArticleDate } from '../../lib/articles';
 import { getArticle, getArticles } from '../../lib/kontent';
 
 // One page per article at /articles/<slug>/. Articles without a slug have no
-// URL, as in gatsby-node.js on main. A failed Kontent fetch throws here and
+// URL, as on the Gatsby site. A failed Kontent fetch throws here and
 // fails the build.
 export const getStaticPaths = (async () =>
   (await getArticles())
