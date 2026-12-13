@@ -1,12 +1,12 @@
+const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 
 const projectRoot = path.resolve(__dirname, '..');
 
-require('dotenv').config({
-  path: path.join(projectRoot, '.env'),
-  quiet: true,
-});
+// Variables already in the environment take precedence over .env.
+const envFile = path.join(projectRoot, '.env');
+if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 
 for (const name of ['KONTENT_API_KEY', 'KONTENT_ENVIRONMENT_ID']) {
   if (!process.env[name]) {

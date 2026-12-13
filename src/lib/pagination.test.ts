@@ -1,53 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalUrl, listingPages, pageTitle, paginate } from './pagination';
+import { listingPages, pagePath, pageTitle } from './pagination';
 
-describe('paginate', () => {
-  it('creates no pages for no items', () => {
-    expect(paginate('/articles', 0, 8)).toEqual([]);
+describe('pagePath', () => {
+  it('puts page 0 at the base path, with a trailing slash', () => {
+    expect(pagePath('/articles', 0)).toBe('/articles/');
   });
 
-  it('puts page 0 at the base path and later pages under /page/N', () => {
-    expect(paginate('/articles', 17, 8).map((page) => page.path)).toEqual([
-      '/articles',
-      '/articles/page/1',
-      '/articles/page/2',
-    ]);
-  });
-
-  it('gives each page its window, neighbours and edge flags', () => {
-    const [first, middle, last] = paginate('/tag/ai', 17, 8);
-    expect(first?.context).toEqual({
-      basePath: '/tag/ai',
-      currentPage: 0,
-      limit: 8,
-      skip: 0,
-      prevPagePath: '/tag/ai',
-      nextPagePath: '/tag/ai/page/1',
-      hasPrevPage: false,
-      hasNextPage: true,
-    });
-    expect(middle?.context).toMatchObject({
-      skip: 8,
-      prevPagePath: '/tag/ai',
-      nextPagePath: '/tag/ai/page/2',
-      hasPrevPage: true,
-      hasNextPage: true,
-    });
-    expect(last?.context).toMatchObject({
-      skip: 16,
-      prevPagePath: '/tag/ai/page/1',
-      hasPrevPage: true,
-      hasNextPage: false,
-    });
-  });
-
-  it('has a single page with no neighbours when everything fits', () => {
-    const [only, ...rest] = paginate('/articles', 8, 8);
-    expect(rest).toEqual([]);
-    expect(only?.context).toMatchObject({
-      hasPrevPage: false,
-      hasNextPage: false,
-    });
+  it('puts later pages under /page/N', () => {
+    expect(pagePath('/tag/ai', 2)).toBe('/tag/ai/page/2/');
   });
 });
 
@@ -61,43 +21,62 @@ describe('pageTitle', () => {
   });
 });
 
-describe('canonicalUrl', () => {
-  it('ends with a slash and tolerates a trailing slash on the site URL', () => {
-    expect(canonicalUrl('https://robwest.info/', '/articles', 0)).toBe(
-      'https://robwest.info/articles/'
-    );
-  });
-
-  it('includes the page number after page 0', () => {
-    expect(canonicalUrl('https://robwest.info', '/tag/ai', 2)).toBe(
-      'https://robwest.info/tag/ai/page/2/'
-    );
-  });
-
-  it('copes with a missing site URL', () => {
-    expect(canonicalUrl(null, '/articles', 0)).toBe('/articles/');
-  });
-});
-
 describe('listingPages', () => {
-  const items = Array.from({ length: 10 }, (_, i) => i);
+  const items = Array.from({ length: 17 }, (_, i) => i);
 
-  it('gives each page its rest param, context and slice of items', () => {
+  it('creates no pages for no items', () => {
+    expect(listingPages('/articles', [])).toEqual([]);
+  });
+
+  it('gives each page its rest param and slice of items', () => {
     const pages = listingPages('/articles', items, 8);
-    expect(pages.map(({ page }) => page)).toEqual([undefined, 'page/1']);
+    expect(pages.map(({ page }) => page)).toEqual([
+      undefined,
+      'page/1',
+      'page/2',
+    ]);
     expect(pages.map(({ items }) => items)).toEqual([
       [0, 1, 2, 3, 4, 5, 6, 7],
-      [8, 9],
+      [8, 9, 10, 11, 12, 13, 14, 15],
+      [16],
     ]);
-    expect(pages[1]?.context).toMatchObject({
-      basePath: '/articles',
-      currentPage: 1,
-      hasPrevPage: true,
-      hasNextPage: false,
+  });
+
+  it('gives each page its path and neighbours', () => {
+    expect(
+      listingPages('/tag/ai', items, 8).map(({ context }) => context)
+    ).toEqual([
+      {
+        currentPage: 0,
+        path: '/tag/ai/',
+        prevPath: undefined,
+        nextPath: '/tag/ai/page/1/',
+      },
+      {
+        currentPage: 1,
+        path: '/tag/ai/page/1/',
+        prevPath: '/tag/ai/',
+        nextPath: '/tag/ai/page/2/',
+      },
+      {
+        currentPage: 2,
+        path: '/tag/ai/page/2/',
+        prevPath: '/tag/ai/page/1/',
+        nextPath: undefined,
+      },
+    ]);
+  });
+
+  it('has a single page with no neighbours when everything fits', () => {
+    const [only, ...rest] = listingPages('/articles', items.slice(0, 8), 8);
+    expect(rest).toEqual([]);
+    expect(only?.context).toMatchObject({
+      prevPath: undefined,
+      nextPath: undefined,
     });
   });
 
   it('defaults to 8 items a page', () => {
-    expect(listingPages('/tag/ai', items)).toHaveLength(2);
+    expect(listingPages('/tag/ai', items)).toHaveLength(3);
   });
 });

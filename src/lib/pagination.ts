@@ -1,80 +1,54 @@
 /**
- * Numbering scheme for paginated listings (journal, tags): which pages exist,
- * where they live, and how each one is titled and canonicalised. Page numbers
- * are zero-based; page 0 lives at `basePath`.
+ * Numbering scheme for paginated listings (journal, tags): which pages exist
+ * and where they live. Page numbers are zero-based; page 0 lives at
+ * `basePath`.
  */
 
 /** Articles per listing page. scripts/verify-build.js keeps its own copy. */
 export const ARTICLES_PER_PAGE = 8;
 
 export type PageContext = {
-  basePath: string;
   currentPage: number;
-  limit: number;
-  skip: number;
-  prevPagePath: string;
-  nextPagePath: string;
-  hasPrevPage: boolean;
-  hasNextPage: boolean;
+  /** This page's path, e.g. `/articles/page/1/`. */
+  path: string;
+  /** The neighbouring pages' paths, if there are any. */
+  prevPath: string | undefined;
+  nextPath: string | undefined;
 };
 
-const pagePath = (basePath: string, page: number) =>
-  page === 0 ? basePath : `${basePath}/page/${page}`;
-
-/**
- * One entry per page needed to list `totalCount` items.
- *
- * @param basePath e.g. `/articles` or `/tag/dotnet`
- */
-export const paginate = (
-  basePath: string,
-  totalCount: number,
-  perPage: number
-): Array<{ path: string; context: PageContext }> => {
-  const numPages = Math.ceil(totalCount / perPage);
-  return Array.from({ length: numPages }, (_, i) => {
-    return {
-      path: pagePath(basePath, i),
-      context: {
-        basePath,
-        currentPage: i,
-        limit: perPage,
-        skip: i * perPage,
-        prevPagePath: pagePath(basePath, Math.max(i - 1, 0)),
-        nextPagePath: pagePath(basePath, i + 1),
-        hasPrevPage: i !== 0,
-        hasNextPage: i !== numPages - 1,
-      },
-    };
-  });
-};
+/** `/articles/` for page 0, `/articles/page/<n>/` after. */
+export const pagePath = (basePath: string, page: number) =>
+  page === 0 ? `${basePath}/` : `${basePath}/page/${page}/`;
 
 /**
  * The pages of a listing, for `getStaticPaths` on a `[...page]` route: each
  * page's rest param (`undefined` for page 0, `page/<n>` after), its context
  * and its slice of `items`. Astro's own `paginate()` numbers pages from 1;
  * the site's URLs number them from 0.
+ *
+ * @param basePath e.g. `/articles` or `/tag/dotnet`
  */
 export const listingPages = <T>(
   basePath: string,
   items: readonly T[],
   perPage = ARTICLES_PER_PAGE
-) =>
-  paginate(basePath, items.length, perPage).map(({ path, context }) => {
+) => {
+  const numPages = Math.ceil(items.length / perPage);
+  return Array.from({ length: numPages }, (_, i) => {
+    const context: PageContext = {
+      currentPage: i,
+      path: pagePath(basePath, i),
+      prevPath: i > 0 ? pagePath(basePath, i - 1) : undefined,
+      nextPath: i < numPages - 1 ? pagePath(basePath, i + 1) : undefined,
+    };
     return {
-      page:
-        context.currentPage === 0 ? undefined : path.slice(basePath.length + 1),
+      page: i === 0 ? undefined : `page/${i}`,
       context,
-      items: items.slice(context.skip, context.skip + context.limit),
+      items: items.slice(i * perPage, (i + 1) * perPage),
     };
   });
+};
 
 /** "Journal" on page 0, "Journal - Page 2" on the page after. */
 export const pageTitle = (title: string, currentPage: number) =>
   currentPage > 0 ? `${title} - Page ${currentPage + 1}` : title;
-
-export const canonicalUrl = (
-  siteUrl: string | null | undefined,
-  basePath: string,
-  currentPage: number
-) => `${(siteUrl ?? '').replace(/\/$/, '')}${pagePath(basePath, currentPage)}/`;

@@ -1,25 +1,22 @@
 ---
 import type { PageContext } from '../../lib/pagination';
 
-type Props = Pick<
-  PageContext,
-  'prevPagePath' | 'nextPagePath' | 'hasPrevPage' | 'hasNextPage'
->;
+type Props = Pick<PageContext, 'prevPath' | 'nextPath'>;
 
-const { prevPagePath, nextPagePath, hasPrevPage, hasNextPage } = Astro.props;
+const { prevPath, nextPath } = Astro.props;
 ---
 
 <div class="pagination">
   <div class="pagination__prev">
-    {hasPrevPage && (
-      <a rel="prev" href={`${prevPagePath}/`}>
+    {prevPath && (
+      <a rel="prev" href={prevPath}>
         ← PREV
       </a>
     )}
   </div>
   <div class="pagination__next">
-    {hasNextPage && (
-      <a rel="next" href={`${nextPagePath}/`}>
+    {nextPath && (
+      <a rel="next" href={nextPath}>
         → NEXT
       </a>
     )}

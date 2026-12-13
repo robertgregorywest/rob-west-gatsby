@@ -2,10 +2,11 @@
  * Design tokens. Colours follow shadcn/ui's naming (background, foreground,
  * primary), so components from it would pick up the theme.
  *
- * The theme class goes on <body> (the script in Base.astro puts it there), so
- * the colours are set on body rather than :root. A body without a theme class
- * means the script didn't run (JavaScript is off), so the system preference
- * picks the theme.
+ * Each colour gives its light and dark value with light-dark(), which picks
+ * one by the element's color-scheme. The theme class goes on <body> (the
+ * script in Base.astro puts it there) and fixes the scheme. A body without a
+ * theme class means the script didn't run (JavaScript is off), so the system
+ * preference picks it.
  */
 
 :root {
@@ -22,33 +23,24 @@
 }
 
 body {
-  --background: #fafafa;
-  --foreground: #222;
+  color-scheme: light dark;
+  --background: light-dark(#fafafa, hsl(230 25% 18%));
+  --foreground: light-dark(#222, rgb(203 213 224));
   --primary: rgb(218 7 78);
   --primary-dark: rgb(175 6 63);
   --primary-darker: #900533;
   /* Text on a primary background, in both themes. */
   --primary-foreground: #fafafa;
-  --quote-background: rgb(0 0 0 / 3%);
-  --quote-author: var(--primary-dark);
+  --quote-background: light-dark(rgb(0 0 0 / 3%), rgb(255 255 255 / 5%));
+  --quote-author: light-dark(var(--primary-dark), var(--foreground));
   --code-background: #282c34;
-  --code-foreground: #abb2bf;
+  --code-foreground: light-dark(#abb2bf, var(--foreground));
+}
+
+body.light-theme {
+  color-scheme: light;
 }
 
 body.dark-theme {
-  --background: hsl(230 25% 18%);
-  --foreground: rgb(203 213 224);
-  --quote-background: rgb(255 255 255 / 5%);
-  --quote-author: var(--foreground);
-  --code-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  body:not(.light-theme, .dark-theme) {
-    --background: hsl(230 25% 18%);
-    --foreground: rgb(203 213 224);
-    --quote-background: rgb(255 255 255 / 5%);
-    --quote-author: var(--foreground);
-    --code-foreground: var(--foreground);
-  }
+  color-scheme: dark;
 }
