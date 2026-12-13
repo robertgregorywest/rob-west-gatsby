@@ -4,7 +4,7 @@ dist/
 npm-debug.log
 .eslintcache
 .idea
-rob-west-gatsby.iml
+rob-west-info.iml
 .DS_Store
 .env
 # Local Netlify folder
