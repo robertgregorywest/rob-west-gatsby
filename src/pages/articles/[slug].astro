@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ArticleTags from '../../components/ArticleTags/ArticleTags.astro';
+import RichText from '../../components/RichText/RichText.astro';
+import { formatArticleDate } from '../../lib/articles';
+import { getArticle, getArticles } from '../../lib/kontent';
+
+// One page per article at /articles/<slug>/. Articles without a slug have no
+// URL, as in gatsby-node.js on main. A failed Kontent fetch throws here and
+// fails the build.
+export const getStaticPaths = (async () =>
+  (await getArticles())
+    .filter(({ slug }) => slug)
+    .map(({ slug }) => {
+      return { params: { slug } };
+    })) satisfies GetStaticPaths;
+
+const article = await getArticle(Astro.params.slug);
+---
+
+<Base title={article.title} description={article.metaDescription}>
+  <h1>{article.title}</h1>
+  {article.published && (
+    <p class="published">Published {formatArticleDate(article.published)}</p>
+  )}
+  <ArticleTags tags={article.tags} />
+  <RichText value={article.body} />
+</Base>
