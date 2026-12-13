@@ -5,7 +5,7 @@ const port = 9000;
 // BASE_URL points the suite at a deployed site, such as a Netlify deploy
 // preview. Without it, the suite serves the local production build
 // (`npm run build`). Either way it tests a production build, which is what
-// ships: hydration problems only show up there, not in `gatsby develop`.
+// ships: hydration problems only show up there, not in `astro dev`.
 // An empty BASE_URL (as CI passes on pushes to main) counts as unset.
 const rawBaseURL = process.env.BASE_URL;
 const baseURL = rawBaseURL ? rawBaseURL.replace(/\/$/, '') : undefined;
@@ -27,7 +27,11 @@ export default defineConfig({
   webServer: baseURL
     ? undefined
     : {
-        command: `npx gatsby serve -p ${port}`,
+        command: `npx astro preview --port ${port}`,
+        // Astro detaches the preview server when it detects an AI agent, and
+        // Playwright then sees its process exit early. Keep it in the
+        // foreground so Playwright owns it and stops it afterwards.
+        env: { ASTRO_PREVIEW_BACKGROUND: '0' },
         url: `http://localhost:${port}`,
         reuseExistingServer: !process.env.CI,
         timeout: 60_000,
