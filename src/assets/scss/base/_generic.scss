@@ -2,7 +2,9 @@
 @use '../mixins';
 
 html {
-  font-size: variables.$typographic-root-font-size;
+  // A percentage. Unitless, it was invalid CSS that browsers ignored, until
+  // Vite's minifier turned it into 100px.
+  font-size: variables.$typographic-root-font-size * 1%;
 }
 
 body {
@@ -19,6 +21,13 @@ body {
   &.dark-theme {
     color: variables.$color-base-dark;
     background-color: variables.$color-background-dark;
+  }
+  // No theme class: JavaScript is off, so follow the system preference.
+  @media (prefers-color-scheme: dark) {
+    &:not(.light-theme):not(.dark-theme) {
+      color: variables.$color-base-dark;
+      background-color: variables.$color-background-dark;
+    }
   }
 }
 
@@ -124,7 +133,7 @@ code {
   border-radius: 3px;
   padding-top: 0.2em;
   padding-bottom: 0.2em;
-  .dark-theme & {
+  @include mixins.dark-theme {
     color: variables.$color-base-dark;
     background-color: #282c34;
   }
@@ -147,7 +156,7 @@ blockquote {
   border-left: 5px solid variables.$color-base;
   background-color: rgba(0, 0, 0, 0.03);
   border-radius: 0 5px 5px 0;
-  .dark-theme & {
+  @include mixins.dark-theme {
     border-left: 5px solid variables.$color-base-dark;
     background-color: rgba(255, 255, 255, 0.05);
   }

@@ -9,7 +9,7 @@
   background-color: rgba(0, 0, 0, 0.03);
   border-radius: 0 5px 5px 0;
 
-  .dark-theme & {
+  @include mixins.dark-theme {
     border-left-color: variables.$color-base-dark;
     background-color: rgba(255, 255, 255, 0.05);
   }
@@ -25,7 +25,7 @@
     font-style: italic;
     white-space: pre-line;
 
-    .dark-theme & {
+    @include mixins.dark-theme {
       border-left: 0;
       background-color: transparent;
     }
@@ -43,7 +43,7 @@
       content: '\2014\00a0';
     }
 
-    .dark-theme & {
+    @include mixins.dark-theme {
       color: variables.$color-base-dark;
     }
   }

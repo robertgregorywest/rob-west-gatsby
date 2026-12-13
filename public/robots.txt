@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://robwest.info/sitemap-index.xml
+Host: https://robwest.info

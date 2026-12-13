@@ -1,0 +1,111 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header/Header.astro';
+import Footer from '../components/Footer/Footer.astro';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '../assets/scss/init.scss';
+
+type Props = {
+  title?: string;
+  description?: string;
+  canonical?: string;
+};
+
+const { title, description, canonical } = Astro.props;
+const defaultTitle = "Rob West's Website";
+const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${defaultTitle} - ${title}` : defaultTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#222" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {iconSizes.map((size) => (
+      <link
+        rel="apple-touch-icon"
+        sizes={`${size}x${size}`}
+        href={`/icons/icon-${size}x${size}.png`}
+      />
+    ))}
+
+    <script is:inline>
+      // The theme: `localStorage.theme`, else the system preference. The
+      // client router swaps in a new <body> on every navigation, so the class
+      // goes back on after each swap as well as on first load (from the
+      // script at the top of <body>). ThemeToggle.astro uses these too.
+      window.siteTheme = {
+        current: function () {
+          var stored = null;
+          try {
+            stored = localStorage.getItem('theme');
+          } catch (e) {
+            // Storage unavailable: use the system preference.
+          }
+          if (stored === 'dark' || stored === 'light') return stored;
+          return matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        },
+        apply: function () {
+          var theme = window.siteTheme.current();
+          document.body.classList.remove('light-theme', 'dark-theme');
+          document.body.classList.add(theme + '-theme');
+        },
+      };
+      document.addEventListener('astro:after-swap', window.siteTheme.apply);
+    </script>
+    <noscript>
+      <style>
+        /* The toggle needs JavaScript; without it the system theme applies. */
+        .toggle {
+          visibility: hidden;
+        }
+      </style>
+    </noscript>
+
+    <!-- Google Analytics. Page views are sent on every astro:page-load, which
+         the client router fires on the first load and after each client-side
+         navigation, so `config` doesn't send one itself. -->
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-C2TQZ48CC3"
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-C2TQZ48CC3', { send_page_view: false });
+      document.addEventListener('astro:page-load', function () {
+        gtag('event', 'page_view', {
+          page_location: location.href,
+          page_title: document.title,
+        });
+      });
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body>
+    <script is:inline>
+      window.siteTheme.apply();
+    </script>
+    <div class="layout">
+      <Header />
+      <div class="container">
+        <slot />
+      </div>
+      <Footer />
+    </div>
+  </body>
+</html>
