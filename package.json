@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "name": "@robertgregorywest/rob-west",
   "description": "Rob West's personal website (robwest.info), built with Astro and the Kontent.ai headless CMS.",
-  "repository": "git+https://github.com/robertgregorywest/rob-west-gatsby",
+  "repository": "git+https://github.com/robertgregorywest/rob-west-info",
   "author": "Rob West <robertgregorywest@gmail.com> (https://github.com/robertgregorywest)",
   "license": "MIT",
   "private": false,
