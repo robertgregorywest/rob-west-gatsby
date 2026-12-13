@@ -1,6 +1,4 @@
 ---
-import './style.scss';
-
 const year = new Date().getFullYear();
 ---
 
@@ -9,3 +7,12 @@ const year = new Date().getFullYear();
   <a href="https://kontent.ai/">Kontent</a> and{' '}
   <a href="https://astro.build/">Astro</a>.
 </footer>
+
+<style>
+  .footer {
+    margin-top: var(--space);
+    padding: calc(var(--space) * 0.5) 0 var(--space);
+    border-top: 1px solid var(--foreground);
+    font-size: 1rem;
+  }
+</style>

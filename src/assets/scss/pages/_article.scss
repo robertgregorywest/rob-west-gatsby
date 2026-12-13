@@ -1,6 +1,0 @@
-@use '../mixins';
-
-.published {
-  @include mixins.margin-top(0);
-  @include mixins.margin-bottom(0);
-}
