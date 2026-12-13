@@ -9,6 +9,10 @@ export default defineConfig({
   // advertise). Netlify redirects the slash-less form to them.
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Prefetch every link as it scrolls into view, as Gatsby did, so the
+  // client router (<ClientRouter /> in src/layouts/Base.astro) has the next
+  // page ready.
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   integrations: [sitemap()],
   // Kontent settings, read by src/lib/kontent.ts. Locally they come from .env;
   // on Netlify and in CI, from the environment.

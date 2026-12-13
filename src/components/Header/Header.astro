@@ -1,0 +1,32 @@
+---
+import ThemeToggle from '../ThemeToggle/ThemeToggle.astro';
+import './style.scss';
+---
+
+<header class="header">
+  <a class="header__title-link" href="/">
+    <h1 class="header__title">Rob West</h1>
+  </a>
+  <nav class="header__nav">
+    <ul class="header__nav-list">
+      <li class="header__nav-list-item">
+        <a class="header__nav-item-link" href="/about/">
+          About
+        </a>
+      </li>
+      <li class="header__nav-list-item">
+        <a class="header__nav-item-link" href="/articles/">
+          Journal
+        </a>
+      </li>
+      <li class="header__nav-list-item">
+        <a class="header__nav-item-link" href="/philosophy/">
+          Philosophy
+        </a>
+      </li>
+      <li class="header__nav-list-item">
+        <ThemeToggle />
+      </li>
+    </ul>
+  </nav>
+</header>

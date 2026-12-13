@@ -1,0 +1,23 @@
+---
+import './style.scss';
+
+// The theme isn't known at build time. The button starts out offering dark
+// mode, as the Gatsby site's did, and the script corrects it on load.
+---
+
+<div class="toggle">
+  <button
+    type="button"
+    class="toggle__button"
+    aria-label="Activate dark mode"
+    title="Activate dark mode"
+  >
+    <div class="toggle__icon-dark"></div>
+  </button>
+</div>
+
+<script>
+  import { setUpThemeToggle } from './themeToggle';
+
+  setUpThemeToggle();
+</script>
