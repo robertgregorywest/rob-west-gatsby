@@ -57,13 +57,13 @@ The `KONTENT_PROJECT_ID` in `.env.template` is a placeholder that Kontent return
 | `npm run build` | Production build into `dist/`. |
 | `npx astro preview --port 9000` | Serve the production build in `dist/` locally at <http://localhost:9000>. When Astro detects an AI agent it runs in the background; stop it with `npx astro preview stop`. |
 | `npm run clean` | Delete `dist/` and Astro's `.astro/`. Try this first when a build behaves strangely. |
-| `npm run ci` | Everything CI checks, in order: unit tests, build, `check`, then the smoke tests. (`verify:build` is out of it until the Astro migration ports the article pages.) The pre-push hook runs it. |
+| `npm run ci` | Everything CI checks, in order: unit tests, build, `verify:build`, `check`, then the smoke tests. The pre-push hook runs it. |
 | `npm run ci:build` | `npm run ci` without the smoke tests. CI runs this, then the smoke tests against the deploy preview. |
 | `npm run check` | Typecheck, lint and format check in one go. |
 | `npm test` | Unit tests, then the end-to-end smoke tests. Build first (`npm run build`). |
 | `npm run test:unit` | Vitest unit tests (`src/**/*.test.ts`). No build needed. |
 | `npm run test:e2e` | Playwright smoke tests against the production build, on desktop and mobile viewports. Serves `dist/` itself (`astro preview`); run `npm run build` first. Set `BASE_URL` to test a deployed site instead, such as a deploy preview. |
-| `npm run verify:build` | After a build, check `public/` has every article, journal and tag page Kontent calls for. |
+| `npm run verify:build` | After a build, check `dist/` has every article, journal and tag page Kontent calls for. |
 | `npm run typecheck` | Type-check `.astro` files with `astro check`, then the rest with `tsc --noEmit`. |
 | `npm run lint` | ESLint (flat config in `eslint.config.js`) over all `.js`, `.ts` and `.astro` files. |
 | `npm run format` | Prettier-format the config files and `src/`. |
@@ -84,7 +84,7 @@ src/lib/            Kontent data layer (kontent.ts: the only route to Kontent), 
 src/types/          Ambient declarations for Sass, image and untyped modules
 src/assets/         Icons and global Sass
 scripts/copy-env.js Copies .env.template to .env on install
-scripts/verify-build.js Checks public/ has every article, journal and tag page after a build
+scripts/verify-build.js Checks dist/ has every article, journal and tag page after a build
 scripts/block-hook-bypass.js Claude Code hook that blocks commits and pushes that skip the git hooks
 docs/agents/        Browser-check and deploy guides that AGENTS.md links to
 e2e/                Playwright smoke tests (unit tests live next to the code as *.test.ts(x))
@@ -101,7 +101,7 @@ Netlify builds and deploys automatically:
 
 Build settings live in [`netlify.toml`](netlify.toml), which overrides the Netlify UI, so changes to them go through a pull request and show up in its deploy preview. Other things to be aware of:
 
-- **Build command:** `npm run build`, publishing `dist/`. (`verify:build` is off until the Astro migration ports the article pages.) Netlify detects npm from `package-lock.json` and installs dependencies first.
+- **Build command:** `npm run build && npm run verify:build`, publishing `dist/`. Netlify detects npm from `package-lock.json` and installs dependencies first.
 - **Smoke tests before production deploys:** a local build plugin (`plugins/smoke-tests/`) runs the Playwright smoke tests against the build output on every production build, and fails the build if they fail. Nothing is published, so the live site keeps serving the previous deploy. It adds about 25 seconds, with Chromium kept in Netlify's build cache. Deploy previews skip it, because GitHub CI runs the same suite against each preview's live URL.
 - **Node version:** taken from `.node-version`. Without it, Netlify falls back to the version pinned when the site was first built.
 - **Environment variables:** the `KONTENT_*` variables above must be set in the Netlify site settings, because `.env` isn't committed. `verify:build` reads them too.

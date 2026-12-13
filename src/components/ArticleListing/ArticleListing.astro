@@ -1,0 +1,24 @@
+---
+import type { Article } from '../../lib/kontent';
+import type { PageContext } from '../../lib/pagination';
+import ArticleSummary from '../ArticleSummary/ArticleSummary.astro';
+import Pagination from '../Pagination/Pagination.astro';
+import TagListing from '../TagListing/TagListing.astro';
+
+// One page of a paginated article list, with the tags sidebar: the body of
+// the journal and tag pages.
+type Props = { heading: string; articles: Article[]; context: PageContext };
+
+const { heading, articles, context } = Astro.props;
+---
+
+<div class="content">
+  <h1>{heading}</h1>
+  {articles.map((article) => (
+    <ArticleSummary article={article} />
+  ))}
+  <Pagination {...context} />
+</div>
+<div class="sidebar">
+  <TagListing />
+</div>

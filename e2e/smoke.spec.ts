@@ -8,20 +8,18 @@ import {
 } from './helpers';
 
 test.describe('pages load cleanly', () => {
-  // `fixme` names the Astro migration sub-issue that ports the page and
-  // re-enables its test.
-  const staticPages: Array<{ path: string; heading: RegExp; fixme?: string }> =
-    [
-      { path: '/', heading: /./ },
-      { path: '/articles/', heading: /./, fixme: '#121' },
-      { path: '/articles/page/1', heading: /./, fixme: '#121' },
-      { path: '/about/', heading: /./ },
-      { path: '/philosophy/', heading: /./ },
-    ];
+  const staticPages = [
+    { path: '/', heading: /./ },
+    { path: '/articles/', heading: /./ },
+    // With a trailing slash, as the site links it: `astro preview` 404s the
+    // slash-less form, which Netlify redirects.
+    { path: '/articles/page/1/', heading: /./ },
+    { path: '/about/', heading: /./ },
+    { path: '/philosophy/', heading: /./ },
+  ];
 
-  for (const { path, heading, fixme } of staticPages) {
+  for (const { path, heading } of staticPages) {
     test(path, async ({ page, consoleProblems }) => {
-      test.fixme(!!fixme, `Not ported to Astro yet (${fixme})`);
       await page.goto(path);
       await expect(page.getByRole('heading').first()).toHaveText(heading);
       await expect(page.locator('main, [role=main], body')).toBeVisible();
@@ -42,8 +40,7 @@ test.describe('pages load cleanly', () => {
     await expectCleanConsole(page, consoleProblems);
   });
 
-  // #121 ports the tag pages and re-enables this.
-  test.fixme('a tag page renders, reached from an article', async ({
+  test('a tag page renders, reached from an article', async ({
     page,
     request,
     consoleProblems,
@@ -63,10 +60,7 @@ test.describe('pages load cleanly', () => {
 });
 
 test.describe('navigation', () => {
-  // #121 ports the article list and re-enables this.
-  test.fixme('article list links to articles and paginates', async ({
-    page,
-  }) => {
+  test('article list links to articles and paginates', async ({ page }) => {
     await page.goto('/articles/');
     const first = page.locator('.featured-article__title-link').first();
     await expect(first).toBeVisible();
