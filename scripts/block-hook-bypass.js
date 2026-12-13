@@ -9,7 +9,7 @@
  * It catches the usual ways of skipping the hooks, not every workaround. The
  * required CI check on `main` is still the real gate.
  */
-const fs = require('fs');
+import fs from 'node:fs';
 
 // Commit messages can mention these flags harmlessly, so heredoc bodies and
 // quoted strings are dropped before looking for them.

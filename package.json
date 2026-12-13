@@ -6,6 +6,7 @@
   "author": "Rob West <robertgregorywest@gmail.com> (https://github.com/robertgregorywest)",
   "license": "MIT",
   "private": false,
+  "type": "module",
   "scripts": {
     "prepare": "node scripts/copy-env.js && husky",
     "develop": "astro dev",

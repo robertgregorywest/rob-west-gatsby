@@ -11,7 +11,7 @@
  *   GITHUB_OUTPUT      optional: in GitHub Actions, the URL is written here as
  *                      `url`, for later steps
  */
-const fs = require('fs');
+import fs from 'node:fs';
 
 const context = 'netlify/rob-west/deploy-preview';
 // Only accept a URL on this site's own Netlify domain.

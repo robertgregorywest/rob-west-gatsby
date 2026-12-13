@@ -7,18 +7,18 @@
  *
  * Run after `npm run build`.
  */
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 // Locally the KONTENT_* settings come from .env; on Netlify and in CI, from
 // the environment, which takes precedence.
-const envFile = path.join(__dirname, '..', '.env');
+const envFile = path.join(import.meta.dirname, '..', '.env');
 if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 
 // Keep in sync with `ARTICLES_PER_PAGE` in src/lib/pagination.ts.
 const POSTS_PER_PAGE = 8;
 
-const distDir = path.join(__dirname, '..', 'dist');
+const distDir = path.join(import.meta.dirname, '..', 'dist');
 const previewEnabled =
   process.env.KONTENT_PREVIEW_ENABLED?.toLowerCase() === 'true';
 
