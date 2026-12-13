@@ -12,14 +12,14 @@ const { prevPagePath, nextPagePath, hasPrevPage, hasNextPage } = Astro.props;
 <div class="pagination">
   <div class="pagination__prev">
     {hasPrevPage && (
-      <a rel="prev" href={`${prevPagePath}/`} class="prevClassName">
+      <a rel="prev" href={`${prevPagePath}/`}>
         ← PREV
       </a>
     )}
   </div>
   <div class="pagination__next">
     {hasNextPage && (
-      <a rel="next" href={`${nextPagePath}/`} class="nextClassName">
+      <a rel="next" href={`${nextPagePath}/`}>
         → NEXT
       </a>
     )}

@@ -43,7 +43,7 @@ export type LinkedBlock =
 
 /**
  * A rich text element: its HTML, with the images, links to other items and
- * embedded items it references by ID or codename. #118 renders it.
+ * embedded items it references by ID or codename. `richText.ts` renders it.
  */
 export type RichText = {
   html: string;

@@ -1,5 +1,5 @@
 {
-  "*.{js,cjs,mjs,ts,astro}": [
+  "*.{js,mjs,ts,astro}": [
     "eslint --fix",
     "prettier --write"
   ],
