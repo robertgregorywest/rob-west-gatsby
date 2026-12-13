@@ -30,8 +30,7 @@ test.describe('pages load cleanly', () => {
     });
   }
 
-  // #120 ports the article page and re-enables this.
-  test.fixme('an article renders with highlighted code', async ({
+  test('an article renders with highlighted code', async ({
     page,
     request,
     consoleProblems,

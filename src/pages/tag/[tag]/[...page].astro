@@ -1,0 +1,24 @@
+---
+// Placeholder so article tag links resolve (and prefetch) before the tag
+// pages are ported. #121 replaces it.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import { getArticles } from '../../../lib/kontent';
+
+export const getStaticPaths = (async () => {
+  const tags = new Map(
+    (await getArticles()).flatMap(({ tags }) =>
+      tags.map(({ codename, name }) => [codename, name] as const)
+    )
+  );
+  return [...tags].map(([tag, name]) => {
+    return { params: { tag, page: undefined }, props: { name } };
+  });
+}) satisfies GetStaticPaths;
+
+const { name } = Astro.props;
+---
+
+<Base title={name}>
+  <h1>{name}</h1>
+</Base>
