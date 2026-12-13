@@ -1,0 +1,23 @@
+---
+import { formatArticleDate } from '../../lib/articles';
+import type { Article } from '../../lib/kontent';
+import ArticleTags from '../ArticleTags/ArticleTags.astro';
+import './style.scss';
+
+type Props = { article: Article };
+
+const { article } = Astro.props;
+---
+
+<div class="featured-article">
+  <h2 class="featured-article__title">
+    <a class="featured-article__title-link" href={`/articles/${article.slug}/`}>
+      {article.title}
+    </a>
+  </h2>
+  <p class="featured-article__date">
+    Published {formatArticleDate(article.published)}
+  </p>
+  <p class="featured-article__summary">{article.summary}</p>
+  <ArticleTags tags={article.tags} />
+</div>

@@ -12,11 +12,11 @@ test.describe('pages load cleanly', () => {
   // re-enables its test.
   const staticPages: Array<{ path: string; heading: RegExp; fixme?: string }> =
     [
-      { path: '/', heading: /./, fixme: '#119' },
+      { path: '/', heading: /./ },
       { path: '/articles/', heading: /./, fixme: '#121' },
       { path: '/articles/page/1', heading: /./, fixme: '#121' },
-      { path: '/about/', heading: /./, fixme: '#119' },
-      { path: '/philosophy/', heading: /./, fixme: '#119' },
+      { path: '/about/', heading: /./ },
+      { path: '/philosophy/', heading: /./ },
     ];
 
   for (const { path, heading, fixme } of staticPages) {
@@ -56,8 +56,7 @@ test.describe('pages load cleanly', () => {
     await expectCleanConsole(page, consoleProblems);
   });
 
-  // #119 ports the 404 page and re-enables this.
-  test.fixme('a missing page shows the 404 page', async ({ page }) => {
+  test('a missing page shows the 404 page', async ({ page }) => {
     const response = await page.goto('/nonexistent/');
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading').first()).toBeVisible();

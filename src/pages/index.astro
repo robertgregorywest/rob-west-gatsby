@@ -1,7 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArticleSummary from '../components/ArticleSummary/ArticleSummary.astro';
+import RichText from '../components/RichText/RichText.astro';
+import { getHome } from '../lib/kontent';
+
+const home = await getHome();
+
+const platforms = [
+  {
+    name: 'LinkedIn',
+    icon: 'linkedin',
+    href: 'http://uk.linkedin.com/in/robertgregorywest',
+  },
+  {
+    name: 'GitHub',
+    icon: 'github',
+    href: 'https://github.com/robertgregorywest',
+  },
+  {
+    name: 'Stack Overflow',
+    icon: 'stackoverflow',
+    href: 'http://stackoverflow.com/users/79419/rob-west',
+  },
+  {
+    name: 'Strava',
+    icon: 'strava',
+    href: 'http://strava.com/athletes/robgwest',
+  },
+];
 ---
 
-<Base>
-  <h1>Rob West</h1>
+<Base description={home.metaDescription}>
+  <div class="bio">
+    <RichText value={home.introduction} />
+  </div>
+  <div class="home-feature-grid">
+    {home.featuredArticles.map((article) => (
+      <div class="home-feature-grid__item">
+        <ArticleSummary article={article} />
+      </div>
+    ))}
+  </div>
+  <div class="home-feature-grid">
+    <div class="home-feature-grid__item">
+      <div class="contact-details">
+        <h2 class="contact-details__title">Contact Details</h2>
+        <p class="contact-details__content">E-mail: rob at robwest.info</p>
+      </div>
+    </div>
+    <div class="home-feature-grid__item">
+      <div class="contact-details">
+        <h2 class="contact-details__title">Other Platforms</h2>
+        {platforms.map(({ name, icon, href }) => (
+          <a href={href} class={`fc-webicon ${icon} large`}>
+            {name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
 </Base>
