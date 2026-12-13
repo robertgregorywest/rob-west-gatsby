@@ -1,0 +1,19 @@
+---
+import { getTagSummaries } from '../../lib/kontent';
+import './style.scss';
+
+// Each topic with its article count and summary, for the listing sidebars.
+const tags = await getTagSummaries();
+---
+
+<div>
+  <h2>Tags</h2>
+  {tags.map((tag) => (
+    <div>
+      <h3>
+        <a href={`/tag/${tag.codename}/`}>{tag.name}</a> ({tag.count})
+      </h3>
+      <p>{tag.summary}</p>
+    </div>
+  ))}
+</div>

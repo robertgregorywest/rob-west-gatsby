@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonicalUrl, pageTitle, paginate } from './pagination';
+import { canonicalUrl, listingPages, pageTitle, paginate } from './pagination';
 
 describe('paginate', () => {
   it('creates no pages for no items', () => {
@@ -76,5 +76,28 @@ describe('canonicalUrl', () => {
 
   it('copes with a missing site URL', () => {
     expect(canonicalUrl(null, '/articles', 0)).toBe('/articles/');
+  });
+});
+
+describe('listingPages', () => {
+  const items = Array.from({ length: 10 }, (_, i) => i);
+
+  it('gives each page its rest param, context and slice of items', () => {
+    const pages = listingPages('/articles', items, 8);
+    expect(pages.map(({ page }) => page)).toEqual([undefined, 'page/1']);
+    expect(pages.map(({ items }) => items)).toEqual([
+      [0, 1, 2, 3, 4, 5, 6, 7],
+      [8, 9],
+    ]);
+    expect(pages[1]?.context).toMatchObject({
+      basePath: '/articles',
+      currentPage: 1,
+      hasPrevPage: true,
+      hasNextPage: false,
+    });
+  });
+
+  it('defaults to 8 items a page', () => {
+    expect(listingPages('/tag/ai', items)).toHaveLength(2);
   });
 });

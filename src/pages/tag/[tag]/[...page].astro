@@ -1,24 +1,55 @@
 ---
-// Placeholder so article tag links resolve (and prefetch) before the tag
-// pages are ported. #121 replaces it.
-import type { GetStaticPaths } from 'astro';
+// A topic's articles, newest first, 8 to a page: /tag/<codename>/ is page 0
+// and /tag/<codename>/page/<n>/ the rest (src/lib/pagination.ts).
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Base from '../../../layouts/Base.astro';
-import { getArticles } from '../../../lib/kontent';
+import ArticleListing from '../../../components/ArticleListing/ArticleListing.astro';
+import { getArticles, getTagSummaries } from '../../../lib/kontent';
+import { canonicalUrl, listingPages, pageTitle } from '../../../lib/pagination';
 
 export const getStaticPaths = (async () => {
+  const articles = await getArticles();
+  const summaries = await getTagSummaries();
+  // Every topic any article has, named from its tag_summary item (as on the
+  // Gatsby site) or, without one, from the taxonomy term.
   const tags = new Map(
-    (await getArticles()).flatMap(({ tags }) =>
-      tags.map(({ codename, name }) => [codename, name] as const)
-    )
+    articles.flatMap(({ tags }) => tags.map((tag) => [tag.codename, tag]))
   );
-  return [...tags].map(([tag, name]) => {
-    return { params: { tag, page: undefined }, props: { name } };
+  return [...tags.values()].flatMap(({ codename, name }) => {
+    const summary = summaries.find((s) => s.codename === codename);
+    const tagged = articles.filter(({ tags }) =>
+      tags.some((tag) => tag.codename === codename)
+    );
+    return listingPages(`/tag/${codename}`, tagged).map(
+      ({ page, context, items }) => {
+        return {
+          params: { tag: codename, page },
+          props: {
+            name: summary?.name ?? name,
+            description: summary?.summary,
+            context,
+            articles: items,
+          },
+        };
+      }
+    );
   });
 }) satisfies GetStaticPaths;
 
-const { name } = Astro.props;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { name, description, context, articles } = Astro.props;
+const title = pageTitle(name, context.currentPage);
 ---
 
-<Base title={name}>
-  <h1>{name}</h1>
+<Base
+  title={title}
+  description={description}
+  canonical={canonicalUrl(
+    Astro.site?.href,
+    context.basePath,
+    context.currentPage
+  )}
+>
+  <ArticleListing heading={title} articles={articles} context={context} />
 </Base>

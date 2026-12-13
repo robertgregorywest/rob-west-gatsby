@@ -3,7 +3,7 @@
 # as are the response headers production already sends.
 
 [build]
-  command = "npm run build"
+  command = "npm run build && npm run verify:build"
   publish = "dist"
 
 # Runs the smoke tests against the build output before every production
