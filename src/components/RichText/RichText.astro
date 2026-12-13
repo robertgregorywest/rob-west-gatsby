@@ -1,0 +1,21 @@
+---
+import { renderRichText } from '../../lib/richText';
+import type { RichText } from '../../lib/kontent';
+import '../AttributedQuote/style.scss';
+import '../CodeBlock/style.scss';
+import './style.scss';
+
+type Props = { value: RichText };
+
+// Kontent rich text, resolved to HTML at build time (src/lib/richText.ts).
+const html = renderRichText(Astro.props.value);
+---
+
+<Fragment set:html={html} />
+
+<script>
+  import { fadeInImages } from './fadeInImages';
+
+  // Fires on the first load and after every client-side navigation.
+  document.addEventListener('astro:page-load', fadeInImages);
+</script>

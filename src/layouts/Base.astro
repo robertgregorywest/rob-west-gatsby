@@ -61,6 +61,15 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512];
         },
       };
       document.addEventListener('astro:after-swap', window.siteTheme.apply);
+
+      // `js` on <html> lets CSS rely on scripts running, e.g. to fade images
+      // in (RichText.astro). The client router replaces <html>'s attributes
+      // with the new page's on every navigation, so it goes back on each time.
+      function markJs() {
+        document.documentElement.classList.add('js');
+      }
+      markJs();
+      document.addEventListener('astro:after-swap', markJs);
     </script>
     <noscript>
       <style>
