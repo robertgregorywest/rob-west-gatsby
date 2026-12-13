@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "system": {
+        "id": "c9c60017-a4e2-43e6-9e3c-a1915ed0b8d7",
+        "name": "About Me",
+        "codename": "about_me",
+        "language": "en-GB",
+        "type": "section",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-12-06T15:49:05.239377Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "introduction": {
+          "type": "rich_text",
+          "name": "Introduction",
+          "images": {
+            "2790f437-d39e-4858-9579-9f26da594de1": {
+              "image_id": "2790f437-d39e-4858-9579-9f26da594de1",
+              "description": " ",
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/1b1c3a1a-f064-4c81-9d65-6e125dbecbc1/ChatGPT%20Image%20Sep%2019%2C%202026%2C%2003_08_41%20PM.png",
+              "width": 1672,
+              "height": 941
+            },
+            "f411af5f-639b-4dd4-b1f3-cb2fcac6c151": {
+              "image_id": "f411af5f-639b-4dd4-b1f3-cb2fcac6c151",
+              "description": "Podium from the UCI World Masters Track Championships 2024 Team Pursuit",
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/3d9ebea2-1842-47e9-a31f-815e587502ad/_louislegon-_paulperret-22901.jpg",
+              "width": 5472,
+              "height": 3648
+            }
+          },
+          "links": {},
+          "modular_content": [],
+          "value": "<p>I’m Rob West, a software engineering leader and transformational coach based in Oxfordshire.</p>\n<p>I’ve spent more than twenty years building software and leading engineering organisations. Over that time my interests have gradually moved up through the layers of the system: from writing software, to architecture and engineering practices, to teams, organisations and ultimately the conditions that allow people to perform at their best.</p>\n<figure data-asset-id=\"2790f437-d39e-4858-9579-9f26da594de1\" data-image-id=\"2790f437-d39e-4858-9579-9f26da594de1\"><img src=\"https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/1b1c3a1a-f064-4c81-9d65-6e125dbecbc1/ChatGPT%20Image%20Sep%2019%2C%202026%2C%2003_08_41%20PM.png\" data-asset-id=\"2790f437-d39e-4858-9579-9f26da594de1\" data-image-id=\"2790f437-d39e-4858-9579-9f26da594de1\" alt=\" \"></figure>\n<p>Today I’m Head of Software Product Engineering at <a href=\"https://auroraer.com\">Aurora Energy Research</a>. I lead the engineering teams responsible for Aurora’s software products, working at the intersection of software engineering, energy modelling and product development.</p>\n<h2>Engineering as a system</h2>\n<p>I still love technology, but I’m increasingly interested in the system within which technology gets built.</p>\n<p>Software development is a creative, collaborative process operating under conditions of uncertainty. Improving it therefore requires more than choosing better tools or hiring talented engineers.</p>\n<p>I think a lot about team design and cognitive load, the flow of work through organisations, fast feedback, continuous delivery, developer experience and the relationship between architecture and organisational structure. Ideas from systems thinking, Lean, Team Topologies and the DORA research have been particularly influential on how I approach engineering leadership.</p>\n<p>My aim is to build organisations in which teams have clear purpose, meaningful autonomy and the technical environment necessary to deliver valuable software frequently and sustainably.</p>\n<p>Technology continues to fascinate me too. I’m particularly interested in cloud-native software, observability, platform engineering and the rapidly changing role of AI in software development.</p>\n<h2>The human system</h2>\n<p>My other enduring fascination is people.</p>\n<p>I studied philosophy and psychology to postgraduate level at the University of Oxford. Years later, training as a transformational coach brought me back to many of those interests and fundamentally changed the way I thought about leadership.</p>\n<p>I’m an EMCC-accredited coach and an EQ-i 2.0 practitioner. My coaching practice draws on psychology, neuroscience, mindfulness and the idea of the Thinking Environment developed by Nancy Kline.</p>\n<p>One principle in particular has stayed with me: <strong>the quality of a person’s thinking is affected by the quality of attention we give them.</strong></p>\n<p>That has implications far beyond formal coaching. It affects one-to-ones, meetings, organisational culture and leadership itself.</p>\n<p>I’m particularly interested in motivation, attention, psychological safety, behaviour change and the way our evolved emotional systems shape how we respond to uncertainty and threat. I see leadership less as having the answers and more as creating an environment in which good thinking can happen.</p>\n<h2>Performance</h2>\n<p>Outside work, I’m a competitive cyclist specialising in track pursuit and time trials.</p>\n<figure data-asset-id=\"f411af5f-639b-4dd4-b1f3-cb2fcac6c151\" data-image-id=\"f411af5f-639b-4dd4-b1f3-cb2fcac6c151\"><img src=\"https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/3d9ebea2-1842-47e9-a31f-815e587502ad/_louislegon-_paulperret-22901.jpg\" data-asset-id=\"f411af5f-639b-4dd4-b1f3-cb2fcac6c151\" data-image-id=\"f411af5f-639b-4dd4-b1f3-cb2fcac6c151\" alt=\"Podium from the UCI World Masters Track Championships 2024 Team Pursuit\"></figure>\n<p>In 2024 I was part of the Team Ohten team that won the 45–54 Team Pursuit at the UCI Masters Track World Championships in Roubaix, setting a world-best time. We lost that title in 2025 to a cracking New Zealand team, but revisited the top step once again in 2026, catching a USA team in the final. Team Ohten has now combined with long-time sponsor <a href=\"https://www.shopforwatts.co.uk/\">WattShop </a>to become <a href=\"https://www.instagram.com/wattshopohten/\">WattShop Ohten</a>, supporting youth, senior, and masters athletes to be the best they can be. I’m also a British Masters Champion and UCI Masters World Championship silver medallist in the Individual Pursuit.</p>\n<p>Training and competing at that level alongside a demanding career has become another laboratory for many of the ideas that interest me professionally.</p>\n<p>Performance emerges from a system: training load, recovery, physiology, psychology, equipment, environment and hundreds of small decisions interacting over time. Progress depends on measurement and feedback, but also on knowing which measurements matter.</p>\n<p>There are obvious parallels with engineering organisations.</p>\n<h2>What I write about</h2>\n<p>This website is where I explore those overlapping interests.</p>\n<p>You’ll find writing about software engineering and engineering leadership, organisational design and systems thinking, coaching and psychology, philosophy, AI and occasionally cycling and human performance.</p>\n<p>The subjects may appear quite different, but the question underneath them is usually the same:</p>\n<p><strong>How can we understand a system well enough to help it become better?</strong></p>"
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "An explanation of my background and interests"
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": ""
+        }
+      }
+    }
+  ],
+  "modular_content": {},
+  "pagination": {
+    "skip": 0,
+    "limit": 1,
+    "count": 1,
+    "next_page": ""
+  }
+}

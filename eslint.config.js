@@ -19,6 +19,8 @@ const sharedRules = {
     { requireReturnForObjectLiteral: true },
   ],
   'no-console': 'off',
+  // Astro's virtual modules (astro:env/server and so on) aren't files.
+  'import-x/no-unresolved': ['error', { ignore: ['^astro:'] }],
 };
 
 module.exports = [

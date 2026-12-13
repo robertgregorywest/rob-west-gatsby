@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
@@ -10,4 +10,31 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [sitemap()],
+  // Kontent settings, read by src/lib/kontent.ts. Locally they come from .env;
+  // on Netlify and in CI, from the environment.
+  env: {
+    schema: {
+      KONTENT_PROJECT_ID: envField.string({
+        context: 'server',
+        access: 'public',
+      }),
+      // Comma-separated; the site uses the first.
+      KONTENT_LANGUAGE_CODENAMES: envField.string({
+        context: 'server',
+        access: 'public',
+      }),
+      // "true" (any case) switches to the preview API. A string, not
+      // envField.boolean, because .env.template leaves it empty.
+      KONTENT_PREVIEW_ENABLED: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+      KONTENT_PREVIEW_KEY: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+    },
+  },
 });
