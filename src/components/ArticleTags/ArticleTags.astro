@@ -1,6 +1,5 @@
 ---
 import type { Tag } from '../../lib/kontent';
-import './style.scss';
 
 type Props = { tags: Tag[] };
 
@@ -18,3 +17,37 @@ const { tags } = Astro.props;
     ))}
   </ul>
 </div>
+
+<style>
+  .tags {
+    margin-bottom: 0;
+  }
+
+  .tags__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags__list-item {
+    display: inline-block;
+    margin: calc(var(--space) * 0.75) 0.9375rem 0 0;
+    padding: 0;
+  }
+
+  .tags__list-item-link {
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.1875rem;
+    color: var(--primary-foreground);
+    background: var(--primary);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .tags__list-item-link:hover,
+  .tags__list-item-link:focus {
+    color: var(--primary-foreground);
+    background: var(--primary-darker);
+  }
+</style>

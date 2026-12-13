@@ -1,6 +1,5 @@
 ---
 import type { PageContext } from '../../lib/pagination';
-import './style.scss';
 
 type Props = Pick<
   PageContext,
@@ -26,3 +25,19 @@ const { prevPagePath, nextPagePath, hasPrevPage, hasNextPage } = Astro.props;
     )}
   </div>
 </div>
+
+<style>
+  .pagination {
+    display: flex;
+    margin-top: calc(var(--space) * 0.5);
+  }
+
+  .pagination__prev,
+  .pagination__next {
+    width: 50%;
+  }
+
+  .pagination__next {
+    text-align: right;
+  }
+</style>

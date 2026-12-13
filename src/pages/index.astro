@@ -52,7 +52,7 @@ const platforms = [
       <div class="contact-details">
         <h2 class="contact-details__title">Other Platforms</h2>
         {platforms.map(({ name, icon, href }) => (
-          <a href={href} class={`fc-webicon ${icon} large`}>
+          <a href={href} class={`fc-webicon ${icon}`}>
             {name}
           </a>
         ))}
@@ -60,3 +60,77 @@ const platforms = [
     </div>
   </div>
 </Base>
+
+<style>
+  .bio {
+    padding: 1.25rem 0;
+  }
+
+  /* The introduction is Kontent rich text, rendered outside this component's
+     scope. */
+  .bio :global(p) {
+    margin-block: calc(var(--space) * 0.5) 0;
+    font-size: var(--text-base);
+    line-height: var(--space);
+  }
+
+  .contact-details {
+    padding: 1.25rem 0;
+  }
+
+  .contact-details__title {
+    margin-block: 0 calc(var(--space) * 0.5);
+    font-size: calc(var(--text-base) * 1.6875);
+    line-height: 3.125rem;
+  }
+
+  .contact-details__content {
+    margin-block: calc(var(--space) * -0.25) 0;
+  }
+
+  .fc-webicon {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    margin: 0 5px 5px 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / 50%);
+    text-align: left;
+    text-indent: -999em;
+  }
+
+  .fc-webicon:hover {
+    margin-block: -1px 1px;
+    box-shadow: 0 2px 0 rgb(0 0 0 / 25%);
+  }
+
+  .fc-webicon.github {
+    background-image: url('../assets/icons/fc-webicon-github.svg');
+  }
+
+  .fc-webicon.linkedin {
+    background-image: url('../assets/icons/fc-webicon-linkedin.svg');
+  }
+
+  .fc-webicon.stackoverflow {
+    background-image: url('../assets/icons/fc-webicon-stackoverflow.svg');
+  }
+
+  .fc-webicon.strava {
+    background-image: url('../assets/icons/fc-webicon-strava.svg');
+  }
+
+  @media (width >= 685px) {
+    .bio :global(p) {
+      font-size: calc(var(--text-base) * 1.2);
+      line-height: 2.5rem;
+    }
+
+    .home-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 30px;
+      align-items: start;
+    }
+  }
+</style>

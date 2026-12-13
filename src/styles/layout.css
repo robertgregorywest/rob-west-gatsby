@@ -1,0 +1,52 @@
+/*
+ * The page frame (Base.astro), and the content and sidebar columns of the
+ * journal, tag and philosophy pages.
+ */
+
+.layout {
+  display: flow-root;
+  max-width: 980px;
+  margin-inline: auto;
+  padding: 0 calc(var(--space) * 0.5) calc(var(--space) * 0.5);
+}
+
+/* flow-root keeps the first child's top margin inside the container rather
+   than collapsing it into the header's. */
+.container {
+  display: flow-root;
+}
+
+.sidebar p {
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+
+/* Pages with a .content column get a sidebar beside it from 685px up, on a
+   12-column grid: 7 and 5 columns wide, then 8 and 4 from 960px. */
+@media (width >= 685px) {
+  .container:has(> .content) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 30px;
+    align-items: start;
+  }
+
+  .content {
+    grid-column: span 7;
+  }
+
+  .sidebar {
+    grid-column: span 5;
+    margin-top: calc(var(--space) * 0.75);
+  }
+}
+
+@media (width >= 960px) {
+  .content {
+    grid-column: span 8;
+  }
+
+  .sidebar {
+    grid-column: span 4;
+  }
+}

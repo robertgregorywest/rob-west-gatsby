@@ -27,3 +27,9 @@ const article = await getArticle(Astro.params.slug);
   <ArticleTags tags={article.tags} />
   <RichText value={article.body} />
 </Base>
+
+<style>
+  .published {
+    margin-block: 0;
+  }
+</style>

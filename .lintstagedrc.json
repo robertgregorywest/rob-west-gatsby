@@ -1,4 +1,7 @@
 {
-  "*.{js,cjs,mjs,ts,astro}": ["eslint --fix", "prettier --write"],
-  "*.mts": "prettier --write"
+  "*.{js,cjs,mjs,ts,astro}": [
+    "eslint --fix",
+    "prettier --write"
+  ],
+  "*.{mts,css}": "prettier --write"
 }

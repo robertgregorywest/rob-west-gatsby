@@ -1,0 +1,20 @@
+/* Kontent images (src/lib/kontentImage.ts). The width and height attributes
+   reserve the space; this keeps the aspect ratio as the image scales down. */
+.kontent-image {
+  height: auto;
+}
+
+/* Hidden only once a script has run, so they still show with JavaScript off.
+   fadeInImages.ts adds the classes. */
+.js .kontent-image {
+  opacity: 0;
+  transition: opacity 500ms linear;
+}
+
+.js .kontent-image--loaded {
+  opacity: 1;
+}
+
+.js .kontent-image--instant {
+  transition: none;
+}

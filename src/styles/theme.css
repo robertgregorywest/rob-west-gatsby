@@ -1,0 +1,54 @@
+/*
+ * Design tokens. Colours follow shadcn/ui's naming (background, foreground,
+ * primary), so components from it would pick up the theme.
+ *
+ * The theme class goes on <body> (the script in Base.astro puts it there), so
+ * the colours are set on body rather than :root. A body without a theme class
+ * means the script didn't run (JavaScript is off), so the system preference
+ * picks the theme.
+ */
+
+:root {
+  --font-sans:
+    'IBM Plex Sans', system-ui, -apple-system, 'Helvetica Neue', Helvetica,
+    Arial, sans-serif;
+
+  /* Body text size on wider screens; headings are multiples of it. */
+  --text-base: 1.25rem;
+
+  /* One line of 20px text at a 1.625 line height (33px). Vertical spacing is
+     in multiples of it. */
+  --space: 2.0625rem;
+}
+
+body {
+  --background: #fafafa;
+  --foreground: #222;
+  --primary: rgb(218 7 78);
+  --primary-dark: rgb(175 6 63);
+  --primary-darker: #900533;
+  /* Text on a primary background, in both themes. */
+  --primary-foreground: #fafafa;
+  --quote-background: rgb(0 0 0 / 3%);
+  --quote-author: var(--primary-dark);
+  --code-background: #282c34;
+  --code-foreground: #abb2bf;
+}
+
+body.dark-theme {
+  --background: hsl(230 25% 18%);
+  --foreground: rgb(203 213 224);
+  --quote-background: rgb(255 255 255 / 5%);
+  --quote-author: var(--foreground);
+  --code-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-theme, .dark-theme) {
+    --background: hsl(230 25% 18%);
+    --foreground: rgb(203 213 224);
+    --quote-background: rgb(255 255 255 / 5%);
+    --quote-author: var(--foreground);
+    --code-foreground: var(--foreground);
+  }
+}

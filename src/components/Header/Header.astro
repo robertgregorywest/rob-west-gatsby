@@ -1,6 +1,5 @@
 ---
 import ThemeToggle from '../ThemeToggle/ThemeToggle.astro';
-import './style.scss';
 ---
 
 <header class="header">
@@ -30,3 +29,48 @@ import './style.scss';
     </ul>
   </nav>
 </header>
+
+<style>
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center space-between;
+    align-items: center;
+    margin-block: calc(var(--space) * 0.25);
+    padding-bottom: calc(var(--space) * 0.5);
+    border-bottom: 1px solid var(--foreground);
+  }
+
+  .header__title-link {
+    color: var(--foreground);
+  }
+
+  .header__title {
+    margin: calc(var(--space) * 0.75) calc(var(--space) * 2) 0 0;
+    font-size: calc(var(--text-base) * 2);
+    font-weight: 500;
+  }
+
+  .header__nav-list {
+    display: flex;
+    margin-block: calc(var(--space) * 0.75) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header__nav-list-item {
+    margin-bottom: 0;
+    margin-left: 0.625rem;
+    font-size: var(--text-base);
+    font-weight: 400;
+  }
+
+  .header__nav-list-item:first-child {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .header__nav-item-link {
+    color: var(--foreground);
+  }
+</style>

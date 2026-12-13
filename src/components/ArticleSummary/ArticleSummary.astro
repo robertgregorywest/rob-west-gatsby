@@ -2,7 +2,6 @@
 import { formatArticleDate } from '../../lib/articles';
 import type { Article } from '../../lib/kontent';
 import ArticleTags from '../ArticleTags/ArticleTags.astro';
-import './style.scss';
 
 type Props = { article: Article };
 
@@ -21,3 +20,32 @@ const { article } = Astro.props;
   <p class="featured-article__summary">{article.summary}</p>
   <ArticleTags tags={article.tags} />
 </div>
+
+<style>
+  .featured-article {
+    padding: 0.9375rem 0;
+  }
+
+  .featured-article__title {
+    margin-block: 0;
+    line-height: 2.25rem;
+  }
+
+  .featured-article__title-link {
+    color: var(--foreground);
+  }
+
+  .featured-article__title-link:hover,
+  .featured-article__title-link:focus {
+    color: var(--primary);
+  }
+
+  .featured-article__date {
+    margin-block: calc(var(--space) * 0.25) 0;
+    font-size: 0.9375rem;
+  }
+
+  .featured-article__summary {
+    margin-block: calc(var(--space) * 0.25) 0;
+  }
+</style>

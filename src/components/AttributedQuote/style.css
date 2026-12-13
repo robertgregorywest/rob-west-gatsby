@@ -1,0 +1,34 @@
+/* Quotes with an author, from Kontent rich text (src/lib/richText.ts). */
+.attributed-quote {
+  margin: var(--space) 0;
+  padding: calc(var(--space) * 0.5) var(--space);
+  /* Same bar and background as the generic blockquote rule. */
+  border-left: 5px solid var(--foreground);
+  border-radius: 0 0.3125rem 0.3125rem 0;
+  background-color: var(--quote-background);
+}
+
+/* The figure draws the bar and background, so reset the blockquote rule. */
+.attributed-quote__text {
+  margin: 0;
+  padding: 0;
+  border-left: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: calc(var(--text-base) * 1.1);
+  font-style: italic;
+  white-space: pre-line;
+}
+
+.attributed-quote__author {
+  margin: calc(var(--space) * 0.5) 0 0;
+  color: var(--quote-author);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 600;
+  text-align: right;
+}
+
+.attributed-quote__author::before {
+  content: '\2014\00a0';
+}

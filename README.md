@@ -4,7 +4,7 @@
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/e45b41a6-9bf1-4096-814f-c5904995bb8c/deploy-status)](https://app.netlify.com/sites/rob-west/deploys)
 
-- **Framework:** [Astro](https://astro.build/) with TypeScript and Sass. No UI framework: components are `.astro` files, and client-side behaviour (theme toggle, image fade-in) is plain TypeScript in `<script>` tags. Astro's client router (`<ClientRouter />`) handles navigation between pages.
+- **Framework:** [Astro](https://astro.build/) with TypeScript and plain CSS. No UI framework: components are `.astro` files with scoped `<style>` blocks, and client-side behaviour (theme toggle, image fade-in) is plain TypeScript in `<script>` tags. Astro's client router (`<ClientRouter />`) handles navigation between pages.
 - **Content:** [Kontent.ai](https://kontent.ai/) headless CMS, fetched at build time with `@kontent-ai/delivery-sdk`
 - **Hosting:** [Netlify](https://app.netlify.com/sites/rob-west), deployed from `main`
 - **Package manager:** npm (the project moved off Yarn Classic in 2026; don't reintroduce a `yarn.lock`)
@@ -78,13 +78,13 @@ astro.config.mjs    Site URL, trailing slashes, prefetching, sitemap and the KON
 src/pages/          Routes: home, about, philosophy, 404, articles/[slug], articles/[...page]
                     (the paginated journal) and tag/[tag]/[...page]
 src/layouts/        Base.astro: <head>, SEO tags, theme script, Google Analytics, <ClientRouter />
-src/components/     Astro components, most with a co-located style.scss and any client script
+src/components/     Astro components, with their styles and any client script
 src/lib/            Kontent data layer (kontent.ts: the only route to Kontent), rich text to
                     HTML (richText.ts), Kontent image URLs, article and pagination helpers
 src/types/          Ambient declarations
-src/assets/         Icons and global Sass
+src/styles/         Global CSS: reset, theme tokens (colours, spacing), element defaults, page layout
+src/assets/         Icons
 public/             Files served as they are: robots.txt, manifest.webmanifest, icons
-postcss.config.cjs  PostCSS plugins (lost grid, px to rem)
 scripts/copy-env.js Copies .env.template to .env on install
 scripts/verify-build.js Checks dist/ has every article, journal and tag page after a build
 scripts/block-hook-bypass.js Claude Code hook that blocks commits and pushes that skip the git hooks
