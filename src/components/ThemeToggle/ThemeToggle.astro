@@ -10,7 +10,7 @@
     aria-label="Activate dark mode"
     title="Activate dark mode"
   >
-    <div class="toggle__icon-dark"></div>
+    <span class="toggle__icon-dark"></span>
   </button>
 </div>
 
@@ -52,6 +52,7 @@
      themeToggle.ts swaps its class. Both draw in the text colour. */
   .toggle__icon-dark,
   .toggle__icon-light {
+    display: block;
     position: relative;
     width: 24px;
     height: 24px;

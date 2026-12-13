@@ -6,23 +6,17 @@ type Props = { tags: Tag[] };
 const { tags } = Astro.props;
 ---
 
-<div class="tags">
-  <ul class="tags__list">
-    {tags.map((tag) => (
-      <li class="tags__list-item">
-        <a href={`/tag/${tag.codename}/`} class="tags__list-item-link">
-          {tag.name}
-        </a>
-      </li>
-    ))}
-  </ul>
-</div>
+<ul class="tags__list">
+  {tags.map((tag) => (
+    <li class="tags__list-item">
+      <a href={`/tag/${tag.codename}/`} class="tags__list-item-link">
+        {tag.name}
+      </a>
+    </li>
+  ))}
+</ul>
 
 <style>
-  .tags {
-    margin-bottom: 0;
-  }
-
   .tags__list {
     margin: 0;
     padding: 0;

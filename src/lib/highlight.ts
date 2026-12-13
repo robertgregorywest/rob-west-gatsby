@@ -1,3 +1,7 @@
+/**
+ * highlight.js with only the languages the articles use, for the code blocks
+ * in Kontent rich text (richText.ts).
+ */
 import hljs from 'highlight.js/lib/core';
 import bash from 'highlight.js/lib/languages/bash';
 import csharp from 'highlight.js/lib/languages/csharp';

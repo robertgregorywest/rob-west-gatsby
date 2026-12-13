@@ -5,7 +5,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Base from '../../layouts/Base.astro';
 import ArticleListing from '../../components/ArticleListing/ArticleListing.astro';
 import { getArticles, getSection } from '../../lib/kontent';
-import { canonicalUrl, listingPages, pageTitle } from '../../lib/pagination';
+import { listingPages, pageTitle } from '../../lib/pagination';
 
 export const getStaticPaths = (async () =>
   listingPages('/articles', await getArticles()).map(
@@ -23,11 +23,7 @@ const journal = await getSection('journal');
 <Base
   title={pageTitle(journal.name, context.currentPage)}
   description={journal.metaDescription}
-  canonical={canonicalUrl(
-    Astro.site?.href,
-    context.basePath,
-    context.currentPage
-  )}
+  canonical={new URL(context.path, Astro.site).href}
 >
   <ArticleListing heading="Journal" articles={articles} context={context} />
 </Base>

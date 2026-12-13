@@ -29,20 +29,21 @@ const toggle = () => {
 
 /**
  * Runs once per full page load (Astro bundles the script as a module). The
- * client router replaces the button on every navigation, so it's wired up
- * again on each swap and page load.
+ * client router swaps in a new button on every navigation, so clicks are
+ * handled on the document, and the button is brought up to date after each
+ * swap.
  */
 export const setUpThemeToggle = () => {
-  const wire = () => {
-    render();
-    for (const button of document.querySelectorAll<HTMLButtonElement>(
-      '.toggle__button'
-    )) {
-      button.onclick = toggle;
+  render();
+  document.addEventListener('astro:after-swap', render);
+  document.addEventListener('click', (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest('.toggle__button')
+    ) {
+      toggle();
     }
-  };
-  document.addEventListener('astro:after-swap', wire);
-  document.addEventListener('astro:page-load', wire);
+  });
 
   // Another tab changed the theme, or the system preference changed.
   window.addEventListener('storage', (event) => {

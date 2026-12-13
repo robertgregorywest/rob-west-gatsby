@@ -11,7 +11,7 @@ import {
   type DomHtmlNode,
   type NodeToHtmlMap,
 } from '@kontent-ai/rich-text-resolver';
-import hljs from '../components/CodeBlock/custom-hljs';
+import hljs from './highlight';
 import { isSized, kontentImage } from './kontentImage';
 import type { LinkedBlock, RichText } from './kontent';
 

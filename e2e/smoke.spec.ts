@@ -9,20 +9,20 @@ import {
 
 test.describe('pages load cleanly', () => {
   const staticPages = [
-    { path: '/', heading: /./ },
-    { path: '/articles/', heading: /./ },
+    '/',
+    '/articles/',
     // With a trailing slash, as the site links it: `astro preview` 404s the
     // slash-less form, which Netlify redirects.
-    { path: '/articles/page/1/', heading: /./ },
-    { path: '/about/', heading: /./ },
-    { path: '/philosophy/', heading: /./ },
+    '/articles/page/1/',
+    '/about/',
+    '/philosophy/',
   ];
 
-  for (const { path, heading } of staticPages) {
+  for (const path of staticPages) {
     test(path, async ({ page, consoleProblems }) => {
       await page.goto(path);
-      await expect(page.getByRole('heading').first()).toHaveText(heading);
-      await expect(page.locator('main, [role=main], body')).toBeVisible();
+      await expect(page.getByRole('heading').first()).not.toBeEmpty();
+      await expect(page.getByRole('main')).toBeVisible();
       expect(await brokenImages(page)).toEqual([]);
       await expectCleanConsole(page, consoleProblems);
     });
@@ -128,16 +128,10 @@ test.describe('client-side navigation', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     // A full page load would start a fresh window and lose this.
-    await page.evaluate(() => {
-      (window as Window & { navMarker?: boolean }).navMarker = true;
-    });
+    await page.evaluate(() => Object.assign(window, { navMarker: true }));
 
     await goToAbout(page);
-    expect(
-      await page.evaluate(
-        () => (window as Window & { navMarker?: boolean }).navMarker
-      )
-    ).toBe(true);
+    expect(await page.evaluate(() => 'navMarker' in window)).toBe(true);
   });
 
   test('a page view is sent after a client-side navigation', async ({

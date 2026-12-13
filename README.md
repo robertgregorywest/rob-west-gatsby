@@ -80,7 +80,8 @@ src/pages/          Routes: home, about, philosophy, 404, articles/[slug], artic
 src/layouts/        Base.astro: <head>, SEO tags, theme script, Google Analytics, <ClientRouter />
 src/components/     Astro components, with their styles and any client script
 src/lib/            Kontent data layer (kontent.ts: the only route to Kontent), rich text to
-                    HTML (richText.ts), Kontent image URLs, article and pagination helpers
+                    HTML (richText.ts), code highlighting, Kontent image URLs, article and
+                    pagination helpers
 src/types/          Ambient declarations
 src/styles/         Global CSS: reset, theme tokens (colours, spacing), element defaults, page layout
 src/assets/         Icons
