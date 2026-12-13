@@ -11,3 +11,9 @@
 # nothing is published) if they fail. See plugins/smoke-tests/index.js.
 [[plugins]]
   package = "/plugins/smoke-tests"
+
+# Netlify serves .webmanifest as application/octet-stream by default.
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
