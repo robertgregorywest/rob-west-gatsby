@@ -7,7 +7,7 @@
 import { escapeHtml } from '@kontent-ai/rich-text-resolver';
 import type { RichTextImage } from './kontent';
 
-/** The content column is never wider than this (`$layout-width`). */
+/** The content column is never wider than this (`.layout` in layout.css). */
 export const COLUMN_WIDTH = 980;
 
 /** Widths offered in `srcset`, up to 2x the column. */

@@ -66,7 +66,7 @@ The `KONTENT_PROJECT_ID` in `.env.template` is a placeholder that Kontent return
 | `npm run verify:build` | After a build, check `dist/` has every article, journal and tag page Kontent calls for. |
 | `npm run typecheck` | Type-check `.astro` files with `astro check`, then the rest with `tsc --noEmit`. |
 | `npm run lint` | ESLint (flat config in `eslint.config.js`) over all `.js`, `.ts` and `.astro` files. |
-| `npm run format` | Prettier-format the config files and `src/`. |
+| `npm run format` | Prettier-format the config files, `src/`, `e2e/`, `scripts/` and `plugins/`. |
 | `npm run format:check` | Check formatting without writing changes. |
 
 Type checking and linting don't run inside `develop` or `build`; run `npm run check` (or its parts) separately. Husky installs two git hooks: pre-commit runs ESLint and Prettier on staged files (lint-staged), and pre-push runs `npm run ci`, so a push that would fail CI stops locally. CI on GitHub Actions runs `npm run ci:build` on every pull request. It then waits for Netlify's deploy preview and runs the smoke tests against it, so they test the site as Netlify serves it.
@@ -87,6 +87,8 @@ src/assets/         Icons
 public/             Files served as they are: robots.txt, manifest.webmanifest, icons
 scripts/copy-env.js Copies .env.template to .env on install
 scripts/verify-build.js Checks dist/ has every article, journal and tag page after a build
+scripts/wait-for-preview.js CI: waits for the PR's Netlify deploy preview and prints its URL
+scripts/start-kontent-mcp.js Starts the Kontent MCP server (.mcp.json) with credentials from .env
 scripts/block-hook-bypass.js Claude Code hook that blocks commits and pushes that skip the git hooks
 docs/agents/        Browser-check and deploy guides that AGENTS.md links to
 e2e/                Playwright smoke tests (unit tests live next to the code as *.test.ts)
@@ -118,5 +120,5 @@ Publishing content in Kontent.ai triggers a production build through a Netlify b
 
 - **Security pins.** The `overrides` block in `package.json` forces transitive dependencies to patched versions. When the packages that pull them in move past a pin, remove it.
 - **Checking pins.** After changing overrides, run `npm ls <package>` to confirm the resolved versions, then `npm audit`. `npm ls` can print spurious `invalid` warnings for versions that satisfy their range; that's a known npm quirk when overrides are in use.
-- **Install scripts.** npm 11 blocks dependency install scripts by default. `allowScripts` in `package.json` records the ones denied. If a newly added package needs its install script, run `npm install-scripts approve <package>`.
+- **Install scripts.** npm 11 blocks dependency install scripts by default, and no dependency currently needs one. On macOS, npm warns about `fsevents` (Vite's optional file watcher); it ships prebuilt, so leave it blocked. If a newly added package needs its install script, run `npm install-scripts approve <package>`, which records it under `allowScripts` in `package.json`.
 - **ESLint 9.** ESLint is held at 9 because `eslint-plugin-jsx-a11y` (used through `eslint-plugin-astro`) doesn't yet declare support for ESLint 10.

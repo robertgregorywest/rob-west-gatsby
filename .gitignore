@@ -2,7 +2,6 @@ node_modules/
 dist/
 .astro/
 npm-debug.log
-.eslintcache
 .idea
 rob-west-info.iml
 .DS_Store

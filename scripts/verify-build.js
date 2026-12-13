@@ -72,8 +72,8 @@ const main = async () => {
       hasPage(path.join(articlesDir, 'page', name))
     ).length;
   const tagsDir = path.join(distDir, 'tag');
-  const tags = subdirectories(tagsDir).filter(
-    (name) => name !== 'page' && hasPage(path.join(tagsDir, name))
+  const tags = subdirectories(tagsDir).filter((name) =>
+    hasPage(path.join(tagsDir, name))
   );
 
   const failures = [];
