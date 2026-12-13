@@ -1,3 +1,4 @@
+import { type Page } from '@playwright/test';
 import {
   brokenImages,
   expect,
@@ -10,7 +11,9 @@ test.describe('pages load cleanly', () => {
   const staticPages = [
     { path: '/', heading: /./ },
     { path: '/articles/', heading: /./ },
-    { path: '/articles/page/1', heading: /./ },
+    // With a trailing slash, as the site links it: `astro preview` 404s the
+    // slash-less form, which Netlify redirects.
+    { path: '/articles/page/1/', heading: /./ },
     { path: '/about/', heading: /./ },
     { path: '/philosophy/', heading: /./ },
   ];
@@ -93,5 +96,65 @@ test.describe('theme toggle', () => {
       page.getByRole('button', { name: 'Activate light mode' })
     ).toBeVisible();
     await expectCleanConsole(page, consoleProblems);
+  });
+
+  test('dark mode survives a client-side navigation', async ({
+    page,
+    consoleProblems,
+  }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    await page.getByRole('button', { name: 'Activate dark mode' }).click();
+    await expect(page.locator('body')).toHaveClass(/dark-theme/);
+
+    await page.locator('.header__nav-item-link', { hasText: 'About' }).click();
+    await expect(page).toHaveURL(/\/about\/$/);
+    await expect(page.locator('body')).toHaveClass(/dark-theme/);
+    await expect(
+      page.getByRole('button', { name: 'Activate light mode' })
+    ).toBeVisible();
+    await expectCleanConsole(page, consoleProblems);
+  });
+});
+
+test.describe('client-side navigation', () => {
+  /** Clicks the header's About link and waits for the URL to change. */
+  const goToAbout = async (page: Page) => {
+    await page.locator('.header__nav-item-link', { hasText: 'About' }).click();
+    await expect(page).toHaveURL(/\/about\/$/);
+  };
+
+  test('header links navigate without a full page load', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    // A full page load would start a fresh window and lose this.
+    await page.evaluate(() => {
+      (window as Window & { navMarker?: boolean }).navMarker = true;
+    });
+
+    await goToAbout(page);
+    expect(
+      await page.evaluate(
+        () => (window as Window & { navMarker?: boolean }).navMarker
+      )
+    ).toBe(true);
+  });
+
+  test('a page view is sent after a client-side navigation', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.waitForLoadState('networkidle');
+    const pageViews = () =>
+      page.evaluate(
+        () =>
+          (window.dataLayer ?? []).filter(
+            (args) => args[0] === 'event' && args[1] === 'page_view'
+          ).length
+      );
+    expect(await pageViews()).toBe(1);
+
+    await goToAbout(page);
+    await expect.poll(pageViews).toBe(2);
   });
 });

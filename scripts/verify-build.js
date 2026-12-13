@@ -1,9 +1,9 @@
 /**
- * Checks that `public/` contains the article, journal and tag pages the
- * Kontent content calls for. If `createPages` in gatsby-node.js silently does
- * nothing (see the comment at the top of that file), the build still succeeds
- * but those pages are missing. The expected article count comes straight from the Kontent Delivery
- * API, independent of gatsby-node.js.
+ * Checks that `dist/` contains the article, journal and tag pages the Kontent
+ * content calls for. The expected article count comes straight from the
+ * Kontent Delivery API, independent of the site's own fetchers
+ * (src/lib/kontent.ts) and routes (src/pages/), so a build that quietly
+ * drops pages, for example through a filter in `getStaticPaths`, fails here.
  *
  * Run after `npm run build`.
  */
@@ -12,10 +12,10 @@ const path = require('path');
 
 require('dotenv').config({ quiet: true });
 
-// Keep in sync with `postsPerPage` in gatsby-node.js.
+// Keep in sync with `ARTICLES_PER_PAGE` in src/lib/pagination.ts.
 const POSTS_PER_PAGE = 8;
 
-const publicDir = path.join(__dirname, '..', 'public');
+const distDir = path.join(__dirname, '..', 'dist');
 const previewEnabled =
   process.env.KONTENT_PREVIEW_ENABLED?.toLowerCase() === 'true';
 
@@ -61,7 +61,7 @@ const main = async () => {
   const expectedArticles = await fetchArticleCount();
   const expectedJournalPages = Math.ceil(expectedArticles / POSTS_PER_PAGE);
 
-  const articlesDir = path.join(publicDir, 'articles');
+  const articlesDir = path.join(distDir, 'articles');
   const articles = subdirectories(articlesDir).filter(
     (name) => name !== 'page' && hasPage(path.join(articlesDir, name))
   );
@@ -71,7 +71,7 @@ const main = async () => {
     subdirectories(path.join(articlesDir, 'page')).filter((name) =>
       hasPage(path.join(articlesDir, 'page', name))
     ).length;
-  const tagsDir = path.join(publicDir, 'tag');
+  const tagsDir = path.join(distDir, 'tag');
   const tags = subdirectories(tagsDir).filter(
     (name) => name !== 'page' && hasPage(path.join(tagsDir, name))
   );

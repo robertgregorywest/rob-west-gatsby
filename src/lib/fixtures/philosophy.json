@@ -1,0 +1,212 @@
+{
+  "items": [
+    {
+      "system": {
+        "id": "3c3d802d-a665-452d-86a3-c8b3d01f8389",
+        "name": "Philosophy",
+        "codename": "philosophy",
+        "language": "en-GB",
+        "type": "philosophy",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-08-17T14:08:54.8231366Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "introduction": {
+          "type": "rich_text",
+          "name": "Introduction",
+          "images": {},
+          "links": {},
+          "modular_content": [],
+          "value": "<p>I studied philosophy and psychology at the University of Oxford from 1993 to 2000. That's a long time ago, but it is still something that is tremendously important to me, which is why it has its place on this website.</p>\n<p>My philosophical work investigated the implications of the latest research in cognitive neuroscience and cognitive psychology, particularly connectionist modelling and dynamical systems theory. These areas are suggesting new ways of understanding the human mind, and most importantly, our conceptual capacities and the role of language. They are sensitive to the details of real neural processing, and thus can be considered to be 'neurally inspired'. This contrasts with (and is a direct reaction to) the more traditional field of artificial intelligence (AI) which explains cognitive operations in terms of syntactic mechanisms similar to those utilised by modern digital computers. The contrast is between an approach that posits static structures and one that posits dynamic self-organising systems.</p>\n<p>The main thrust of my research was concerned with refuting a set of arguments put forward by Jerry Fodor&nbsp;<em>et al.</em>&nbsp;which contend that a connectionist approach could never properly account for important aspects of linguistic thought. Specifically, it is claimed that connectionism cannot provide an adequate account of the systematicity of thought. This term is used to indicate the interconnectedness of linguistic capacities. For example, if a person can think the thought that 'John loves Mary', they can also, as a matter of brute empirical fact, think the thought that 'Mary loves John'. One simply does not find individuals who can only think one of these. Fodor takes this to show that thought must have&nbsp;<em>compositional structure</em>, which is something that he thinks computational systems have, and connectionist systems do not.</p>\n<p>In my work I took on board Fodor's criticisms of current connectionist explanations. However, my central claim was that connectionist models can be systematic if a new and more biologically plausible approach is taken. Part of this new approach is a novel kind of modularity - extending the work I did in my <a data-asset-id=\"0dcff008-b97b-46b5-b20e-c4b52c772799\" href=\"https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/aba7022c-9b59-482e-b31d-2a27dc723a23/bphil_thesis.pdf\">B.Phil. thesis</a> on the increased computational power of multiple neural network models. Modularity is the idea that there are separate systems in the brain that have specific computational and functional roles. Fodor has argued that only input systems can be modular and that what he calls 'central processing' (for which read rational thought and other higher aspects of cognition) cannot be modular because of its special features. I think this is mistaken, and I argued that an altered notion of modularity, involving loose task specific coalitions of neural systems that constantly alter with context, can adequately explain 'central processing'. This approach can be modelled using many networks together, and not just single networks in isolation, as is currently the case in connectionist research. This interaction between multiple systems is exactly what is being found in the brain by cognitive neuroscientists. Brain imaging studies, for instance, reveal that even very simple linguistic tasks involve many brain areas, and which areas are active is dependent upon the exact details of the experimental task.</p>\n<p>It is my hope that this research will lead to a new way of investigating and understanding the most interesting and essential aspects of human cognition, namely language and our ability to think about the world using it.</p>"
+        },
+        "featured_work": {
+          "type": "modular_content",
+          "name": "Featured Work",
+          "value": [
+            "b_phil__thesis",
+            "undergraduate_thesis",
+            "is_language_a_tool_",
+            "recognitional_capacities_and_the_determinacy_of_me"
+          ]
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "Examples of my philosophical work on Philosophy of Mind and Cognitive Science"
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": "philosophy of mind,cognitive science"
+        }
+      }
+    }
+  ],
+  "modular_content": {
+    "b_phil__thesis": {
+      "system": {
+        "id": "391ab7aa-9655-48db-adc8-22e309a2ff10",
+        "name": "B.Phil. Thesis",
+        "codename": "b_phil__thesis",
+        "language": "en-GB",
+        "type": "document",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-03-02T10:05:31.0696929Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "B.Phil. Thesis: Neurocomputation and Symbolic Thought"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "This is my major work to date, and deals with the philosophical implications of biological plausibility in connectionist network modelling. The first two chapters are an introduction to the essential ideas of connectionist and neural processing, and it is only in the third and last main chapter that it gets really interesting."
+        },
+        "asset": {
+          "type": "asset",
+          "name": "Asset",
+          "value": [
+            {
+              "name": "bphil_thesis.pdf",
+              "description": null,
+              "type": "application/pdf",
+              "size": 576212,
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/aba7022c-9b59-482e-b31d-2a27dc723a23/bphil_thesis.pdf"
+            }
+          ]
+        }
+      }
+    },
+    "is_language_a_tool_": {
+      "system": {
+        "id": "dde422b0-8f16-4f99-b9ec-d3c22aecfa12",
+        "name": "Is Language a Tool?",
+        "codename": "is_language_a_tool_",
+        "language": "en-GB",
+        "type": "document",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-03-02T10:08:59.5428556Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "Is Language a Tool?"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "This paper examines Andy Clark's claim that language is an epistemic tool rather than the fundamental vehicle of thought."
+        },
+        "asset": {
+          "type": "asset",
+          "name": "Asset",
+          "value": [
+            {
+              "name": "tool.pdf",
+              "description": null,
+              "type": "application/pdf",
+              "size": 27241,
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/843efccb-d332-459b-a459-5c5047eda157/tool.pdf"
+            }
+          ]
+        }
+      }
+    },
+    "recognitional_capacities_and_the_determinacy_of_me": {
+      "system": {
+        "id": "d476b714-9493-4974-be21-39f95c8ce02c",
+        "name": "Recognitional Capacities and the Determinacy of Meaning",
+        "codename": "recognitional_capacities_and_the_determinacy_of_me",
+        "language": "en-GB",
+        "type": "document",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-03-02T10:08:24.9939422Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "Recognitional Capacities and the Determinacy of Meaning"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "This paper investigates the consequences of analysing meaning in terms of recognitional capacities."
+        },
+        "asset": {
+          "type": "asset",
+          "name": "Asset",
+          "value": [
+            {
+              "name": "recognition.pdf",
+              "description": null,
+              "type": "application/pdf",
+              "size": 40372,
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/0d44eb51-41a9-4757-9367-55707e8f11aa/recognition.pdf"
+            }
+          ]
+        }
+      }
+    },
+    "undergraduate_thesis": {
+      "system": {
+        "id": "5cf477b1-3184-40a4-b8a1-0a88b807e4ae",
+        "name": "Undergraduate Thesis",
+        "codename": "undergraduate_thesis",
+        "language": "en-GB",
+        "type": "document",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-03-02T10:07:15.7489316Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "Undergraduate Thesis: Consciousness Distributed"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "This thesis was part of my first degree (in Philosophy and Psychology) and was written when I was first discovering connectionism and its philosophical implications. It is not a great work, being written when I was a comparatively novice philosopher, but I am proud of the links it draws between Wittgenstein and modern cognitive science."
+        },
+        "asset": {
+          "type": "asset",
+          "name": "Asset",
+          "value": [
+            {
+              "name": "undergrad_thesis.pdf",
+              "description": null,
+              "type": "application/pdf",
+              "size": 93206,
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/010348cb-c135-48dc-bdd4-2e3f066c21b1/undergrad_thesis.pdf"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pagination": {
+    "skip": 0,
+    "limit": 1,
+    "count": 1,
+    "next_page": ""
+  }
+}

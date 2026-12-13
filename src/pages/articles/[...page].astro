@@ -1,0 +1,33 @@
+---
+// The journal: every article, newest first, 8 to a page. /articles/ is page
+// 0 and /articles/page/<n>/ the rest (src/lib/pagination.ts).
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ArticleListing from '../../components/ArticleListing/ArticleListing.astro';
+import { getArticles, getSection } from '../../lib/kontent';
+import { canonicalUrl, listingPages, pageTitle } from '../../lib/pagination';
+
+export const getStaticPaths = (async () =>
+  listingPages('/articles', await getArticles()).map(
+    ({ page, context, items }) => {
+      return { params: { page }, props: { context, articles: items } };
+    }
+  )) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { context, articles } = Astro.props;
+const journal = await getSection('journal');
+---
+
+<Base
+  title={pageTitle(journal.name, context.currentPage)}
+  description={journal.metaDescription}
+  canonical={canonicalUrl(
+    Astro.site?.href,
+    context.basePath,
+    context.currentPage
+  )}
+>
+  <ArticleListing heading="Journal" articles={articles} context={context} />
+</Base>

@@ -1,0 +1,557 @@
+{
+  "items": [
+    {
+      "system": {
+        "id": "2a9e40e1-5d8d-4477-b811-9c47c2426890",
+        "name": "Specs, Agents and Lost Design Signals",
+        "codename": "specs__agents_and_lost_design_signals",
+        "language": "en-GB",
+        "type": "article",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-11-27T09:36:34.3123426Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "Specs, Agents and Lost Design Signals"
+        },
+        "publish_date": {
+          "type": "date_time",
+          "name": "Publish Date",
+          "value": "2026-11-16T00:00:00Z",
+          "display_timezone": null
+        },
+        "body": {
+          "type": "rich_text",
+          "name": "Body",
+          "images": {},
+          "links": {},
+          "modular_content": [
+            "n43ae8b54_af23_01a8_fc67_47b05937dc08",
+            "bc61aa37_39df_01f9_dcd0_252f564afe98",
+            "n4d4ff349_0257_01cf_f436_048ff3a0ad5d",
+            "n05d8f0c1_02ae_0119_de5e_86d31b402ce4"
+          ],
+          "value": "<p>Picture a change that should be simple, adding a field to an order, which turns out to need edits in fourteen files. A developer making that change notices. They groan, they start to wonder why the same knowledge is spread across so many places, and quite often they stop and restructure the code so that the next change of this kind touches one place rather than fourteen. An agent making the same change just edits the fourteen files. It doesn't get tired or irritated, the tests pass, and the pull request arrives looking like progress.</p>\n<p>I think that difference matters more than it first appears. In my last article I argued that <a href=\"https://robwest.info/articles/the-agentic-software-factory-is-the-wrong-metaphor/\">the agentic software factory is the wrong metaphor</a>: software engineering is design engineering, and building something generates information that changes our understanding of what we should build. That information comes in two kinds. Product learning tells us whether the system does the right thing for the people using it. Design learning tells us whether its abstractions fit the domain. Spec-driven development is the practice that puts the factory's \"spec in, software out\" into action, and as it is practised today it has little room for either. Product learning can be accommodated by changing how we write specs. Design learning is harder, because it has always depended on friction, and in a spec-driven workflow the agent absorbs the friction. Whatever process we use with agents, we need a deliberate way to sense and act on both.</p>\n<h2>Two Kinds of Learning</h2>\n<p>Product learning is the territory of hypothesis-driven development. Barry O'Reilly's <a href=\"https://www.thoughtworks.com/insights/articles/how-implement-hypothesis-driven-development\">format</a> captures it well: we believe this capability will result in this outcome, and we will know we have succeeded when we see this measurable signal. It can be written down in advance as a belief, and tested.</p>\n<p>Design learning asks whether the abstractions in the code match the concepts of the domain. Plato's image in the <em>Phaedrus</em> of \"carving nature at its joints\" is the best description I know of what good system design is trying to do. I picked that phrase up from my study of philosophy and it always comes to mind when thinking about this topic. Eric Evans described how this happens in practice in Domain-Driven Design, in the part of the book he called \"refactoring toward deeper insight\": the model improves through working in the code, often in sudden breakthroughs when a better concept becomes visible. John Ousterhout's <em>A Philosophy of Software Design</em> argues for continual, strategic investment in design rather than treating design as a phase, and for designing things twice to compare alternatives. Dave Farley frames the whole discipline as optimising for learning and for managing complexity. None of them treats design fit as something you can specify up front.</p>\n<p>Christopher Alexander explained why in <em>Notes on the Synthesis of Form</em> in 1964. He argued that good fit between a form and its context is very hard to describe directly, but misfits are easy to recognise. We arrive at good design by noticing and removing misfits, not by specifying fit. Daniel Jackson draws out the consequence for requirements in his <a href=\"https://essenceofsoftware.com/tutorials/design-general/misfits/\">work on software concepts</a>:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"n43ae8b54_af23_01a8_fc67_47b05937dc08\"></object>\n<p>If fit can't be specified, it has to be sensed.</p>\n<h2>The Friction Was the Feedback</h2>\n<p>That sensing has always depended on friction. Ousterhout describes three symptoms of complexity: change amplification, where a simple change needs edits in many places; cognitive load, where you need to hold too much in your head to make a change safely; and unknown unknowns, where it isn't clear what needs to change at all. Each of these is something you feel while you are working. The fourteen-file change is change amplification in its purest form, and the developer making it feels it. That discomfort is Alexander's misfit, experienced in the work rather than observed from outside.</p>\n<p>The discomfort is also what prompts the response. Kent Beck's advice captures the instinct well:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"bc61aa37_39df_01f9_dcd0_252f564afe98\"></object>\n<p>Good developers refactor because the friction tells them where the design no longer fits. Years ago I wrote about <a href=\"https://robwest.info/articles/development-is-complex-not-complicated/\">being mindful of tensions</a> in how a team works and being prepared to change things to reduce them. The same instinct operates on the code. You sense the tension, then you respond to it, and over time the abstractions move closer to the \"joints\" of the domain.</p>\n<p>That is what disappears when an agent makes the change. Editing fourteen files costs it almost nothing, and it doesn't stop halfway through to ask whether there is a better way. The reviewer sees a larger diff rather than the missing abstraction behind it. The friction is absorbed at the point of change, and with it goes the signal that would have prompted someone to make the change easy first.</p>\n<p>This is my interpretation rather than an established finding, but the data I have seen is consistent with it. GitClear's analysis of 623 million code changes, <a href=\"https://www.gitclear.com/write_only_mode_ai_research\">Write-Only Mode</a>, reports that the share of changed lines that were moved, its proxy for refactoring, fell from 21% in 2022 to 3.8% so far in 2026, while copy and pasted lines rose from 9.4% to 15.7%. These are a vendor's own measures, they show correlation rather than cause, and GitClear doesn't explain how it detects moved code, so I wouldn't lean on the precise numbers. But the direction is what the mechanism predicts: less restructuring, more repetition, and design misfit accumulating quietly while delivery looks smooth.</p>\n<p>My suspicion is that the bill arrives later, and in a form that is harder to trace. There is some early support for this. A <a href=\"https://arxiv.org/abs/2511.04427\">Carnegie Mellon study</a> of 806 open-source projects that adopted the Cursor coding assistant found that the jump in output had faded within two months while code complexity rose by around 40%, and the authors' modelling links the added complexity to the slowdown. It is one study, of open-source projects, but it has the shape I would expect: speed now, paid for later. Agents have their own version of cognitive load. A design with poor boundaries needs more context to change safely, produces more surprising regressions, and has more unknown unknowns for the agent to stumble into. So the friction does come back, but as agents that struggle and changes that break things in distant places, long after the moment when a small refactoring would have been cheap. By then it is easy to blame the tool rather than the design.</p>\n<h2>What Specs Capture, and What They Miss</h2>\n<p>Spec-driven development grew out of a real problem: agents given vague instructions fill the gaps with plausible guesses. It is also what fills the specification stage of the factory loops I described last time. GitHub's Spec Kit, AWS's Kiro and OpenSpec share the same basic idea of writing a structured specification of what should be built, reviewing it, and having the agent build to it. Birgitta Böckeler's <a href=\"https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html\">analysis of the tools</a> places them on a range: <em>spec-first</em>, where the spec guides a single task; <em>spec-anchored</em>, where it is kept to guide later changes; and <em>spec-as-source</em>, where the spec becomes the main artefact and \"the human never touches the code.\"</p>\n<p>The sharpest criticism so far has been about timing. Kent Beck made it in a post that Martin Fowler <a href=\"https://martinfowler.com/fragments/2026-01-08.html\">quoted and endorsed</a>:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"n4d4ff349_0257_01cf_f436_048ff3a0ad5d\"></object>\n<p>Fowler's response was that the key to using AI well is to use it to accelerate the feedback loops. I agree, and the two kinds of learning help to say which loops. Product learning is captured, after a fashion, as requirements, but a requirement that is a guess about what customers want is written in exactly the same way as one we have evidence for. Design learning is captured as a plan written before the code, which is precisely where Alexander and Jackson tell us fit can't be found. And the friction that tells us where the design no longer fits has no place at all. The spec describes what the agent should build, and nothing asks what building it revealed.</p>\n<p>Prose adds a further problem. Each requirement implies design decisions it doesn't state, and the agent settles them silently, possibly differently each time it runs. So the code, rather than the spec, ends up defining what the system actually does, which sets up the drift I come to below.</p>\n<h2>OpenSpec as a Test Case</h2>\n<p><a href=\"https://github.com/Fission-AI/OpenSpec\">OpenSpec</a> is a useful test of whether this can be fixed within the spec-driven model, because it is designed around iteration. Each change gets its own folder containing a proposal (why the change is being made), a design document (the technical approach and architecture decisions), a task list, and delta specs describing only what the change adds, modifies or removes in the system's behaviour. When the change is finished it is archived: the delta specs are merged into a set of main specs, which the <a href=\"https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md\">documentation</a> describes as the source of truth for \"how your system currently behaves\", and the rest of the change folder moves into a dated archive. The documentation is explicit that the artefacts should change as you go, \"learn as you build, refine as you go\". That is a genuine attempt to keep learning open, but when I look at where the learning ends up, both kinds lose something.</p>\n<p>For product learning, being built is treated as being true. When a change is archived its deltas join the source of truth, and nothing in the format separates behaviour we have validated from behaviour we merely implemented. The distinction between what we know and what we believe, which is the whole point of a hypothesis-driven approach, disappears at the moment of merging.</p>\n<p>For design learning, the why goes into the archive. The proposal and the design document, the two places where rationale and design learning live, are kept as history rather than merged into anything, so the knowledge most useful to the next person, or the next agent, who needs to change the system is the least durable part of the record. And the learning loop works inside a single change, while some of the most important design learning crosses changes: the realisation, after the third awkward feature in a row, that our model of some part of the domain is wrong. There is no natural home for that.</p>\n<p>Across both, specs and code drift. The main specs describe behaviour in prose, and the code and tests describe the same behaviour. Andy Hunt and Dave Thomas's original statement of DRY was about knowledge, not code: \"every piece of knowledge must have a single, unambiguous, authoritative representation within a system.\" Two authorities for the same behaviour will diverge, and with agents the divergence is worse than ordinary stale documentation, because an agent will follow a stale spec confidently rather than ignoring it the way a sceptical developer might.</p>\n<p>None of this is unique to OpenSpec, and teams can do more than the documented workflow asks. But the gaps are there even in a tool designed around iteration.</p>\n<h2>Rebuilding the Sensor</h2>\n<p>If friction used to be the sensor, and agents have removed it, then we need to rebuild the sensor deliberately. I think specs could genuinely help here, if we change what we think a spec is for.</p>\n<p>The starting point is that every change tests two hypotheses, one about the product and one about the design. We already have a format for the first. For the second, we can state before the change what we expect it to touch: which concepts and modules should change, and which shouldn't. After the change we can compare what actually happened. A large gap between expected and actual is a misfit signal, the same information a developer's irritation used to carry, and it should become refactoring work rather than a footnote. We can also ask the agent directly. \"What made this change harder than it should have been?\" is a cheap question to put to an agent, and the answer is design information that would otherwise be lost.</p>\n<p>Here is an illustrative sketch of what that might look like alongside a change. It isn't part of any tool; it is just a way to make the idea concrete.</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"n05d8f0c1_02ae_0119_de5e_86d31b402ce4\"></object>\n<p>A few principles sit behind that sketch.</p>\n<ul>\n  <li><strong>Separate what we know from what we believe.</strong> A belief only becomes knowledge when the evidence arrives, not when the code is merged. The product belief above stays marked as unvalidated until the support data says otherwise.</li>\n  <li><strong>Make knowledge executable.</strong> Behaviour we are confident about belongs in tests and executable examples, the approach behaviour-driven development and Gojko Adzic's Specification by Example established long ago. Architectural constraints belong in fitness functions, the automated checks Neal Ford, Rebecca Parsons and Patrick Kua describe in Building Evolutionary Architectures. Executable knowledge can't drift silently, because it fails.</li>\n  <li><strong>Keep prose for what only prose can say.</strong> Intent, outcomes, beliefs and rationale don't fit in code, and they should stay live rather than being archived. My rule of thumb would be: don't write in prose what can be stated in code, and don't leave in code what only prose can say.</li>\n  <li><strong>Treat vocabulary as a fit test.</strong> If the domain terms in the spec and the names in the code start to diverge, that is both drift and a sign that the abstractions no longer match the domain.</li>\n</ul>\n<p>Henry Garner at JUXT has proposed something compatible in <a href=\"https://www.juxt.pro/blog/on-co-specs-and-tri-checks/\">On co-specs and tri-checks</a>: the spec, the tests and the code are checked against each other, with \"none of the three\" having primacy, so that a disagreement between any two is information. That gets the relationship right, I think. The spec isn't the master the code serves. It is one of several views of a design we are still discovering, and the places where the views disagree are where the learning is.</p>\n<p>Could OpenSpec be extended to work this way? Some of the gaps would close: a section for beliefs with archiving gated on evidence rather than completion, a record of design expectations and observed friction for each change, and executable scenarios to stop behaviour drifting. But executable scenarios fix drift by turning the behaviour spec into the test suite, which leaves the prose version redundant. Live rationale still sits beside the code and has to be maintained, and learning that crosses changes still has no home in a model organised around individual changes. So I don't think it answers these concerns. My suspicion is that the sensing needs to sit closer to the code and the running system than a folder of specs can.</p>\n<h2>Routine Work as a Sensor</h2>\n<p>The two kinds of learning also give a way to route the work that can go straight through an agent. Product uncertainty and design uncertainty can each be high or low:</p>\n<ul>\n  <li><strong>Low product and low design uncertainty:</strong> the straight-through work. A precise spec is a perfectly good work order, and this is a large share of what most teams do.</li>\n  <li><strong>High product, low design uncertainty:</strong> experiments. A thin spec, a stated belief about the outcome, and a fast route to evidence.</li>\n  <li><strong>Low product, high design uncertainty:</strong> we know what the behaviour should be but not how the system should accommodate it. This is where designing it twice, spikes and refactoring first pay off.</li>\n  <li><strong>High product and high design uncertainty:</strong> discovery. Agents can be enormously useful here prototyping alternatives, and the spec is mostly questions.</li>\n</ul>\n<p>That explains why one spec-driven workflow feels like overkill for a small fix and inadequate for a genuinely new problem. The more useful consequence is that the straight-through route can be a sensor itself. If we record design expectations even for routine changes, then a change we thought was routine that turns out to touch far more than expected has told us something. It was in the wrong quadrant, and the design has a misfit we hadn't seen. That is the moment to take it out of the pipeline and look at the design, rather than letting the agent quietly absorb the cost.</p>\n<h2>Sensing at Machine Speed</h2>\n<p>I think specs are worth writing, and spec-driven development is a reasonable response to agents filling gaps with guesses. But a spec treated as a work order, which becomes the truth once the code is merged, captures product learning badly and design learning not at all. For as long as people have been writing software, a change like the fourteen-file one has told someone that the design no longer fits the domain, and good teams have learned to listen. Agents remove the effort and, unless we are careful, the information along with it. This is where the factory metaphor fails most quietly. A factory assumes the design was settled before production began, so it has no use for a signal that the design is wrong. In software that signal is the thing we most need to keep. If coding agents give us design engineering at machine speed, we need sensing at machine speed too, and that means deliberately building back the feedback that friction used to provide.</p>"
+        },
+        "article_url_slug": {
+          "type": "url_slug",
+          "name": "Title Url Slug",
+          "value": "specs-agents-and-lost-design-signals"
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "Spec-driven development is the software factory in practice. Why coding agents absorb the friction that signals design misfit, and how specs could rebuild it."
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": "spec-driven development, OpenSpec, AI coding agents, software design, refactoring, Ousterhout, hypothesis-driven development, design engineering"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Building software produces two kinds of learning: whether the product does the right thing, and whether the design fits the domain. Spec-driven development, the factory's \"spec in, software out\" in practice, can be adapted to capture the first. The second has always depended on the friction of changing code, which coding agents absorb, so we need specs and practices that deliberately rebuild the design signals agents are removing."
+        },
+        "article_topics": {
+          "type": "taxonomy",
+          "name": "Article Topics",
+          "taxonomy_group": "article_topics",
+          "value": [
+            {
+              "name": "AI",
+              "codename": "ai"
+            },
+            {
+              "name": "Patterns and Practices",
+              "codename": "patterns_and_practices"
+            },
+            {
+              "name": "Engineering Leadership",
+              "codename": "engineering_leadership"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "0a116453-d9b8-4700-92fc-3cd70f80ce23",
+        "name": "Goldilocks abstraction",
+        "codename": "goldilocks_abstraction",
+        "language": "en-GB",
+        "type": "article",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "Goldilocks abstraction for maintainable code"
+        },
+        "publish_date": {
+          "type": "date_time",
+          "name": "Publish Date",
+          "value": "2020-09-30T00:00:00Z",
+          "display_timezone": null
+        },
+        "body": {
+          "type": "rich_text",
+          "name": "Body",
+          "images": {},
+          "links": {},
+          "modular_content": [
+            "f941b4e4_7bd6_0109_c7f2_05039d15ea6c",
+            "ecf99828_1751_0125_fd00_eb50845a4cf4",
+            "n3ddaf739_04c1_017d_8727_767946ac1bb5",
+            "df61c53f_4815_0159_fc68_fe1758fde200",
+            "n90c9bda4_a66d_0174_e520_c0c5c9003f87",
+            "cd9b6533_5c7d_0142_f730_b6ad1e310174",
+            "cc3bcc5e_3bf4_01b1_4d45_f94d87063906"
+          ],
+          "value": "<p>The line of thought for this post started with an excellent <a href=\"https://youtu.be/mwIEYPLXh3A\">talk given by Simon Painter at the .NET Oxford Meetup</a>. He showed how you could use a range of functional techniques to create abstract and reusable utility methods for more maintainable code. We can all agree that duplication is a code smell, but it struck me as Simon demonstrated ever more complex and abstract solutions that there is a tension between abstraction and maintainability. He started his talk by describing situations where he had to spend several days just to understand the existing code in order to be able to identify the one line that needed to be changed to resolve a bug. I've certainly found myself in similar situations, and this just shows how important clarity is to code maintainability. I think it is possible to get wrapped up in our own cleverness, writing code that is certainly elegant, clever and generic, but at the expense of those that come along afterwards to maintain it. Bob Martin makes this point in his book Clean Code:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"f941b4e4_7bd6_0109_c7f2_05039d15ea6c\"></object>\n<p>I think there is a Goldilocks zone for abstraction, just enough to avoid code duplication, but not so much as to create overly complex code that is hard to read and reason about. I'm going to set out my thoughts on how to find the right level of abstraction for you, and more importantly for your team. Here is how to stay in the Goldilocks zone.</p>\n<p>Let me begin by using some code from <a href=\"https://www.manning.com/books/c-sharp-in-depth-fourth-edition\">C# in Depth by Jon Skeet (Fourth Edition)</a> for the purposes of illustration. Chapter 11 deals with tuples and in one example he takes as a starting point the following straightforward solution to generating the Fibonacci sequence:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"ecf99828_1751_0125_fd00_eb50845a4cf4\"></object>\n<p>He refactors this to the following using tuples:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"n3ddaf739_04c1_017d_8727_767946ac1bb5\"></object>\n<p>As he says, this version is beautiful. Not only is it more succinct, the use of a tuple actually makes the code easier to understand, the right tool for the job. There are less variables to reason about, and no confusing variable names like \"nextNext\". However, Jon goes on to say that he finds it hard to resist generalizing further, and provides the following more abstract solution:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"df61c53f_4815_0159_fc68_fe1758fde200\"></object>\n<p>This solution is certainly more general, more abstract. We have a way of generating many mathematical sequences using the same function. However, it is more complicated to reason about. We have two generic types to deal with, two func parameters, more abstract variables and the usage requires us to engage in complex reasoning about the parameters we need to supply. How do we decide if this is an elegant solution or a step too far?</p>\n<h2>Single Read Comprehension</h2>\n<p>I think we should aim to write code that can be understood in a single reading. I should be able to walk through the code and understand its <em>intent</em> in one reading. When I use the word \"intent\" I mean that there might be some nuances that require further reasoning, but such details should not be critical to the code's purpose.</p>\n<p>You might say that such a stance would lead to simple and imperative code but the best developers are able to deal with complex problem domains in an elegant and yet comprehensible way. You look at the code and it makes the solution seem <em>obvious</em>. This skill should really receive more recognition in development but we don't even have a term for it (maybe \"clean coder\" in honour of Uncle Bob). Any developer can write code that a computer can understand, but the real trick (especially where maintainability is the focus) is writing code that your team can understand (or the future you that will come back to it after several months or years). I'd rather trade a few clock cycles or lines of code for easier comprehension. This is why naming is so important, and why self documenting code with no need for comments should be valued.</p>\n<p>I don't mean to be dogmatic on this point (we'll come to some exceptions shortly) but it is a useful heuristic, a kind of code smell if you encounter code that needs multiple readings to comprehend. I'll refer to it as the single read comprehension principle in what follows. It makes a natural bedfellow to other coding principles such as the single responsibility principle which helps to foster readability through separation of concerns.</p>\n<h2>Leave Nobody Behind</h2>\n<p>As a further standard to aim at, I think the single read comprehension principle should be pitched to cover <em>your whole team</em>. Aim for code that even the most junior member of your team can understand on a single pass. One or two rocket surgeons should not set the level. I think that taking this approach is an excellent chance to bring on the weakest members of the team. You should aim for <a href=\"https://en.wikipedia.org/wiki/Psychological_safety\">psychological safety</a> in your team, there should be no negative outcome from someone saying they don't understand a piece of code. This should provide a learning opportunity, whereby the more experienced members of the team can provide mentorship. If repeated attempts to explain the code fail, then this could indicate that the person is not a great fit for the team. That might sound harsh, but ultimately it isn't fair on them or the team if they don't have the intellect or inclination to progress their skills in a way that matches the standard that the team aspires to.</p>\n<p>Going for a whole team approach also avoids the pitfall of the hero developer. I've seen many instances where a team has a hugely talented outlier and that person ends up being the only one who can maintain parts of the code, or even whole projects. That isn't good for them, as they end up overworked and frustrated, and isn't good for the rest of the team who miss an opportunity to learn from a more talented developer. Typically the rest of the team disengages and apathy takes hold. Use the hero to pull the whole team upwards.</p>\n<p>On the flip side, if every member of the team is awesome, all highly familiar with functional programming techniques for example, then there is no issue with Funcs all over the place and Funcs returning Funcs returning Funcs. They'll all be able to pass the single read comprehension principle.</p>\n<h2>Is The Complexity Below the Surface?</h2>\n<p>A balancing consideration to the single read comprehension principle is where the complexity lies. In the Fibonacci example above the complexity of the abstracted version is exposed to the consumer. The funcs I have to provide do the lion's share of the work and I need to do the thinking about how they fit together. Contrast this with LINQ and something like the <code>Select</code> extension. A single predicate lambda expression is easy to reason about and its intent (identifying whether an item should be returned) is obvious.</p>\n<p>The real trick when abstracting functionality is to encapsulate the complexity within the method. The consumption should be obvious and natural for the user, and this can warrant creating a function whose internal workings are not as easy to grasp. Simon provides an interesting case to consider with this method:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"n90c9bda4_a66d_0174_e520_c0c5c9003f87\"></object>\n<p>Here Simon is dealing with the annoying behaviour of dictionaries whereby they throw errors if the key does not exist. Now this code is not exactly complicated, but it does return a Func, so we already get into the abstraction of treating functions as objects. We then layer on the fact that this relies on a closure in order to keep the dictionary in scope, the variable is instantiated and immediately transmogrified into a Func so we leak a little bit of what is going on. Why not refactor to something a little more mundane like this:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"cd9b6533_5c7d_0142_f730_b6ad1e310174\"></object>\n<p>This is a standard extension method and so the usage and intent are clear and easy. We don't really have much complexity under the hood in either case, but you see the point about being wary of exposing unnecessary abstraction. Closures may be ubiquitous in modern C# code but look around your development team and ask yourself how many developers could tell you what is actually going on under the hood (see the excellent explanation in the aforementioned book by Jon Skeet). I'd argue that for most development teams, this simpler version is more likely to keep you in the Goldilocks zone.</p>\n<h2>Mental Capacity, Moving Parts and Cognitive Chunking</h2>\n<p>One of the factors in readability is how many elements you have to mentally juggle at any point. Your frontal lobes can only hold so much in working memory and you have probably heard of the highly cited <a href=\"http://psychclassics.yorku.ca/Miller/\">Magical Number Seven, Plus or Minus Two</a> study by George A. Miller. Whilst the reference to particular numbers and \"magic\" is a little tongue in cheek, it recognises that working memory is pretty limited. If you are writing code that requires more than seven items to be held in consideration in order to understand the function then it is probably time to refactor. Jeff Atwood makes some great points on this in a <a href=\"https://blog.codinghorror.com/the-magical-number-seven-plus-or-minus-two/\">blog article on the magical number seven</a>:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"cc3bcc5e_3bf4_01b1_4d45_f94d87063906\"></object>\n<p>This is why Jon Skeet's deployment of a tuple is so neat in the Fibonacci example. We reduce two variables to one, and although that single variable still holds two numbers they are conceptually related and we can chunk this as a single entity. This is how chess masters are able to quickly look at a board and see a move - they are not seeing the individual pieces but rather <em>groups</em> of pieces. If you can find ways to help the reader chunk information then this can aid in achieving single read comprehension. One way to do this is to create classes to group parameters as logical entities, a good practice anyway as you can then deploy smart constructors to validate them.</p>\n<p>The limits on what people can hold in mind should make you cautious about going beyond two levels of wrapped entities. An <code>IEnumerable&lt;IEnumerable&lt;T&gt;&gt;</code> might be OK but going further makes comprehension difficult.</p>\n<h2>Does the Abstraction Earn Its Keep?</h2>\n<p>An obvious consideration in weighing up the utility of a complex abstraction is how many places it can be used in your project. If your bit of cleverness only earns you two or three usages then really be honest with yourself about whether it is worth it. If it gives you tens or hundreds of usages then maybe that provides a justification for breaking single read comprehension and straying out of the Goldilocks zone.</p>\n<h2>Wrap Up</h2>\n<p>At its heart, trying to stay in the Goldilocks zone is about favouring comprehensibility over cleverness. As Simon points out in his talk, the build phase of most projects is a tiny part of their existence, for the vast majority of the time they are in maintenance mode. The developers carrying out this work are unlikely to be the strongest in the team, so a focus on code clarity reaps more rewards than a focus on complexity and abstraction.</p>\n<p>I'd love to know what you think. Can you suggest additional ways of assessing code maintainability? Is the single read comprehension principle an interesting principle? What the hell should we call developers that write clear code?</p>"
+        },
+        "article_url_slug": {
+          "type": "url_slug",
+          "name": "Title Url Slug",
+          "value": "goldilocks-abstraction-for-maintainable-code"
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "My thoughts on how to achieve the right level of abstraction in your code for optimum maintainability"
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": "Maintainable code,functional programming,abstraction,code complexity"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Keeping code DRY is a good thing, but doing so with clever abstractions can result in complexity that reduces clarity, making the code harder to maintain. I think there is a Goldilocks zone for abstraction, just enough to avoid code duplication, but not so much as to create overly complex code that is hard to understand and reason about."
+        },
+        "article_topics": {
+          "type": "taxonomy",
+          "name": "Article Topics",
+          "taxonomy_group": "article_topics",
+          "value": [
+            {
+              "name": "Patterns and Practices",
+              "codename": "patterns_and_practices"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "b8a694df-1c78-4c4a-bcc1-1a0250e27140",
+        "name": "Lessons from the 2019 Season",
+        "codename": "lessons_from_the_2019_season",
+        "language": "en-GB",
+        "type": "article",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-06-09T12:16:54.318075Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "Lessons from the 2019 Season"
+        },
+        "publish_date": {
+          "type": "date_time",
+          "name": "Publish Date",
+          "value": "2020-06-08T00:00:00Z",
+          "display_timezone": null
+        },
+        "body": {
+          "type": "rich_text",
+          "name": "Body",
+          "images": {
+            "ea7e7902-687b-4800-bc98-433ca0c2f124": {
+              "image_id": "ea7e7902-687b-4800-bc98-433ca0c2f124",
+              "description": "Keeping my focus in the Tour of Cambridgeshire Chrono",
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/d51c1aa2-56d2-4c78-9e5f-0528a738a0ba/5370_20190601_112442_159677033_original.JPG",
+              "width": 4000,
+              "height": 2667
+            },
+            "7b19eaca-3400-4d21-b7ce-aa575b37ad06": {
+              "image_id": "7b19eaca-3400-4d21-b7ce-aa575b37ad06",
+              "description": "Team Chrono - pretty good matchy matchy effort, Chris Boddy is on the front, I'm second man, Andy behind me and Chris Loake behind him.",
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/c6be7377-e462-4f06-b553-69432b574b62/5370_20190601_152957_159675395_original.JPG",
+              "width": 4000,
+              "height": 2667
+            },
+            "b83d67a2-d8d4-4fad-974c-da54621d70c5": {
+              "image_id": "b83d67a2-d8d4-4fad-974c-da54621d70c5",
+              "description": "A rare treat of a proper podium moment at the presentation ceremony for the Team Chrono at the Tour of Cambridgeshire",
+              "url": "https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/517b7a8d-e403-4f52-ae75-ff4f269ee55d/IMG_0632.jpeg",
+              "width": 1280,
+              "height": 960
+            }
+          },
+          "links": {
+            "b85f4384-02e8-491e-992b-64a232c3e659": {
+              "codename": "mntc_2019_report",
+              "type": "article",
+              "url_slug": "british-cycling-masters-national-track-cycling-championships-2019-report"
+            }
+          },
+          "modular_content": [
+            "n74b56e82_ce32_0111_359b_92fb6593c025",
+            "n0804f163_44aa_01a0_1759_d7f009ac2481"
+          ],
+          "value": "<p>Competitive sport is about pushing yourself to see what you can achieve. Setting goals at the right level of attainability is tricky to get right. Too easy and you might not achieve your potential, too hard and failure may bring negative emotions and a loss of motivation. I set myself tough goals for 2019, and having not met them I finished the season feeling disappointed in myself. With no racing to occupy me at the moment due to Coronavirus I thought I'd reflect on the 2019 season and re-evaluate it with a more positive mindset and draw up some lessons for my 2021 goal setting.</p>\n<h2>My Goals for 2019</h2>\n<p>First let me set out the goals that I wanted to achieve in 2019. The list is very short (something that we'll get to in a moment):</p>\n<ul>\n  <li>Win the British Masters National Track Championships Individual Pursuit (40-44)</li>\n  <li>Win the World Masters National Track Championships Individual Pursuit (40-44)</li>\n</ul>\n<p>I haven't tended to be very methodical or detailed in my goal setting. I usually just set my sights on one or two key goals for the season, and 2019 was no exception. I guess my reasoning has been that it is better to do one thing well and not risk spreading myself too thin.</p>\n<p>For the last couple of years I have really focused on the individual pursuit. It is an event that is all about the detail, both technically and physically, and that really appeals to me. There is something that is equal parts fascinating and frustrating in exploring every little modification to gain tenths of a second. One of the downsides of track cycling, especially the individual pursuit, is that there are very few events throughout the year and what events there are tend to be pretty big ones.&nbsp;</p>\n<p>Having won National titles in the individual pursuit before it was natural to want to set this as a goal. I knew it would be tough if the reigning champion, Jonathan Gildea, was racing but I'd done times approaching his in the past so I thought it was not beyond the realms of possibility.</p>\n<p>Aiming for a World title was definitely ambitious. I was at the top of the 40-44 age category but my overarching ambition is to win a World Masters title so I figured it should go on the list.</p>\n<h2>The Results</h2>\n<p>I've already written a report on the <a data-item-id=\"b85f4384-02e8-491e-992b-64a232c3e659\" href=\"\">British Masters Track Championships</a>, so no need to cover that in depth. Suffice to say, Jonathan turned up and beat me by a significant margin.</p>\n<p>I've not had the inclination to write up a report on the World Masters, and part of that has been the feeling of disappointment. The start list for the individual pursuit did not have any names that I recognised on it, and that led to a feeling that I really might have a chance. In minor events in September I'd beaten my previous best times by some margin. In the British Masters Cycle Racing Track Championships I'd smashed my previous personal best by over a second with 3:24.704. That time was half a second faster than the official age group National record held by Gildea but the event did not have a gated start, and was not held under British Cycling regulations. A week later in a 42 Degrees event I'd gone nearly as fast with a 3:25.135 to officially retake the National record. Going into Worlds I knew that if I could reproduce that speed then I'd stand a pretty good chance.</p>\n<p>Fast forward to the event, in which I was placed in the final heat of the qualifying rounds, no doubt due to those times and my previous silver medal. As I sat waiting for my heat I watched a new age group World best performance of 3:21.057 being set by Ben Neppl, a guy I'd never heard of before, but clearly a huge talent. I knew that there was simply no way that I could touch a performance like that and it left me feeling totally deflated. It really messed with my focus and I was only able to do a 3:27.215. I came perilously close to throwing away the chance to ride against Neppl for the gold, only beating the third place rider, Ed Nicholson, by 1 second. Not a tiny margin for the individual pursuit, but also not a comfortable one.</p>\n<p>In the gold final I rode for pride more than anything else. My goal was simply not to be caught and I just about achieved that. Neppl backed up his earlier ride with a scorching 3:21.907 to my pedestrian 3:29.682. I'd gone from dreaming of victory to desperately trying not to be lapped. At the time that was a bitter pill to swallow.</p>\n<h2>The Lessons</h2>\n<p>So I finished the season feeling like I'd let myself down with 0/2. Looking back, I think that was totally the wrong way to look at things. I'll try to reset the narrative and provide some more positive lessons from the season. I hope this will lead to a more positive outlook for 2021.</p>\n<h3>Celebrate success wherever you find it</h3>\n<p>I've already described how I smashed my personal best for the individual pursuit. If you'd offered me that at the start of the year I would have bitten your arm off. Retaking the National age group record from Gildea was also a great achievement. Neither was an explicit goal, but I should have given myself much more credit for them. I did not value them because they came in minor events, but rather than feeling frustration about not being able to reproduce that form on the big occasion, I should have enjoyed them all the more for being unexpected.</p>\n<p>In a similar vein I'd put in a really strong ride at the Tour of Cambridgeshire Chrono, going significantly faster than my previous best on the course and riding into 5th place to qualify for the UCI Gran Fondo World Championships.&nbsp;</p>\n<figure data-asset-id=\"ea7e7902-687b-4800-bc98-433ca0c2f124\" data-image-id=\"ea7e7902-687b-4800-bc98-433ca0c2f124\"><img src=\"https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/d51c1aa2-56d2-4c78-9e5f-0528a738a0ba/5370_20190601_112442_159677033_original.JPG\" data-asset-id=\"ea7e7902-687b-4800-bc98-433ca0c2f124\" data-image-id=\"ea7e7902-687b-4800-bc98-433ca0c2f124\" alt=\"Keeping my focus in the Tour of Cambridgeshire Chrono\"></figure>\n<p>Those Championships were taking place on a flat course in Poland which did not suit me, so I did not plan to race there anyway. The Chrono therefore wasn't a major target and so I did not give myself any kudos for the result.</p>\n<p>I also managed my best ever result in the Points Race at the British Masters Nationals with a silver behind Gildea. Managing to take a lap on the field as highly marked riders is not easy so we did it the hard way. Coming hot on the heels of my second place in the Individual Pursuit it was overshadowed by that disappointment, but that's not the right stance to take.</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"n74b56e82_ce32_0111_359b_92fb6593c025\"></object>\n<h3>It Is Supposed To Be Fun</h3>\n<p>Like many amateur athletes, I can be guilty of draining all of the fun out of what is, after all, a hobby. The individual pursuit is, by definition, a solo effort. Time trialling is also largely an individual discipline, but there were opportunities in 2019 to enjoy good camaraderie and team success. The team time trial at the Tour of Cambridgeshire was a particular highlight. A load of AeroCoach riders were at the event, which made it a great opportunity to catch up. We entered two teams in the road bike team time trial event and I got the opportunity to ride with a super strong lineup featuring National 24 Hour Champion, Andy Jackson, former GB rower Chris Boddy and the strong tester Chris Loake.</p>\n<figure data-asset-id=\"7b19eaca-3400-4d21-b7ce-aa575b37ad06\" data-image-id=\"7b19eaca-3400-4d21-b7ce-aa575b37ad06\"><img src=\"https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/c6be7377-e462-4f06-b553-69432b574b62/5370_20190601_152957_159675395_original.JPG\" data-asset-id=\"7b19eaca-3400-4d21-b7ce-aa575b37ad06\" data-image-id=\"7b19eaca-3400-4d21-b7ce-aa575b37ad06\" alt=\"Team Chrono - pretty good matchy matchy effort, Chris Boddy is on the front, I'm second man, Andy behind me and Chris Loake behind him.\"></figure>\n<p>Although there was not a particularly strong field in 2019 for this event, it was still satisfying to get the win by over a minute. I should also have reflected on feeling pretty good in such strong company, even being able to push on strongly in the closing stages alongisde Chris Boddy.</p>\n<figure data-asset-id=\"b83d67a2-d8d4-4fad-974c-da54621d70c5\" data-image-id=\"b83d67a2-d8d4-4fad-974c-da54621d70c5\"><img src=\"https://assets-us-01.kc-usercontent.com:443/0012f3d4-cb4e-0087-cb65-5a2a05d484fc/517b7a8d-e403-4f52-ae75-ff4f269ee55d/IMG_0632.jpeg\" data-asset-id=\"b83d67a2-d8d4-4fad-974c-da54621d70c5\" data-image-id=\"b83d67a2-d8d4-4fad-974c-da54621d70c5\" alt=\"A rare treat of a proper podium moment at the presentation ceremony for the Team Chrono at the Tour of Cambridgeshire\"></figure>\n<p>The chance to share a sporting experience is a rare one in our sport and all the more important for that. I'm going to try and make sure that I plan for more opportunities to compete with my teammates in 2021.</p>\n<h3>Life Sometimes Gets In The Way</h3>\n<p>A changed jobs midway through 2019, and learning lots of new technology and processes in my new role was mentally exhausting. I didn't adjust my sporting expectations and tried to push through to World Masters with the same goal. Whilst I managed to peak in Spetember with those fantastic PBs, I think by the time Worlds came around I was pretty exhausted. I felt like I was running on fumes by the end of the Points Race.</p>\n<p>On reflection I should have adjusted my goals based on life events. Stress comes in many guises, most of which can't by measured and mapped like TSS. There is no shame in taking expectations down a peg or two in such circumstances.&nbsp;</p>\n<h3>Use A Tiered Goal Framework</h3>\n<p>I think the most important lesson from last season is that setting only a few ambitious goals is a recipe for disappointment. Over the off season I read <a href=\"https://www.amazon.co.uk/Champions-Mind-Jim-Afremow/dp/1623365627\">The Champion's Mind by Jim Afremow</a> and he suggests a three-level system:</p>\n<object type=\"application/kenticocloud\" data-type=\"item\" data-rel=\"component\" data-codename=\"n0804f163_44aa_01a0_1759_d7f009ac2481\"></object>\n<p>I was guilty of only setting gold goals. For 2021 I'm going to give myself tiered goals like this. Looking back at 2019, if I'd taking this approach the scorecard would have looked a lot healthier, with a couple of silvers and a number of bronzes.</p>\n<p>Let's just hope that we do get some racing next year!</p>"
+        },
+        "article_url_slug": {
+          "type": "url_slug",
+          "name": "Title Url Slug",
+          "value": "lessons-from-the-2019-season"
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "A reflection on my 2019 racing season"
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": "Cycling, time trials, track cycling"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Competitive sport is about pushing yourself to see what you can achieve. I set myself tough goals for 2019, and having not met them I finished the season feeling disappointed in myself. With no racing to occupy me at the moment due to Coronavirus I thought I'd reflect on the 2019 season and revaluate it with a more positive mindset. "
+        },
+        "article_topics": {
+          "type": "taxonomy",
+          "name": "Article Topics",
+          "taxonomy_group": "article_topics",
+          "value": [
+            {
+              "name": "Cycling",
+              "codename": "cycling"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "modular_content": {
+    "bc61aa37_39df_01f9_dcd0_252f564afe98": {
+      "system": {
+        "id": "bc61aa37-39df-01f9-dcd0-252f564afe98",
+        "name": "bc61aa37-39df-01f9-dcd0-252f564afe98",
+        "codename": "bc61aa37_39df_01f9_dcd0_252f564afe98",
+        "language": "en-GB",
+        "type": "attributed_quote",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-11-27T09:36:34.3123426Z"
+      },
+      "elements": {
+        "text": {
+          "type": "text",
+          "name": "Text",
+          "value": "For each desired change, make the change easy (warning: this may be hard), then make the easy change."
+        },
+        "author": {
+          "type": "text",
+          "name": "Author",
+          "value": "Kent Beck"
+        }
+      }
+    },
+    "cc3bcc5e_3bf4_01b1_4d45_f94d87063906": {
+      "system": {
+        "id": "cc3bcc5e-3bf4-01b1-4d45-f94d87063906",
+        "name": "cc3bcc5e-3bf4-01b1-4d45-f94d87063906",
+        "codename": "cc3bcc5e_3bf4_01b1_4d45_f94d87063906",
+        "language": "en-GB",
+        "type": "rich_blockquote",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z"
+      },
+      "elements": {
+        "text": {
+          "type": "rich_text",
+          "name": "Text",
+          "images": {},
+          "links": {},
+          "modular_content": [],
+          "value": "<ul>\n  <li>In a well-designed system, you should never need to fall back on your faulty, unreliable short-term memory.</li>\n  <li>The fewer bits of information users have to remember, the better.</li>\n  <li>Use chunking and grouping aggressively to reduce the amount of information to remember.</li>\n</ul>"
+        }
+      }
+    },
+    "cd9b6533_5c7d_0142_f730_b6ad1e310174": {
+      "system": {
+        "id": "cd9b6533-5c7d-0142-f730-b6ad1e310174",
+        "name": "cd9b6533-5c7d-0142-f730-b6ad1e310174",
+        "codename": "cd9b6533_5c7d_0142_f730_b6ad1e310174",
+        "language": "en-GB",
+        "type": "code_block",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z"
+      },
+      "elements": {
+        "code": {
+          "type": "text",
+          "name": "Code",
+          "value": "public static TValue LookupWithDefault<TKey, TValue>(\n    this IDictionary<TKey, TValue> @this, TKey key,\n    TValue defaultValue)\n{\n    return @this.ContainsKey(key) \n            ? @this[key]\n            : defaultValue;\n}\n\nvar doctor = doctors.LookupWithDefault(1, \"Unknown\");"
+        },
+        "language": {
+          "type": "text",
+          "name": "Language",
+          "value": "csharp"
+        }
+      }
+    },
+    "df61c53f_4815_0159_fc68_fe1758fde200": {
+      "system": {
+        "id": "df61c53f-4815-0159-fc68-fe1758fde200",
+        "name": "df61c53f-4815-0159-fc68-fe1758fde200",
+        "codename": "df61c53f_4815_0159_fc68_fe1758fde200",
+        "language": "en-GB",
+        "type": "code_block",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z"
+      },
+      "elements": {
+        "code": {
+          "type": "text",
+          "name": "Code",
+          "value": "static IEnumerable<TResult> GenerateSequence<TState, TResult>(\n    TStateseed,\n    Func<TState, TState> generator,\n    Func<TState, TResult> resultSelector)\n{\n    var state = seed;\n    while (true)\n    {\n        yield return resultSelector(state);\n        state = generator(state);\n    }\n}\n\nvar fibonacci = GenerateSequence(\n    (current: 0, next: 1),\n    pair => (pair.next, pair.current + pair.next),\n    pair => pair.current);"
+        },
+        "language": {
+          "type": "text",
+          "name": "Language",
+          "value": "csharp"
+        }
+      }
+    },
+    "ecf99828_1751_0125_fd00_eb50845a4cf4": {
+      "system": {
+        "id": "ecf99828-1751-0125-fd00-eb50845a4cf4",
+        "name": "ecf99828-1751-0125-fd00-eb50845a4cf4",
+        "codename": "ecf99828_1751_0125_fd00_eb50845a4cf4",
+        "language": "en-GB",
+        "type": "code_block",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z"
+      },
+      "elements": {
+        "code": {
+          "type": "text",
+          "name": "Code",
+          "value": "static IEnumerable<int> Fibonacci()\n{\n    int current = 0;\n    int next = 1;\n    while (true)\n    {\n        yield return current;\n        int nextNext = current + next;\n        current = next;\n        next = nextNext;\n    }\n}"
+        },
+        "language": {
+          "type": "text",
+          "name": "Language",
+          "value": "csharp"
+        }
+      }
+    },
+    "f941b4e4_7bd6_0109_c7f2_05039d15ea6c": {
+      "system": {
+        "id": "f941b4e4-7bd6-0109-c7f2-05039d15ea6c",
+        "name": "f941b4e4-7bd6-0109-c7f2-05039d15ea6c",
+        "codename": "f941b4e4_7bd6_0109_c7f2_05039d15ea6c",
+        "language": "en-GB",
+        "type": "blockquote",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z"
+      },
+      "elements": {
+        "text": {
+          "type": "text",
+          "name": "Text",
+          "value": "...the ratio of time spent reading vs. writing is well over 10:1. We are constantly reading old code as part of the effort to write new code. Because this ratio is so high, we want the reading of code to be easy, even if it makes the writing harder. Of course there’s no way to write code without reading it, so making it easy to read actually makes it easier to write."
+        }
+      }
+    },
+    "n05d8f0c1_02ae_0119_de5e_86d31b402ce4": {
+      "system": {
+        "id": "05d8f0c1-02ae-0119-de5e-86d31b402ce4",
+        "name": "05d8f0c1-02ae-0119-de5e-86d31b402ce4",
+        "codename": "n05d8f0c1_02ae_0119_de5e_86d31b402ce4",
+        "language": "en-GB",
+        "type": "code_block",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-11-27T09:36:34.3123426Z"
+      },
+      "elements": {
+        "code": {
+          "type": "text",
+          "name": "Code",
+          "value": "# Illustrative only: hypotheses and observations recorded alongside a change\nchange: add-partial-refunds\nproduct:\n  belief: Customers who can refund part of an order will contact support less\n  evidence: Refund-related support tickets fall by 20% within a month of release\n  status: unvalidated\ndesign:\n  expected_to_touch: [Payments, Refunds]\n  should_not_touch: [Orders, Invoicing]\n  new_concepts: none expected\nobserved:\n  touched: [Payments, Refunds, Orders, Invoicing, Reporting]\n  new_concepts: [RefundAllocation]\n  agent_friction: Order totals are recalculated in three places and each needed the same change\nresponse: Consolidate order total calculation before the next payments change"
+        },
+        "language": {
+          "type": "text",
+          "name": "Language",
+          "value": "yaml"
+        }
+      }
+    },
+    "n0804f163_44aa_01a0_1759_d7f009ac2481": {
+      "system": {
+        "id": "0804f163-44aa-01a0-1759-d7f009ac2481",
+        "name": "0804f163-44aa-01a0-1759-d7f009ac2481",
+        "codename": "n0804f163_44aa_01a0_1759_d7f009ac2481",
+        "language": "en-GB",
+        "type": "blockquote",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-06-09T12:16:54.318075Z"
+      },
+      "elements": {
+        "text": {
+          "type": "text",
+          "name": "Text",
+          "value": "Consider using a three-level goal system to determine your achievement levels at a training session, during the next competition, or in your upcoming season: 1) bronze, 2) silver, and 3) gold. In this system, bronze symbolises a desired result that would be a good outcome based on a reasonable assessment of past performances and current capabilities. Silver refers to a significant improvement. Finally, gold is equivalent to achieving a best time or delivering a major performance breakthrough."
+        }
+      }
+    },
+    "n3ddaf739_04c1_017d_8727_767946ac1bb5": {
+      "system": {
+        "id": "3ddaf739-04c1-017d-8727-767946ac1bb5",
+        "name": "3ddaf739-04c1-017d-8727-767946ac1bb5",
+        "codename": "n3ddaf739_04c1_017d_8727_767946ac1bb5",
+        "language": "en-GB",
+        "type": "code_block",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z"
+      },
+      "elements": {
+        "code": {
+          "type": "text",
+          "name": "Code",
+          "value": "static IEnumerable<int> Fibonacci()\n{\n    var pair = (current: 0, next: 1);\n    while (true)\n    {\n        yield return pair.current;\n        pair = (pair.next, pair.current + pair.next);\n    }\n}"
+        },
+        "language": {
+          "type": "text",
+          "name": "Language",
+          "value": "csharp"
+        }
+      }
+    },
+    "n43ae8b54_af23_01a8_fc67_47b05937dc08": {
+      "system": {
+        "id": "43ae8b54-af23-01a8-fc67-47b05937dc08",
+        "name": "43ae8b54-af23-01a8-fc67-47b05937dc08",
+        "codename": "n43ae8b54_af23_01a8_fc67_47b05937dc08",
+        "language": "en-GB",
+        "type": "attributed_quote",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-11-27T09:36:34.3123426Z"
+      },
+      "elements": {
+        "text": {
+          "type": "text",
+          "name": "Text",
+          "value": "The list of fitness criteria is infinite and unknowable."
+        },
+        "author": {
+          "type": "text",
+          "name": "Author",
+          "value": "Daniel Jackson, What is a design problem?"
+        }
+      }
+    },
+    "n4d4ff349_0257_01cf_f436_048ff3a0ad5d": {
+      "system": {
+        "id": "4d4ff349-0257-01cf-f436-048ff3a0ad5d",
+        "name": "4d4ff349-0257-01cf-f436-048ff3a0ad5d",
+        "codename": "n4d4ff349_0257_01cf_f436_048ff3a0ad5d",
+        "language": "en-GB",
+        "type": "attributed_quote",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-11-27T09:36:34.3123426Z"
+      },
+      "elements": {
+        "text": {
+          "type": "text",
+          "name": "Text",
+          "value": "The descriptions of Spec-Driven development that I have seen emphasize writing the whole specification before implementation. This encodes the (to me bizarre) assumption that you aren't going to learn anything during implementation that would change the specification."
+        },
+        "author": {
+          "type": "text",
+          "name": "Author",
+          "value": "Kent Beck, quoted by Martin Fowler"
+        }
+      }
+    },
+    "n74b56e82_ce32_0111_359b_92fb6593c025": {
+      "system": {
+        "id": "74b56e82-ce32-0111-359b-92fb6593c025",
+        "name": "74b56e82-ce32-0111-359b-92fb6593c025",
+        "codename": "n74b56e82_ce32_0111_359b_92fb6593c025",
+        "language": "en-GB",
+        "type": "blockquote",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-06-09T12:16:54.318075Z"
+      },
+      "elements": {
+        "text": {
+          "type": "text",
+          "name": "Text",
+          "value": "Don't be so focussed on your main goals that you can't enjoy success when it happens!"
+        }
+      }
+    },
+    "n90c9bda4_a66d_0174_e520_c0c5c9003f87": {
+      "system": {
+        "id": "90c9bda4-a66d-0174-e520-c0c5c9003f87",
+        "name": "90c9bda4-a66d-0174-e520-c0c5c9003f87",
+        "codename": "n90c9bda4_a66d_0174_e520_c0c5c9003f87",
+        "language": "en-GB",
+        "type": "code_block",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T11:56:16.8128374Z"
+      },
+      "elements": {
+        "code": {
+          "type": "text",
+          "name": "Code",
+          "value": "public static Func<TKey, TValue> ToLookupWithDefault<TKey, TValue>(\n    this IDictionary<TKey, TValue> @this,\n    TValue defaultValue) =>\n    x => \n        @this.ContainsKey(x) \n            ? @this[x]\n            : defaultValue;\n\nprivate static readonly Func<int, string> GetDoctor = new Dictionary<int, string>\n{\n    {1, \"Willian Hartnell\"},\n    {2, \"Patrick Troughton\"}\n}.ToLookupWithDefault(\"Unknown\");"
+        },
+        "language": {
+          "type": "text",
+          "name": "Language",
+          "value": "csharp"
+        }
+      }
+    }
+  },
+  "pagination": {
+    "skip": 0,
+    "limit": 0,
+    "count": 3,
+    "next_page": ""
+  }
+}

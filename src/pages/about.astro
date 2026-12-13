@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import RichText from '../components/RichText/RichText.astro';
+import { getSection } from '../lib/kontent';
+
+const about = await getSection('about_me');
+---
+
+<Base title={about.name} description={about.metaDescription}>
+  <h1>{about.name}</h1>
+  <RichText value={about.introduction} />
+</Base>

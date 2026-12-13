@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import RichText from '../components/RichText/RichText.astro';
+import { getPhilosophy } from '../lib/kontent';
+
+const philosophy = await getPhilosophy();
+---
+
+<Base title={philosophy.name} description={philosophy.metaDescription}>
+  <div class="content">
+    <h1>{philosophy.name}</h1>
+    <RichText value={philosophy.introduction} />
+  </div>
+  <div class="sidebar">
+    <div>
+      <h2>Selected Papers (PDF)</h2>
+      {philosophy.featuredWork.map((work) => (
+        <div>
+          <h3>
+            <a href={work.url}>{work.title}</a>
+          </h3>
+          <p>{work.summary}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>

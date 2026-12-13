@@ -1,0 +1,202 @@
+{
+  "items": [
+    {
+      "system": {
+        "id": "5177248e-a280-4159-be3a-d7eae7d528ab",
+        "name": "Home",
+        "codename": "home",
+        "language": "en-GB",
+        "type": "home",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-12-06T15:20:52.2140669Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "introduction": {
+          "type": "rich_text",
+          "name": "Introduction",
+          "images": {},
+          "links": {},
+          "modular_content": [],
+          "value": "<p>Hello, I am a software engineering leader, coach, and competitive masters track cyclist.</p>\n<p>I'm currently <strong>Head of Software Product Engineering</strong> at <a href=\"https://auroraer.com\">Aurora Energy Research</a> where I lead engineering teams building software that helps organisations make major decisions in the global energy transition.</p>\n<p>For me, engineering leadership is less about managing individual engineers and more about designing effective systems. That means thinking about team boundaries, cognitive load, architecture, platforms, flow of work, feedback loops and organisational incentives. I’m particularly interested in ideas from systems thinking, Team Topologies, continuous delivery and the research behind DORA and <em>Accelerate</em>.</p>\n<p>But software organisations are human systems too.</p>\n<p>I studied philosophy and psychology to postgraduate level at the University of Oxford and later trained as a transformational coach. Those interests increasingly converge in my leadership practice. Psychology, neuroscience, mindfulness and coaching all provide useful ways of understanding attention, motivation, behaviour and change.</p>\n<p>I’m fascinated by the gap between what people and organisations are capable of and what their environment allows them to achieve.</p>\n<p>Outside work, I explore many of the same questions through competitive cycling. I specialise in the Individual and Team Pursuit on the track. As a member of <a href=\"https://www.instagram.com/wattshopohten/\">WattShop Ohten</a> I am a current UCI Masters 45–54 Team Pursuit World Champion 🌈. I’m also a British Masters Individual Pursuit Champion and UCI Masters World Championship silver medallist.</p>\n<p>Whether the system is an engineering organisation, a human mind or an athlete preparing for competition, I keep coming back to the same themes: <strong>clarity, feedback, adaptation and continuous improvement.</strong></p>\n<p>I use this site to write about the ideas that interest me, particularly software engineering leadership, organisational design, coaching, psychology, philosophy and performance.</p>"
+        },
+        "featured_articles": {
+          "type": "modular_content",
+          "name": "Featured Articles",
+          "value": [
+            "specs__agents_and_lost_design_signals",
+            "the_agentic_software_factory_is_the_wrong_metaphor"
+          ]
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "Personal website of Rob West from Oxford, UK"
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": "rob west, oxford, uk, united kingdom, web developer, philosophy, cycling, track cycling, individual pursuit"
+        }
+      }
+    }
+  ],
+  "modular_content": {
+    "specs__agents_and_lost_design_signals": {
+      "system": {
+        "id": "2a9e40e1-5d8d-4477-b811-9c47c2426890",
+        "name": "Specs, Agents and Lost Design Signals",
+        "codename": "specs__agents_and_lost_design_signals",
+        "language": "en-GB",
+        "type": "article",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-11-27T09:36:34.3123426Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "Specs, Agents and Lost Design Signals"
+        },
+        "publish_date": {
+          "type": "date_time",
+          "name": "Publish Date",
+          "value": "2026-11-16T00:00:00Z",
+          "display_timezone": null
+        },
+        "body": {
+          "type": "rich_text",
+          "name": "Body",
+          "images": {},
+          "links": {},
+          "modular_content": [],
+          "value": "<p>Body omitted from the fixture.</p>"
+        },
+        "article_url_slug": {
+          "type": "url_slug",
+          "name": "Title Url Slug",
+          "value": "specs-agents-and-lost-design-signals"
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "Spec-driven development is the software factory in practice. Why coding agents absorb the friction that signals design misfit, and how specs could rebuild it."
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": "spec-driven development, OpenSpec, AI coding agents, software design, refactoring, Ousterhout, hypothesis-driven development, design engineering"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Building software produces two kinds of learning: whether the product does the right thing, and whether the design fits the domain. Spec-driven development, the factory's \"spec in, software out\" in practice, can be adapted to capture the first. The second has always depended on the friction of changing code, which coding agents absorb, so we need specs and practices that deliberately rebuild the design signals agents are removing."
+        },
+        "article_topics": {
+          "type": "taxonomy",
+          "name": "Article Topics",
+          "taxonomy_group": "article_topics",
+          "value": [
+            {
+              "name": "AI",
+              "codename": "ai"
+            },
+            {
+              "name": "Patterns and Practices",
+              "codename": "patterns_and_practices"
+            },
+            {
+              "name": "Engineering Leadership",
+              "codename": "engineering_leadership"
+            }
+          ]
+        }
+      }
+    },
+    "the_agentic_software_factory_is_the_wrong_metaphor": {
+      "system": {
+        "id": "7d1e0a38-d813-44e4-9af3-f74fa24d4981",
+        "name": "The Agentic Software Factory is the Wrong Metaphor",
+        "codename": "the_agentic_software_factory_is_the_wrong_metaphor",
+        "language": "en-GB",
+        "type": "article",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-09-21T08:19:28.0655225Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "title": {
+          "type": "text",
+          "name": "Title",
+          "value": "The Agentic Software Factory is the Wrong Metaphor"
+        },
+        "publish_date": {
+          "type": "date_time",
+          "name": "Publish Date",
+          "value": "2026-09-19T00:00:00Z",
+          "display_timezone": null
+        },
+        "body": {
+          "type": "rich_text",
+          "name": "Body",
+          "images": {},
+          "links": {},
+          "modular_content": [],
+          "value": "<p>Body omitted from the fixture.</p>"
+        },
+        "article_url_slug": {
+          "type": "url_slug",
+          "name": "Title Url Slug",
+          "value": "the-agentic-software-factory-is-the-wrong-metaphor"
+        },
+        "meta_data__description": {
+          "type": "text",
+          "name": "Description",
+          "value": "Why the agentic software factory is the wrong metaphor: software engineering is design engineering, and AI coding agents should be used to accelerate design and discovery, not to manufacture more code."
+        },
+        "meta_data__keywords": {
+          "type": "text",
+          "name": "Keywords",
+          "value": "agentic engineering, software factory, AI coding agents, design engineering, Dave Farley, Jack Reeves, DORA"
+        },
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "The software factory is back, with AI agents on the line. But software engineering has always been design engineering: code is the design, and the build was automated decades ago. Coding agents don't turn development into manufacturing. They make design and experimentation dramatically cheaper, and that's how we should use them."
+        },
+        "article_topics": {
+          "type": "taxonomy",
+          "name": "Article Topics",
+          "taxonomy_group": "article_topics",
+          "value": [
+            {
+              "name": "AI",
+              "codename": "ai"
+            },
+            {
+              "name": "Engineering Leadership",
+              "codename": "engineering_leadership"
+            },
+            {
+              "name": "Patterns and Practices",
+              "codename": "patterns_and_practices"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pagination": {
+    "skip": 0,
+    "limit": 1,
+    "count": 1,
+    "next_page": ""
+  }
+}

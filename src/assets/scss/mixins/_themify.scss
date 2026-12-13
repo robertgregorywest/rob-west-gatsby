@@ -3,26 +3,47 @@
 
 $theme-map: null !default;
 
+// A body without a theme class means the theme script didn't run (JavaScript
+// is off), so the system preference picks the theme instead.
+$no-theme-class: 'body:not(.light-theme):not(.dark-theme)';
+
 @mixin themify($themes: variables.$themes) {
   @each $theme, $map in $themes {
-    .#{$theme}-theme & {
-      $theme-map: () !global;
-      @each $key, $submap in $map {
-        $value: map.get(map.get($themes, $theme), '#{$key}');
-        $theme-map: map.merge(
-          $theme-map,
-          (
-            $key: $value,
-          )
-        ) !global;
-      }
-
-      @content;
-      $theme-map: null !global;
+    $theme-map: () !global;
+    @each $key, $submap in $map {
+      $value: map.get(map.get($themes, $theme), '#{$key}');
+      $theme-map: map.merge(
+        $theme-map,
+        (
+          $key: $value,
+        )
+      ) !global;
     }
+
+    .#{$theme}-theme & {
+      @content;
+    }
+    @media (prefers-color-scheme: #{$theme}) {
+      #{$no-theme-class} & {
+        @content;
+      }
+    }
+    $theme-map: null !global;
   }
 }
 
 @function themed($key) {
   @return map.get($theme-map, $key);
+}
+
+// Styles for the dark theme only, nested in the selector they apply to.
+@mixin dark-theme {
+  .dark-theme & {
+    @content;
+  }
+  @media (prefers-color-scheme: dark) {
+    #{$no-theme-class} & {
+      @content;
+    }
+  }
 }

@@ -1,0 +1,221 @@
+{
+  "items": [
+    {
+      "system": {
+        "id": "2f3bb4e4-2f1e-4570-b3a1-0529616b939c",
+        "name": ".NET",
+        "codename": "_net",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T12:16:01.3412258Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "All things C# and .NET"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "8eeda0cf-f961-4319-bae8-598b6e2ff5b0",
+        "name": "AI",
+        "codename": "ai",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-09-19T16:24:22.3028745Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "How AI coding agents are changing software engineering, and how to use them well"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "82491135-353b-4990-aa41-d0d40e8ee02d",
+        "name": "Coaching",
+        "codename": "coaching",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2021-07-30T13:47:45.7260846Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Articles on my learnings in transformational coaching practice"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "211cb341-b7c2-4711-b825-13a034ead159",
+        "name": "Cycling",
+        "codename": "cycling",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-03-08T10:54:55.5361156Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Cycling product reviews, racing reports for my track and time trial racing."
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "a1d83686-b0c6-486f-bf78-870fddf666d6",
+        "name": "DevOps",
+        "codename": "devops",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T12:14:37.154562Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Build and release automation using Azure DevOps"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "be7cb11c-3d0f-46e9-a7d9-73522e469d68",
+        "name": "Engineering Leadership",
+        "codename": "engineering_leadership",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-09-19T16:24:19.8893162Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Leading engineering teams and organisations, drawing on systems thinking, flow and organisational design"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "f784f732-2a91-4fe1-983d-7ebaec7b6522",
+        "name": "JavaScript",
+        "codename": "javascript",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T12:34:32.0030689Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Rekindling the love for JS, with a focus on React, Gatsby and Jamstack"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "d0e9dbe9-acfc-43c0-b254-98332be40a2d",
+        "name": "Kontent",
+        "codename": "kontent",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2026-09-12T15:21:40.1668995Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "The headless SaaS CMS platform from Kontent.ai"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "7ee65657-e281-4c2d-8659-662b955f47b1",
+        "name": "Patterns and Practices",
+        "codename": "patterns_and_practices",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-11-18T12:21:40.3848888Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Code design patterns and architectural design considerations"
+        }
+      }
+    },
+    {
+      "system": {
+        "id": "9708da33-7c7b-410b-8b90-a188f722d0ae",
+        "name": "Work Culture",
+        "codename": "work_culture",
+        "language": "en-GB",
+        "type": "tag_summary",
+        "collection": "default",
+        "sitemap_locations": [],
+        "last_modified": "2020-03-08T10:55:18.5680987Z",
+        "workflow": "default",
+        "workflow_step": "published"
+      },
+      "elements": {
+        "summary": {
+          "type": "text",
+          "name": "Summary",
+          "value": "Thoughts on work culture and practices, wellbeing and being a healthy and high performing human."
+        }
+      }
+    }
+  ],
+  "modular_content": {},
+  "pagination": {
+    "skip": 0,
+    "limit": 0,
+    "count": 10,
+    "next_page": ""
+  }
+}

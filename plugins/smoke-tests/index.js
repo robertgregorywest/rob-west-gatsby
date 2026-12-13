@@ -38,7 +38,7 @@ module.exports = {
     await utils.cache.save(browsersPath);
 
     try {
-      // An empty BASE_URL makes Playwright serve the local build (public/).
+      // An empty BASE_URL makes Playwright serve the local build (dist/).
       await utils.run.command('npm run test:e2e', { env: { BASE_URL: '' } });
     } catch (error) {
       utils.build.failBuild(

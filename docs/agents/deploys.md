@@ -21,6 +21,6 @@ netlify api getDeploy --data '{"deploy_id":"<id>"}'                        # sta
 netlify logs --source deploy --deploy-id <id> --since 1d                    # full build log, failed builds too
 ```
 
-In a successful log, `verify:build` prints `articles N/N, journal pages N/N, tag pages N`.
+In a successful log, `verify:build` prints `articles N/N, journal pages N/N, tag pages N`: `dist/` has every page Kontent's content calls for.
 
 Production builds run the smoke tests (`plugins/smoke-tests/`) before publishing. When they fail, nothing is published and the live site keeps the previous deploy. A failure with no matching code change usually means content published in Kontent broke a page. Fix the cause or ask the user, and keep the plugin in `netlify.toml` as it is.
