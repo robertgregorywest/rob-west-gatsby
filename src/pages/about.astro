@@ -1,9 +1,12 @@
 ---
-// Placeholder so the header link resolves (and prefetches) before the page is
-// ported. #119 replaces it.
 import Base from '../layouts/Base.astro';
+import RichText from '../components/RichText/RichText.astro';
+import { getSection } from '../lib/kontent';
+
+const about = await getSection('about_me');
 ---
 
-<Base title="About">
-  <h1>About</h1>
+<Base title={about.name} description={about.metaDescription}>
+  <h1>{about.name}</h1>
+  <RichText value={about.introduction} />
 </Base>

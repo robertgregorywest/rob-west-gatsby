@@ -1,18 +1,18 @@
 ---
+import Base from '../layouts/Base.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page not found | Rob West</title>
-  </head>
-  <body>
-    <main>
-      <h1>Page not found</h1>
-      <p>
-        <a href="/">Go to the home page</a>
-      </p>
-    </main>
-  </body>
-</html>
+<Base>
+  <div>
+    <div class="content">
+      <div class="content__inner">
+        <div class="page">
+          <h1 class="page__title">NOT FOUND</h1>
+          <div class="page__body">
+            <p>Page not found</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
