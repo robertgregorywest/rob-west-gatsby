@@ -1,9 +1,9 @@
-const js = require('@eslint/js');
-const globals = require('globals');
-const astro = require('eslint-plugin-astro');
-const importX = require('eslint-plugin-import-x');
-const tseslint = require('typescript-eslint');
-const prettier = require('eslint-config-prettier');
+import js from '@eslint/js';
+import globals from 'globals';
+import * as astro from 'eslint-plugin-astro';
+import * as importX from 'eslint-plugin-import-x';
+import tseslint from 'typescript-eslint';
+import prettier from 'eslint-config-prettier';
 
 const importSettings = {
   'import-x/extensions': ['.js', '.mjs', '.ts', '.astro'],
@@ -28,7 +28,7 @@ const sharedRules = {
   'import-x/no-unresolved': ['error', { ignore: ['^astro:'] }],
 };
 
-module.exports = [
+export default [
   {
     ignores: [
       'dist/',
@@ -50,10 +50,6 @@ module.exports = [
     settings: importSettings,
     rules: sharedRules,
   },
-  {
-    files: ['eslint.config.js', 'scripts/**/*.js', 'plugins/**/*.js'],
-    languageOptions: { sourceType: 'commonjs' },
-  },
   ...[
     ...tseslint.configs.strictTypeChecked,
     ...tseslint.configs.stylisticTypeChecked,
@@ -66,7 +62,7 @@ module.exports = [
       parser: tseslint.parser,
       parserOptions: {
         projectService: true,
-        tsconfigRootDir: __dirname,
+        tsconfigRootDir: import.meta.dirname,
       },
       globals: { ...globals.browser, ...globals.node },
     },

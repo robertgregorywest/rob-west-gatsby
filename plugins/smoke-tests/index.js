@@ -12,12 +12,12 @@
  * Chromium is cached between builds with Netlify's build cache. Netlify's
  * build image already has the system libraries it needs.
  */
-const os = require('os');
-const path = require('path');
+import os from 'node:os';
+import path from 'node:path';
 
 const browsersPath = path.join(os.homedir(), '.cache', 'ms-playwright');
 
-module.exports = {
+export default {
   async onPostBuild({ utils }) {
     const context = process.env.CONTEXT;
     if (context !== 'production') {
