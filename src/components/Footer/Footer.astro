@@ -2,17 +2,34 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  &copy; {year} Rob West. All Rights Reserved. Built using{' '}
-  <a href="https://kontent.ai/">Kontent</a> and{' '}
-  <a href="https://astro.build/">Astro</a>.
+<footer class="footer frame">
+  <div class="footer__inner">
+    <span>&copy; {year} Rob West</span>
+    <span>
+      Built with <a href="https://kontent.ai/">Kontent</a> and{' '}
+      <a href="https://astro.build/">Astro</a>
+    </span>
+  </div>
 </footer>
 
 <style>
   .footer {
-    margin-top: var(--space);
-    padding: calc(var(--space) * 0.5) 0 var(--space);
-    border-top: 1px solid var(--foreground);
-    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    padding-block: 1.75rem 2.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .footer a {
+    color: inherit;
   }
 </style>

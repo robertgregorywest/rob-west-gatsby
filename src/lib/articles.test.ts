@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   countByTag,
   formatArticleDate,
+  olderArticle,
+  readingMinutes,
   toTagSummaries,
   type Article,
 } from './articles';
@@ -87,4 +89,29 @@ describe('formatArticleDate', () => {
       expect(formatArticleDate('2019-08-05T00:00:00Z')).toBe('5 Aug 2019');
     }
   );
+});
+
+describe('readingMinutes', () => {
+  it('counts words outside tags at 230 a minute', () => {
+    const html = `<p>${'word '.repeat(690)}</p><h2>Heading</h2>`;
+    expect(readingMinutes(html)).toBe(3);
+  });
+
+  it('is at least one minute', () => {
+    expect(readingMinutes('<p>Short.</p>')).toBe(1);
+    expect(readingMinutes('')).toBe(1);
+  });
+});
+
+describe('olderArticle', () => {
+  const list = [{ slug: 'newest' }, { slug: 'middle' }, { slug: 'oldest' }];
+
+  it('is the next article in a newest-first list', () => {
+    expect(olderArticle(list, 'newest')).toEqual({ slug: 'middle' });
+  });
+
+  it('is undefined for the oldest article or an unknown slug', () => {
+    expect(olderArticle(list, 'oldest')).toBeUndefined();
+    expect(olderArticle(list, 'missing')).toBeUndefined();
+  });
 });

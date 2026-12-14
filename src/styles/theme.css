@@ -1,6 +1,6 @@
 /*
- * Design tokens. Colours follow shadcn/ui's naming (background, foreground,
- * primary), so components from it would pick up the theme.
+ * Design tokens for the Ink design: Inter for headings and interface text,
+ * Newsreader for reading, on white or near-black.
  *
  * Each colour gives its light and dark value with light-dark(), which picks
  * one by the element's color-scheme. The theme class goes on <body> (the
@@ -11,30 +11,41 @@
 
 :root {
   --font-sans:
-    'IBM Plex Sans', system-ui, -apple-system, 'Helvetica Neue', Helvetica,
+    'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Helvetica,
     Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', Newsreader, Georgia, serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular,
+    Menlo, monospace;
 
-  /* Body text size on wider screens; headings are multiples of it. */
-  --text-base: 1.25rem;
+  /* Reading text: 18px on phones, 20px from 685px up (base.css). */
+  --text-body: 1.125rem;
+  --leading-body: 1.55;
 
-  /* One line of 20px text at a 1.625 line height (33px). Vertical spacing is
-     in multiples of it. */
-  --space: 2.0625rem;
+  /* The reading column, and the wider frame of the header and listings. */
+  --measure: 43.75rem;
+  --frame: 70rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  --radius: 0.5rem;
+  --radius-card: 0.875rem;
 }
 
 body {
   color-scheme: light dark;
-  --background: light-dark(#fafafa, hsl(230 25% 18%));
-  --foreground: light-dark(#222, rgb(203 213 224));
-  --primary: rgb(218 7 78);
-  --primary-dark: rgb(175 6 63);
-  --primary-darker: #900533;
-  /* Text on a primary background, in both themes. */
-  --primary-foreground: #fafafa;
-  --quote-background: light-dark(rgb(0 0 0 / 3%), rgb(255 255 255 / 5%));
-  --quote-author: light-dark(var(--primary-dark), var(--foreground));
-  --code-background: #282c34;
-  --code-foreground: light-dark(#abb2bf, var(--foreground));
+  --background: light-dark(#fff, #191919);
+  --foreground: light-dark(#1a1a1a, #e6e6e4);
+  --muted: light-dark(#6b6b6b, #9b9b9b);
+  --rule: light-dark(#e9e9e7, #2f2f2f);
+  --chip: light-dark(#f1f1ef, #262626);
+  --chip-hover: light-dark(#e6e6e3, #313131);
+  --card: light-dark(#f7f7f5, #202020);
+  /* Links are underlined in the accent; text stays in the text colour. */
+  --accent: light-dark(#1f6fc5, #5aa2f0);
+  /* Code blocks stay dark in both themes, for the highlight.js colours. */
+  --code-background: #1f2228;
+  --code-foreground: #d4d8de;
+  --inline-code-background: light-dark(#f1f1ef, #262626);
 }
 
 body.light-theme {

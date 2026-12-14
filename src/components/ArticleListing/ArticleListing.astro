@@ -5,20 +5,39 @@ import ArticleSummary from '../ArticleSummary/ArticleSummary.astro';
 import Pagination from '../Pagination/Pagination.astro';
 import TagListing from '../TagListing/TagListing.astro';
 
-// One page of a paginated article list, with the tags sidebar: the body of
-// the journal and tag pages.
-type Props = { heading: string; articles: Article[]; context: PageContext };
+// One page of a paginated article list, with the topics sidebar: the body of
+// the journal and tag pages. The heading block above the list is the page's
+// own (the `heading` slot).
+type Props = {
+  articles: Article[];
+  context: PageContext;
+  currentTag?: string;
+};
 
-const { heading, articles, context } = Astro.props;
+const { articles, context, currentTag } = Astro.props;
 ---
 
-<div class="content">
-  <h1>{heading}</h1>
-  {articles.map((article) => (
-    <ArticleSummary article={article} />
-  ))}
-  <Pagination {...context} />
+<div class="listing">
+  <div class="listing__main">
+    <slot name="heading" />
+    <ol class="article-list">
+      {articles.map((article) => (
+        <li>
+          <ArticleSummary article={article} />
+        </li>
+      ))}
+    </ol>
+    <Pagination {...context} />
+  </div>
+  <aside class="listing__sidebar">
+    <TagListing current={currentTag} />
+  </aside>
 </div>
-<div class="sidebar">
-  <TagListing />
-</div>
+
+<style>
+  .article-list {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

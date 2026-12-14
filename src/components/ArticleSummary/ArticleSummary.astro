@@ -1,51 +1,94 @@
 ---
 import { formatArticleDate } from '../../lib/articles';
 import type { Article } from '../../lib/kontent';
-import ArticleTags from '../ArticleTags/ArticleTags.astro';
 
-type Props = { article: Article };
+// An article in a listing: a row in the journal and tag pages, or a card on
+// the home page. The title link is the one link; topics are listed as text.
+type Props = { article: Article; variant?: 'row' | 'card' };
 
-const { article } = Astro.props;
+const { article, variant = 'row' } = Astro.props;
+const Heading = variant === 'card' ? 'h3' : 'h2';
 ---
 
-<div class="featured-article">
-  <h2 class="featured-article__title">
+<article class:list={['featured-article', `featured-article--${variant}`]}>
+  <p class="featured-article__date meta">
+    <time datetime={article.published}>
+      {formatArticleDate(article.published)}
+    </time>
+    {article.tags.length > 0 && (
+      <span> · {article.tags.map((tag) => tag.name).join(', ')}</span>
+    )}
+  </p>
+  <Heading class="featured-article__title">
     <a class="featured-article__title-link" href={`/articles/${article.slug}/`}>
       {article.title}
     </a>
-  </h2>
-  <p class="featured-article__date">
-    Published {formatArticleDate(article.published)}
-  </p>
+  </Heading>
   <p class="featured-article__summary">{article.summary}</p>
-  <ArticleTags tags={article.tags} />
-</div>
+</article>
 
 <style>
   .featured-article {
-    padding: 0.9375rem 0;
+    position: relative;
   }
 
-  .featured-article__title {
-    margin-block: 0;
-    line-height: 2.25rem;
+  .featured-article--row {
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--rule);
   }
 
-  .featured-article__title-link {
-    color: var(--foreground);
+  .featured-article--card {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1.75rem;
+    border-radius: var(--radius-card);
+    background: var(--card);
+    transition: background-color 0.2s ease;
   }
 
-  .featured-article__title-link:hover,
-  .featured-article__title-link:focus {
-    color: var(--primary);
+  .featured-article--card:hover {
+    background: var(--chip);
   }
 
   .featured-article__date {
-    margin-block: calc(var(--space) * 0.25) 0;
-    font-size: 0.9375rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .featured-article__title {
+    margin-bottom: 0.625rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+  }
+
+  .featured-article--card .featured-article__title {
+    font-size: 1.625rem;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .featured-article__title-link {
+    text-decoration: none;
+  }
+
+  /* The title link covers the whole card. */
+  .featured-article--card .featured-article__title-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .featured-article__title-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
   }
 
   .featured-article__summary {
-    margin-block: calc(var(--space) * 0.25) 0;
+    color: var(--muted);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
   }
 </style>

@@ -2,8 +2,8 @@
   "name": "Rob West's Website",
   "short_name": "Rob West",
   "start_url": "/",
-  "background_color": "#fafafa",
-  "theme_color": "#222",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "display": "standalone",
   "icons": [
     {

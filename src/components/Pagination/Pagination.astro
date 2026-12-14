@@ -6,35 +6,45 @@ type Props = Pick<PageContext, 'prevPath' | 'nextPath'>;
 const { prevPath, nextPath } = Astro.props;
 ---
 
-<div class="pagination">
-  <div class="pagination__prev">
-    {prevPath && (
-      <a rel="prev" href={prevPath}>
-        ← PREV
-      </a>
-    )}
-  </div>
-  <div class="pagination__next">
-    {nextPath && (
-      <a rel="next" href={nextPath}>
-        → NEXT
-      </a>
-    )}
-  </div>
-</div>
+{(prevPath || nextPath) && (
+  <nav class="pagination" aria-label="Pagination">
+    <div>
+      {prevPath && (
+        <a class="pagination__link" rel="prev" href={prevPath}>
+          ← Newer articles
+        </a>
+      )}
+    </div>
+    <div>
+      {nextPath && (
+        <a class="pagination__link" rel="next" href={nextPath}>
+          Older articles →
+        </a>
+      )}
+    </div>
+  </nav>
+)}
 
 <style>
   .pagination {
     display: flex;
-    margin-top: calc(var(--space) * 0.5);
+    gap: 0.75rem;
+    justify-content: space-between;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
   }
 
-  .pagination__prev,
-  .pagination__next {
-    width: 50%;
+  .pagination__link {
+    display: inline-block;
+    padding: 0.75rem 1.125rem;
+    border-radius: var(--radius);
+    background: var(--chip);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
   }
 
-  .pagination__next {
-    text-align: right;
+  .pagination__link:hover {
+    background: var(--chip-hover);
   }
 </style>
