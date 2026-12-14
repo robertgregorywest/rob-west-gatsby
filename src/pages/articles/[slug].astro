@@ -4,33 +4,28 @@ import Base from '../../layouts/Base.astro';
 import ArticleTags from '../../components/ArticleTags/ArticleTags.astro';
 import RichText from '../../components/RichText/RichText.astro';
 import {
+  adjacentArticles,
   formatArticleDate,
-  olderArticle,
   readingMinutes,
 } from '../../lib/articles';
-import { getArticle, getArticles } from '../../lib/kontent';
+import { getArticle, getArticles, getHome } from '../../lib/kontent';
 
-// One page per article at /articles/<slug>/. Articles without a slug have no
-// URL, as on the Gatsby site. A failed Kontent fetch throws here and
-// fails the build.
+// One page per article at /articles/<slug>/. Kontent requires every article
+// to have a slug. A failed Kontent fetch throws here and fails the build.
 export const getStaticPaths = (async () =>
-  (await getArticles())
-    .filter(({ slug }) => slug)
-    .map(({ slug }) => {
-      return { params: { slug } };
-    })) satisfies GetStaticPaths;
+  (await getArticles()).map(({ slug }) => {
+    return { params: { slug } };
+  })) satisfies GetStaticPaths;
 
 const article = await getArticle(Astro.params.slug);
-const previous = olderArticle(
-  (await getArticles()).filter(({ slug }) => slug),
-  article.slug
-);
+const { newer, older } = adjacentArticles(await getArticles(), article.slug);
 const topic = article.tags[0];
+const { authorBio } = await getHome();
 ---
 
 <Base title={article.title} description={article.metaDescription}>
   <div class="page">
-    <a class="back-link" href="/articles/">
+    <a class="back-link muted-link" href="/articles/">
       ← Journal
     </a>
     <p class="article-meta meta">
@@ -53,29 +48,43 @@ const topic = article.tags[0];
       <RichText value={article.body} />
     </article>
 
-    <aside class="author" aria-label="About the author">
-      <p class="author__name">Rob West</p>
-      <p class="author__bio">
-        Software engineering leader, coach, and competitive masters track
-        cyclist. <a href="/about/">More about me</a>
-      </p>
-    </aside>
+    {authorBio && (
+      <aside class="author" aria-label="About the author">
+        <p class="author__name">Rob West</p>
+        <p class="author__bio">
+          {authorBio} <a href="/about/">More about me</a>
+        </p>
+      </aside>
+    )}
 
-    {(previous || topic) && (
-      <nav class="more" aria-label="More articles">
-        {previous && (
-          <a class="more__link" href={`/articles/${previous.slug}/`}>
-            <span class="more__label">← Previous</span>
-            <span class="more__title">{previous.title}</span>
+    {(newer || older) && (
+      <nav class="more" aria-label="Newer and older articles">
+        {newer && (
+          <a
+            class="more__link card"
+            rel="prev"
+            href={`/articles/${newer.slug}/`}
+          >
+            <span class="more__label">← Newer article</span>
+            <span class="more__title">{newer.title}</span>
           </a>
         )}
-        {topic && (
-          <a class="more__link" href={`/tag/${topic.codename}/`}>
-            <span class="more__label">More in {topic.name}</span>
-            <span class="more__title">All {topic.name} articles →</span>
+        {older && (
+          <a
+            class="more__link more__link--older card"
+            rel="next"
+            href={`/articles/${older.slug}/`}
+          >
+            <span class="more__label">Older article →</span>
+            <span class="more__title">{older.title}</span>
           </a>
         )}
       </nav>
+    )}
+    {topic && (
+      <a class="topic-link muted-link" href={`/tag/${topic.codename}/`}>
+        All {topic.name} articles →
+      </a>
     )}
   </div>
 </Base>
@@ -118,7 +127,7 @@ const topic = article.tags[0];
 
   .more {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
     gap: 1rem;
     margin-top: 2rem;
   }
@@ -128,14 +137,21 @@ const topic = article.tags[0];
     flex-direction: column;
     gap: 0.375rem;
     padding: 1.25rem 1.375rem;
-    border-radius: 0.75rem;
-    background: var(--card);
     text-decoration: none;
-    transition: background-color 0.2s ease;
   }
 
-  .more__link:hover {
-    background: var(--chip);
+  /* The older article sits on the right, as on the journal's pagination,
+     even when it is the only one. */
+  .more__link--older {
+    grid-column: -2;
+    text-align: right;
+  }
+
+  .topic-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding-block: 0.5rem;
+    font-size: 0.9375rem;
   }
 
   .more__label {

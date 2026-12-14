@@ -10,14 +10,14 @@ const { prevPath, nextPath } = Astro.props;
   <nav class="pagination" aria-label="Pagination">
     <div>
       {prevPath && (
-        <a class="pagination__link" rel="prev" href={prevPath}>
+        <a class="button" rel="prev" href={prevPath}>
           ← Newer articles
         </a>
       )}
     </div>
     <div>
       {nextPath && (
-        <a class="pagination__link" rel="next" href={nextPath}>
+        <a class="button" rel="next" href={nextPath}>
           Older articles →
         </a>
       )}
@@ -32,19 +32,5 @@ const { prevPath, nextPath } = Astro.props;
     justify-content: space-between;
     padding-top: 1.75rem;
     border-top: 1px solid var(--rule);
-  }
-
-  .pagination__link {
-    display: inline-block;
-    padding: 0.75rem 1.125rem;
-    border-radius: var(--radius);
-    background: var(--chip);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .pagination__link:hover {
-    background: var(--chip-hover);
   }
 </style>

@@ -9,7 +9,7 @@ const home = await getHome();
 const platforms = [
   {
     name: 'LinkedIn',
-    href: 'http://uk.linkedin.com/in/robertgregorywest',
+    href: 'https://www.linkedin.com/in/robertgregorywest',
   },
   {
     name: 'GitHub',
@@ -17,11 +17,11 @@ const platforms = [
   },
   {
     name: 'Stack Overflow',
-    href: 'http://stackoverflow.com/users/79419/rob-west',
+    href: 'https://stackoverflow.com/users/79419/rob-west',
   },
   {
     name: 'Strava',
-    href: 'http://strava.com/athletes/robgwest',
+    href: 'https://www.strava.com/athletes/robgwest',
   },
 ];
 ---
@@ -35,7 +35,7 @@ const platforms = [
   <section class="frame home-section" aria-labelledby="featured-heading">
     <div class="home-section__header">
       <h2 id="featured-heading">Featured writing</h2>
-      <a class="home-section__more" href="/articles/">
+      <a class="home-section__more muted-link" href="/articles/">
         All articles in the Journal →
       </a>
     </div>
@@ -50,11 +50,11 @@ const platforms = [
 
   <section class="frame home-section contact">
     <div>
-      <h2 class="contact__title">Contact</h2>
+      <h2 class="contact__title h3">Contact</h2>
       <p class="contact__content">Email rob at robwest.info</p>
     </div>
     <div>
-      <h2 class="contact__title">Elsewhere</h2>
+      <h2 class="contact__title h3">Elsewhere</h2>
       <ul class="elsewhere">
         {platforms.map(({ name, href }) => (
           <li>
@@ -102,14 +102,7 @@ const platforms = [
 
   .home-section__more {
     padding-block: 0.625rem;
-    color: var(--muted);
     font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-
-  .home-section__more:hover {
-    color: var(--foreground);
   }
 
   .featured-grid {
@@ -130,10 +123,6 @@ const platforms = [
 
   .contact__title {
     margin-bottom: 0.5rem;
-    font-size: 1.25rem;
-    line-height: 1.4;
-    font-weight: 600;
-    letter-spacing: -0.015em;
   }
 
   .contact__content {

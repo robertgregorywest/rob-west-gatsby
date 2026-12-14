@@ -16,7 +16,7 @@ const philosophy = await getPhilosophy();
       <ul class="papers__list">
         {philosophy.featuredWork.map((work) => (
           <li>
-            <a class="paper" href={work.url}>
+            <a class="paper card" href={work.url}>
               <span class="paper__badge" aria-hidden="true">
                 PDF
               </span>
@@ -36,10 +36,6 @@ const philosophy = await getPhilosophy();
 </Base>
 
 <style>
-  .page-title {
-    margin-bottom: 2rem;
-  }
-
   .papers {
     margin-top: 3.5rem;
   }
@@ -58,14 +54,7 @@ const philosophy = await getPhilosophy();
     gap: 1.125rem;
     align-items: flex-start;
     padding: 1.375rem;
-    border-radius: 0.75rem;
-    background: var(--card);
     text-decoration: none;
-    transition: background-color 0.2s ease;
-  }
-
-  .paper:hover {
-    background: var(--chip);
   }
 
   .paper__badge {

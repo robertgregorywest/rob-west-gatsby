@@ -10,8 +10,8 @@ import { listingPages, pageTitle } from '../../../lib/pagination';
 export const getStaticPaths = (async () => {
   const articles = await getArticles();
   const summaries = await getTagSummaries();
-  // Every topic any article has, named from its tag_summary item (as on the
-  // Gatsby site) or, without one, from the taxonomy term.
+  // Every topic any article has, named from its tag_summary item or, without
+  // one, from the taxonomy term.
   const tags = new Map(
     articles.flatMap(({ tags }) => tags.map((tag) => [tag.codename, tag]))
   );
@@ -51,7 +51,7 @@ const title = pageTitle(name, context.currentPage);
 >
   <ArticleListing articles={articles} context={context} currentTag={tag}>
     <Fragment slot="heading">
-      <a class="back-link" href="/articles/">
+      <a class="back-link muted-link" href="/articles/">
         ← Journal
       </a>
       <h1 class="tag-heading">{title}</h1>
@@ -66,10 +66,5 @@ const title = pageTitle(name, context.currentPage);
 <style>
   .tag-heading {
     margin-top: 0.75rem;
-  }
-
-  .listing-count {
-    margin-top: 0.875rem;
-    font-size: 0.9375rem;
   }
 </style>

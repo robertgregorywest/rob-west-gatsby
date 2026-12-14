@@ -10,8 +10,14 @@ const { article, variant = 'row' } = Astro.props;
 const Heading = variant === 'card' ? 'h3' : 'h2';
 ---
 
-<article class:list={['featured-article', `featured-article--${variant}`]}>
-  <p class="featured-article__date meta">
+<article
+  class:list={[
+    'article-summary',
+    `article-summary--${variant}`,
+    { card: variant === 'card' },
+  ]}
+>
+  <p class="article-summary__date meta">
     <time datetime={article.published}>
       {formatArticleDate(article.published)}
     </time>
@@ -19,42 +25,35 @@ const Heading = variant === 'card' ? 'h3' : 'h2';
       <span> · {article.tags.map((tag) => tag.name).join(', ')}</span>
     )}
   </p>
-  <Heading class="featured-article__title">
-    <a class="featured-article__title-link" href={`/articles/${article.slug}/`}>
+  <Heading class="article-summary__title">
+    <a class="article-summary__title-link" href={`/articles/${article.slug}/`}>
       {article.title}
     </a>
   </Heading>
-  <p class="featured-article__summary">{article.summary}</p>
+  <p class="article-summary__summary">{article.summary}</p>
 </article>
 
 <style>
-  .featured-article {
+  .article-summary {
     position: relative;
   }
 
-  .featured-article--row {
+  .article-summary--row {
     padding-block: 1.75rem;
     border-top: 1px solid var(--rule);
   }
 
-  .featured-article--card {
+  .article-summary--card {
     height: 100%;
     box-sizing: border-box;
     padding: 1.75rem;
-    border-radius: var(--radius-card);
-    background: var(--card);
-    transition: background-color 0.2s ease;
   }
 
-  .featured-article--card:hover {
-    background: var(--chip);
-  }
-
-  .featured-article__date {
+  .article-summary__date {
     margin-bottom: 0.5rem;
   }
 
-  .featured-article__title {
+  .article-summary__title {
     margin-bottom: 0.625rem;
     font-size: 1.5rem;
     line-height: 1.2;
@@ -62,30 +61,29 @@ const Heading = variant === 'card' ? 'h3' : 'h2';
     letter-spacing: -0.022em;
   }
 
-  .featured-article--card .featured-article__title {
+  .article-summary--card .article-summary__title {
     font-size: 1.625rem;
     line-height: 1.15;
     letter-spacing: -0.025em;
   }
 
-  .featured-article__title-link {
+  .article-summary__title-link {
     text-decoration: none;
   }
 
   /* The title link covers the whole card. */
-  .featured-article--card .featured-article__title-link::after {
+  .article-summary--card .article-summary__title-link::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
   }
 
-  .featured-article__title-link:hover {
+  .article-summary__title-link:hover {
     text-decoration: underline;
-    text-decoration-color: var(--accent);
   }
 
-  .featured-article__summary {
+  .article-summary__summary {
     color: var(--muted);
     font-family: var(--font-serif);
     font-size: 1.125rem;

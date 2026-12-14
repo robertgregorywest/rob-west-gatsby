@@ -62,7 +62,7 @@ test.describe('pages load cleanly', () => {
 test.describe('navigation', () => {
   test('article list links to articles and paginates', async ({ page }) => {
     await page.goto('/articles/');
-    const first = page.locator('.featured-article__title-link').first();
+    const first = page.locator('.article-summary__title-link').first();
     await expect(first).toBeVisible();
     await first.click();
     await expect(page).toHaveURL(/\/articles\/[^/]+\/$/);
