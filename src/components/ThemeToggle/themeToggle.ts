@@ -2,7 +2,7 @@ type Theme = 'light' | 'dark';
 
 const OPPOSITE: Record<Theme, Theme> = { light: 'dark', dark: 'light' };
 
-/** Puts the theme class on <body> and points every toggle at the other theme. */
+/** Puts the theme class on <body> and labels every toggle with the other theme. */
 const render = () => {
   window.siteTheme.apply();
   const opposite = OPPOSITE[window.siteTheme.current()];
@@ -12,8 +12,6 @@ const render = () => {
   )) {
     button.setAttribute('aria-label', label);
     button.title = label;
-    const icon = button.firstElementChild;
-    if (icon) icon.className = `toggle__icon-${opposite}`;
   }
 };
 

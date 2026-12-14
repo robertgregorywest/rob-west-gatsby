@@ -2,17 +2,86 @@
 import { getTagSummaries } from '../../lib/kontent';
 
 // Each topic with its article count and summary, for the listing sidebars.
+// `current` marks the topic whose page this is.
+type Props = { current?: string };
+
+const { current } = Astro.props;
 const tags = await getTagSummaries();
 ---
 
-<div>
-  <h2>Tags</h2>
-  {tags.map((tag) => (
-    <div>
-      <h3>
-        <a href={`/tag/${tag.codename}/`}>{tag.name}</a> ({tag.count})
-      </h3>
-      <p>{tag.summary}</p>
-    </div>
-  ))}
-</div>
+<nav class="topics" aria-labelledby="topics-heading">
+  <h2 id="topics-heading" class="topics__heading">
+    Topics
+  </h2>
+  <ul class="topics__list">
+    {tags.map((tag) => (
+      <li class="topics__item">
+        <a
+          class="topics__link"
+          href={`/tag/${tag.codename}/`}
+          aria-current={tag.codename === current ? 'page' : undefined}
+        >
+          <span class="topics__name">{tag.name}</span>
+          <span class="topics__count">
+            {tag.count}
+            <span class="visually-hidden">
+              {tag.count === 1 ? 'article' : 'articles'}
+            </span>
+          </span>
+        </a>
+        <p class="topics__summary">{tag.summary}</p>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .topics__heading {
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .topics__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .topics__item {
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .topics__link {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-inline: -0.75rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .topics__link:hover,
+  .topics__link[aria-current='page'] {
+    background: var(--chip);
+  }
+
+  .topics__count {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .topics__summary {
+    margin-top: 0.125rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.2rem;
+  }
+</style>

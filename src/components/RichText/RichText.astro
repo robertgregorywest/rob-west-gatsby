@@ -5,13 +5,15 @@ import './attributed-quote.css';
 import './code.css';
 import './style.css';
 
-type Props = { value: RichText };
+type Props = { value: RichText; class?: string };
 
-// Kontent rich text, resolved to HTML at build time (src/lib/richText.ts).
-const html = renderRichText(Astro.props.value);
+// Kontent rich text, resolved to HTML at build time (src/lib/richText.ts),
+// set as reading text (`.prose` in base.css).
+const { value, class: className } = Astro.props;
+const html = renderRichText(value);
 ---
 
-<Fragment set:html={html} />
+<div class:list={['prose', className]} set:html={html} />
 
 <script>
   import { fadeInImages } from './fadeInImages';

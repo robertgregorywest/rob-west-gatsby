@@ -1,6 +1,7 @@
 ---
 // The theme isn't known at build time. The button starts out offering dark
-// mode, as the Gatsby site's did, and the script corrects it on load.
+// mode, as the Gatsby site's did, and the script corrects its label on load.
+// The icon, a half-filled circle, is the same in both themes.
 ---
 
 <div class="toggle">
@@ -10,7 +11,19 @@
     aria-label="Activate dark mode"
     title="Activate dark mode"
   >
-    <span class="toggle__icon-dark"></span>
+    <svg
+      class="toggle__icon"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="8"></circle>
+      <path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"></path>
+    </svg>
   </button>
 </div>
 
@@ -22,97 +35,29 @@
 
 <style>
   .toggle {
-    width: 40px;
-    height: 25px;
-    margin-top: 4px;
+    display: flex;
   }
 
   .toggle__button {
-    display: flex;
-    position: relative;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 25px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: none;
-    border-radius: 5px;
-    outline: none;
-    background: none;
+    border-radius: var(--radius);
+    color: var(--foreground);
+    background: var(--chip);
     appearance: none;
     cursor: pointer;
-    transition: opacity 0.3s ease;
+    transition: background-color 0.2s ease;
   }
 
   .toggle__button:hover {
-    opacity: 0.65;
+    background: var(--chip-hover);
   }
 
-  /* The icon is a moon in the light theme and a sun in the dark one, and
-     themeToggle.ts swaps its class. Both draw in the text colour. */
-  .toggle__icon-dark,
-  .toggle__icon-light {
+  .toggle__icon {
     display: block;
-    position: relative;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    transition: all 0.45s ease;
-  }
-
-  .toggle__icon-dark::before,
-  .toggle__icon-light::before {
-    content: '';
-    position: absolute;
-    top: -9px;
-    right: -9px;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    transition: transform 0.45s ease;
-  }
-
-  .toggle__icon-dark::after,
-  .toggle__icon-light::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 8px;
-    height: 8px;
-    margin: -4px 0 0 -4px;
-    border-radius: 50%;
-    box-shadow:
-      0 -23px 0 var(--foreground),
-      0 23px 0 var(--foreground),
-      23px 0 0 var(--foreground),
-      -23px 0 0 var(--foreground),
-      15px 15px 0 var(--foreground),
-      -15px 15px 0 var(--foreground),
-      15px -15px 0 var(--foreground),
-      -15px -15px 0 var(--foreground);
-    transition: all 0.35s ease;
-  }
-
-  /* Moon: a shadow cut into a transparent circle. */
-  .toggle__icon-dark {
-    overflow: hidden;
-    box-shadow: inset 8px -8px 0 0 var(--foreground);
-  }
-
-  .toggle__icon-dark::after {
-    transform: scale(0);
-  }
-
-  /* Sun: a small disc with rays drawn by the ::after shadows. */
-  .toggle__icon-light {
-    overflow: visible;
-    background-color: var(--foreground);
-    transform: scale(0.55);
-  }
-
-  .toggle__icon-light::before {
-    opacity: 0;
-    transform: translate(14px, -14px);
   }
 </style>

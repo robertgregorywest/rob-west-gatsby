@@ -7,16 +7,19 @@ import ArticleListing from '../../components/ArticleListing/ArticleListing.astro
 import { getArticles, getSection } from '../../lib/kontent';
 import { listingPages, pageTitle } from '../../lib/pagination';
 
-export const getStaticPaths = (async () =>
-  listingPages('/articles', await getArticles()).map(
-    ({ page, context, items }) => {
-      return { params: { page }, props: { context, articles: items } };
-    }
-  )) satisfies GetStaticPaths;
+export const getStaticPaths = (async () => {
+  const all = await getArticles();
+  return listingPages('/articles', all).map(({ page, context, items }) => {
+    return {
+      params: { page },
+      props: { context, articles: items, total: all.length },
+    };
+  });
+}) satisfies GetStaticPaths;
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { context, articles } = Astro.props;
+const { context, articles, total } = Astro.props;
 const journal = await getSection('journal');
 ---
 
@@ -25,5 +28,21 @@ const journal = await getSection('journal');
   description={journal.metaDescription}
   canonical={new URL(context.path, Astro.site).href}
 >
-  <ArticleListing heading="Journal" articles={articles} context={context} />
+  <ArticleListing articles={articles} context={context}>
+    <Fragment slot="heading">
+      <h1>{journal.name}</h1>
+      <p class="listing-count meta">
+        {context.currentPage === 0
+          ? `${total} articles, newest first`
+          : `Page ${context.currentPage + 1}`}
+      </p>
+    </Fragment>
+  </ArticleListing>
 </Base>
+
+<style>
+  .listing-count {
+    margin-top: 0.875rem;
+    font-size: 0.9375rem;
+  }
+</style>

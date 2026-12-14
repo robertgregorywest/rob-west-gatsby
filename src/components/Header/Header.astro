@@ -1,29 +1,42 @@
 ---
 import ThemeToggle from '../ThemeToggle/ThemeToggle.astro';
+
+// The section a page belongs to is marked current: tag pages belong to the
+// journal.
+const path = Astro.url.pathname;
+const links = [
+  { href: '/about/', label: 'About', current: path.startsWith('/about') },
+  {
+    href: '/articles/',
+    label: 'Journal',
+    current: path.startsWith('/articles') || path.startsWith('/tag/'),
+  },
+  {
+    href: '/philosophy/',
+    label: 'Philosophy',
+    current: path.startsWith('/philosophy'),
+  },
+];
 ---
 
-<header class="header">
+<header class="header frame">
   <a class="header__title-link" href="/">
-    <h1 class="header__title">Rob West</h1>
+    Rob West
   </a>
-  <nav class="header__nav">
+  <nav class="header__nav" aria-label="Main">
     <ul class="header__nav-list">
-      <li class="header__nav-list-item">
-        <a class="header__nav-item-link" href="/about/">
-          About
-        </a>
-      </li>
-      <li class="header__nav-list-item">
-        <a class="header__nav-item-link" href="/articles/">
-          Journal
-        </a>
-      </li>
-      <li class="header__nav-list-item">
-        <a class="header__nav-item-link" href="/philosophy/">
-          Philosophy
-        </a>
-      </li>
-      <li class="header__nav-list-item">
+      {links.map(({ href, label, current }) => (
+        <li>
+          <a
+            class="header__nav-item-link"
+            href={href}
+            aria-current={current ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+      <li class="header__toggle">
         <ThemeToggle />
       </li>
     </ul>
@@ -34,43 +47,62 @@ import ThemeToggle from '../ThemeToggle/ThemeToggle.astro';
   .header {
     display: flex;
     flex-wrap: wrap;
-    place-content: center space-between;
+    gap: 0.5rem 1rem;
     align-items: center;
-    margin-block: calc(var(--space) * 0.25);
-    padding-bottom: calc(var(--space) * 0.5);
-    border-bottom: 1px solid var(--foreground);
+    justify-content: space-between;
+    width: 100%;
+    box-sizing: border-box;
+    padding-block: 1.125rem;
   }
 
   .header__title-link {
-    color: var(--foreground);
-  }
-
-  .header__title {
-    margin: calc(var(--space) * 0.75) calc(var(--space) * 2) 0 0;
-    font-size: calc(var(--text-base) * 2);
-    font-weight: 500;
+    padding-block: 0.625rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
   }
 
   .header__nav-list {
     display: flex;
-    margin-block: calc(var(--space) * 0.75) 0;
+    align-items: center;
+    gap: 0.125rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .header__nav-list-item {
-    margin-bottom: 0;
-    margin-left: 0.625rem;
-    font-size: var(--text-base);
-    font-weight: 400;
-  }
-
-  .header__nav-list-item:first-child {
-    margin-left: 0;
-    padding-left: 0;
-  }
-
   .header__nav-item-link {
+    display: block;
+    padding: 0.75rem 0.625rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .header__nav-item-link:hover,
+  .header__nav-item-link[aria-current='page'] {
     color: var(--foreground);
+  }
+
+  .header__toggle {
+    margin-left: 0.375rem;
+  }
+
+  /* Keeps the name, links and toggle on one line on phones. */
+  @media (width < 420px) {
+    .header {
+      column-gap: 0.5rem;
+    }
+
+    .header__nav-item-link {
+      padding-inline: 0.375rem;
+      font-size: 0.875rem;
+    }
+
+    .header__toggle {
+      margin-left: 0.125rem;
+    }
   }
 </style>

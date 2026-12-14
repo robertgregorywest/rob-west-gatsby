@@ -58,3 +58,30 @@ export const formatArticleDate = (date: string) =>
     month: 'short',
     day: 'numeric',
   });
+
+/** Average adult silent reading speed, in words a minute. */
+const WORDS_PER_MINUTE = 230;
+
+/**
+ * Minutes to read an article body, from its HTML: at least 1. Code and
+ * embedded items count as words too, which errs towards a longer estimate.
+ */
+export const readingMinutes = (html: string) => {
+  const words = html
+    .replace(/<[^>]*>/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+};
+
+/**
+ * The article published before `slug` in a newest-first list, if there is
+ * one.
+ */
+export const olderArticle = <T extends { slug: string }>(
+  articles: readonly T[],
+  slug: string
+): T | undefined => {
+  const index = articles.findIndex((article) => article.slug === slug);
+  return index === -1 ? undefined : articles[index + 1];
+};

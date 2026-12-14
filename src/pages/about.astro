@@ -7,6 +7,14 @@ const about = await getSection('about_me');
 ---
 
 <Base title={about.name} description={about.metaDescription}>
-  <h1>{about.name}</h1>
-  <RichText value={about.introduction} />
+  <div class="page">
+    <h1 class="page-title">{about.name}</h1>
+    <RichText value={about.introduction} />
+  </div>
 </Base>
+
+<style>
+  .page-title {
+    margin-bottom: 2rem;
+  }
+</style>

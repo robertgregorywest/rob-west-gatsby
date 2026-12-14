@@ -1,34 +1,27 @@
 /* Quotes with an author, from Kontent rich text (src/lib/richText.ts). */
-.attributed-quote {
-  margin: var(--space) 0;
-  padding: calc(var(--space) * 0.5) var(--space);
-  /* Same bar and background as the generic blockquote rule. */
-  border-left: 5px solid var(--foreground);
-  border-radius: 0 0.3125rem 0.3125rem 0;
-  background-color: var(--quote-background);
+.prose .attributed-quote {
+  margin: 1.6em 0;
+  padding: 0.1em 0 0.1em 1.25em;
+  /* Same bar as the generic blockquote rule in base.css. */
+  box-shadow: inset 3px 0 0 var(--foreground);
 }
 
-/* The figure draws the bar and background, so reset the blockquote rule. */
-.attributed-quote__text {
+/* The figure draws the bar, so reset the blockquote rule. */
+.prose .attributed-quote__text {
   margin: 0;
   padding: 0;
-  border-left: 0;
-  border-radius: 0;
-  background-color: transparent;
-  font-size: calc(var(--text-base) * 1.1);
+  box-shadow: none;
+  font-size: 1.2em;
   font-style: italic;
+  line-height: 1.4;
   white-space: pre-line;
 }
 
-.attributed-quote__author {
-  margin: calc(var(--space) * 0.5) 0 0;
-  color: var(--quote-author);
-  font-size: 1rem;
+.prose .attributed-quote__author {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
   font-style: normal;
-  font-weight: 600;
-  text-align: right;
-}
-
-.attributed-quote__author::before {
-  content: '\2014\00a0';
+  font-weight: 500;
 }

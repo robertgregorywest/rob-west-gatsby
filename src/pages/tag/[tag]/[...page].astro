@@ -27,6 +27,7 @@ export const getStaticPaths = (async () => {
           props: {
             name: summary?.name ?? name,
             description: summary?.summary,
+            total: tagged.length,
             context,
             articles: items,
           },
@@ -38,7 +39,8 @@ export const getStaticPaths = (async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { name, description, context, articles } = Astro.props;
+const { tag } = Astro.params;
+const { name, description, total, context, articles } = Astro.props;
 const title = pageTitle(name, context.currentPage);
 ---
 
@@ -47,5 +49,27 @@ const title = pageTitle(name, context.currentPage);
   description={description}
   canonical={new URL(context.path, Astro.site).href}
 >
-  <ArticleListing heading={title} articles={articles} context={context} />
+  <ArticleListing articles={articles} context={context} currentTag={tag}>
+    <Fragment slot="heading">
+      <a class="back-link" href="/articles/">
+        ← Journal
+      </a>
+      <h1 class="tag-heading">{title}</h1>
+      {description && <p class="lede">{description}</p>}
+      <p class="listing-count meta">
+        {total} {total === 1 ? 'article' : 'articles'}
+      </p>
+    </Fragment>
+  </ArticleListing>
 </Base>
+
+<style>
+  .tag-heading {
+    margin-top: 0.75rem;
+  }
+
+  .listing-count {
+    margin-top: 0.875rem;
+    font-size: 0.9375rem;
+  }
+</style>
