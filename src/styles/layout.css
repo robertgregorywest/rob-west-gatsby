@@ -1,7 +1,7 @@
 /*
- * The page frame (Base.astro) and the two page shapes: a single reading
- * column (`.page`), and a listing with the topics sidebar beside it
- * (`.listing`, from 860px up).
+ * The page frame (Base.astro), the two page shapes: a single reading column
+ * (`.page`), and a listing with the topics sidebar beside it (`.listing`,
+ * from 860px up), and the pieces pages share: cards, buttons and muted links.
  */
 
 .layout {
@@ -14,9 +14,11 @@
   flex: 1;
 }
 
-/* The width of the header, footer and listings. */
+/* The width of the header, footer and listings. `width` keeps the header and
+   footer full width: as flex items with auto margins they would shrink. */
 .frame {
   box-sizing: border-box;
+  width: 100%;
   max-width: var(--frame);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -42,17 +44,62 @@
   font-size: 0.875rem;
 }
 
-.back-link {
-  display: inline-block;
-  padding-block: 0.75rem;
+/* A grey interface link that darkens on hover: nav, back and "more" links. */
+.muted-link {
   color: var(--muted);
-  font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
 }
 
-.back-link:hover {
+.muted-link:hover {
   color: var(--foreground);
+}
+
+.back-link {
+  display: inline-block;
+  padding-block: 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* A filled button-like link: pagination, the 404 page's actions. */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.125rem;
+  border-radius: var(--radius);
+  background: var(--chip);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--chip-hover);
+}
+
+.button--primary {
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.button--primary:hover {
+  background: var(--foreground);
+  opacity: 0.85;
+}
+
+/* A tinted panel that darkens on hover: article cards, papers, next reads. */
+.card {
+  border-radius: var(--radius-card);
+  background: var(--card);
+  transition: background-color 0.2s ease;
+}
+
+.card:hover {
+  background: var(--chip);
+}
+
+/* The space under a page's heading on the single-column pages. */
+.page-title {
+  margin-bottom: 2rem;
 }
 
 /* A summary under a page heading. */
@@ -79,6 +126,11 @@
   flex: 999 1 35rem;
   min-width: 0;
   max-width: 45rem;
+}
+
+.listing-count {
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .listing__sidebar {

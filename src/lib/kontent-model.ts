@@ -61,6 +61,7 @@ export type KontentSchema = DeliveryClientSchema<{
         readonly type: 'modular_content';
         readonly allowedContentTypes: readonly ['article'];
       };
+      readonly author_bio: { readonly type: 'text' };
     } & MetaData;
     readonly section: {
       readonly introduction: { readonly type: 'rich_text' };
@@ -151,6 +152,7 @@ export type HomeItem = ContentItemOf<
   {
     readonly introduction: Elements.RichText<BodyItem>;
     readonly featured_articles: Elements.LinkedItems<ArticleItem>;
+    readonly author_bio: Elements.Text;
   } & MetaDataElements
 >;
 

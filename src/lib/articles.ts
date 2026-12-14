@@ -17,10 +17,7 @@ export type TagSummary = Tag & {
   count: number;
 };
 
-/**
- * How many articles each topic has, in codename order (the order Gatsby's
- * `group` gave the tag listing).
- */
+/** How many articles each topic has, in codename order. */
 export const countByTag = (
   articles: readonly Article[]
 ): Array<{ codename: string; count: number }> => {
@@ -50,14 +47,32 @@ export const toTagSummaries = (
     return source === undefined ? [] : [{ ...source, count }];
   });
 
-export const formatArticleDate = (date: string) =>
-  new Date(date).toLocaleDateString('en-gb', {
-    // Kontent dates are UTC midnight; don't shift them into the viewer's zone.
-    timeZone: 'UTC',
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
+// Spelled out rather than left to `toLocaleDateString`, whose en-GB short
+// months mix three letters with four ("Sept").
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/**
+ * Day, short month and year, such as "5 Sep 2019". Kontent dates are UTC
+ * midnight, so it reads the UTC date rather than shift it into the viewer's
+ * zone.
+ */
+export const formatArticleDate = (date: string) => {
+  const d = new Date(date);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+};
 
 /** Average adult silent reading speed, in words a minute. */
 const WORDS_PER_MINUTE = 230;
@@ -75,13 +90,14 @@ export const readingMinutes = (html: string) => {
 };
 
 /**
- * The article published before `slug` in a newest-first list, if there is
- * one.
+ * The articles published either side of `slug` in a newest-first list: the
+ * one after it (`newer`) and the one before it (`older`), where they exist.
  */
-export const olderArticle = <T extends { slug: string }>(
+export const adjacentArticles = <T extends { slug: string }>(
   articles: readonly T[],
   slug: string
-): T | undefined => {
+): { newer?: T; older?: T } => {
   const index = articles.findIndex((article) => article.slug === slug);
-  return index === -1 ? undefined : articles[index + 1];
+  if (index === -1) return {};
+  return { newer: articles[index - 1], older: articles[index + 1] };
 };

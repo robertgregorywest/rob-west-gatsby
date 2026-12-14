@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import {
+  adjacentArticles,
   countByTag,
   formatArticleDate,
-  olderArticle,
   readingMinutes,
   toTagSummaries,
   type Article,
@@ -75,8 +75,12 @@ describe('formatArticleDate', () => {
     else process.env.TZ = originalTz;
   });
 
-  it('formats as day, short month, year in en-GB', () => {
+  it('formats as day, short month, year', () => {
     expect(formatArticleDate('2020-06-12T00:00:00Z')).toBe('12 Jun 2020');
+  });
+
+  it('abbreviates every month to three letters', () => {
+    expect(formatArticleDate('2020-09-30T00:00:00Z')).toBe('30 Sep 2020');
   });
 
   // Kontent publish dates are UTC midnight. Formatting in the viewer's local
@@ -103,15 +107,28 @@ describe('readingMinutes', () => {
   });
 });
 
-describe('olderArticle', () => {
+describe('adjacentArticles', () => {
   const list = [{ slug: 'newest' }, { slug: 'middle' }, { slug: 'oldest' }];
 
-  it('is the next article in a newest-first list', () => {
-    expect(olderArticle(list, 'newest')).toEqual({ slug: 'middle' });
+  it('gives the articles either side in a newest-first list', () => {
+    expect(adjacentArticles(list, 'middle')).toEqual({
+      newer: { slug: 'newest' },
+      older: { slug: 'oldest' },
+    });
   });
 
-  it('is undefined for the oldest article or an unknown slug', () => {
-    expect(olderArticle(list, 'oldest')).toBeUndefined();
-    expect(olderArticle(list, 'missing')).toBeUndefined();
+  it('leaves out a side with no article', () => {
+    expect(adjacentArticles(list, 'newest')).toEqual({
+      newer: undefined,
+      older: { slug: 'middle' },
+    });
+    expect(adjacentArticles(list, 'oldest')).toEqual({
+      newer: { slug: 'middle' },
+      older: undefined,
+    });
+  });
+
+  it('is empty for an unknown slug', () => {
+    expect(adjacentArticles(list, 'missing')).toEqual({});
   });
 });

@@ -84,7 +84,6 @@ src/lib/            Kontent data layer (kontent.ts: the only route to Kontent), 
                     pagination helpers
 src/types/          Ambient declarations
 src/styles/         Global CSS: reset, theme tokens (colours, spacing), element defaults, page layout
-src/assets/         Icons
 public/             Files served as they are: robots.txt, manifest.webmanifest, icons
 scripts/copy-env.js Copies .env.template to .env on install
 scripts/verify-build.js Checks dist/ has every article, journal and tag page after a build

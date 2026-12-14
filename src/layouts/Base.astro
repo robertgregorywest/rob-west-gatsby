@@ -6,6 +6,11 @@ import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
+// The Latin files of the two faces every page uses, preloaded below so text
+// doesn't render in a fallback font first. The CSS above references the same
+// files, so the browser fetches each once.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import '../styles/reset.css';
 import '../styles/theme.css';
 import '../styles/base.css';
@@ -39,6 +44,9 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512];
       content="#2b2d31"
       media="(prefers-color-scheme: dark)"
     />
+    {[interLatin, newsreaderLatin].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -72,6 +80,14 @@ const iconSizes = [48, 72, 96, 144, 192, 256, 384, 512];
           var theme = window.siteTheme.current();
           document.body.classList.remove('light-theme', 'dark-theme');
           document.body.classList.add(theme + '-theme');
+          // Both theme-color tags take the chosen theme's background, so the
+          // browser's bar follows the toggle and not just the system setting.
+          var background = getComputedStyle(document.body).backgroundColor;
+          document
+            .querySelectorAll('meta[name="theme-color"]')
+            .forEach(function (meta) {
+              meta.setAttribute('content', background);
+            });
         },
       };
       document.addEventListener('astro:after-swap', window.siteTheme.apply);

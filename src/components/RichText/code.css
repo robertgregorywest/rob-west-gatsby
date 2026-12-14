@@ -1,28 +1,15 @@
 /* highlight.js code blocks, from Kontent rich text (src/lib/richText.ts). */
 
-code.hljs::-webkit-scrollbar {
-  width: 0.5rem;
-  height: 0.5rem;
-}
-
-code.hljs::-webkit-scrollbar-thumb {
-  background: #555555;
-  border-radius: 5px;
-}
-
-code.hljs::-webkit-scrollbar-track {
-  background: #383838;
-  border-radius: 5px;
-}
-
 .hljs {
   display: block;
   overflow-x: auto;
   padding: 1.25rem 1.375rem;
   color: var(--code-foreground);
   background-color: var(--code-background);
-  border: 0;
   border-radius: 0.625rem;
+  /* A faint thumb on the dark block, in both themes. */
+  scrollbar-color: color-mix(in srgb, var(--code-foreground) 35%, transparent)
+    transparent;
 }
 
 .hljs-keyword,

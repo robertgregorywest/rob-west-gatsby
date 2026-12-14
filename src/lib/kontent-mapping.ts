@@ -61,6 +61,8 @@ export type Home = {
   name: string;
   introduction: RichText;
   featuredArticles: Article[];
+  /** A line or two about Rob for the end of each article; may be empty. */
+  authorBio: string;
   metaDescription: string;
 };
 
@@ -173,6 +175,7 @@ export const toHome = (item: HomeItem): Home => {
     name: item.system.name,
     introduction: toRichText(item.elements.introduction),
     featuredArticles: item.elements.featured_articles.items.map(toArticle),
+    authorBio: item.elements.author_bio.value.trim(),
     metaDescription: item.elements.meta_data__description.value,
   };
 };

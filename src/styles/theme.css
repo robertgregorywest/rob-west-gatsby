@@ -45,7 +45,6 @@ body {
   /* Code blocks stay dark in both themes, for the highlight.js colours. */
   --code-background: #1f2228;
   --code-foreground: #d4d8de;
-  --inline-code-background: light-dark(#f1f1ef, #36393e);
 }
 
 body.light-theme {

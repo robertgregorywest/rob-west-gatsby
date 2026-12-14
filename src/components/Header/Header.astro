@@ -28,7 +28,7 @@ const links = [
       {links.map(({ href, label, current }) => (
         <li>
           <a
-            class="header__nav-item-link"
+            class="header__nav-item-link muted-link"
             href={href}
             aria-current={current ? 'page' : undefined}
           >
@@ -50,8 +50,6 @@ const links = [
     gap: 0.5rem 1rem;
     align-items: center;
     justify-content: space-between;
-    width: 100%;
-    box-sizing: border-box;
     padding-block: 1.125rem;
   }
 
@@ -75,13 +73,9 @@ const links = [
   .header__nav-item-link {
     display: block;
     padding: 0.75rem 0.625rem;
-    color: var(--muted);
     font-size: 0.9375rem;
-    font-weight: 500;
-    text-decoration: none;
   }
 
-  .header__nav-item-link:hover,
   .header__nav-item-link[aria-current='page'] {
     color: var(--foreground);
   }
@@ -90,14 +84,14 @@ const links = [
     margin-left: 0.375rem;
   }
 
-  /* Keeps the name, links and toggle on one line on phones. */
+  /* Keeps the name, links and toggle on one line on phones 375px wide and up. */
   @media (width < 420px) {
     .header {
-      column-gap: 0.5rem;
+      column-gap: 0.25rem;
     }
 
     .header__nav-item-link {
-      padding-inline: 0.375rem;
+      padding-inline: 0.25rem;
       font-size: 0.875rem;
     }
 

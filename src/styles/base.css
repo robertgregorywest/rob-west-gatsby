@@ -42,7 +42,9 @@ h2 {
   letter-spacing: -0.025em;
 }
 
-h3 {
+/* `.h3` sets another heading level in h3's style. */
+h3,
+.h3 {
   font-size: 1.25rem;
   line-height: 1.4;
   font-weight: 600;
@@ -93,9 +95,11 @@ figure {
   margin: 0;
 }
 
+/* No ligatures in code: show `=>` as typed, not as an arrow. */
 pre,
 code {
   font-family: var(--font-mono);
+  font-variant-ligatures: none;
 }
 
 /* Visible to screen readers only. */
@@ -186,10 +190,15 @@ code {
   border-radius: var(--radius-card);
 }
 
-.prose blockquote {
+/* A quote, or a quote with its author (attributed-quote.css), set off by a
+   bar on the left. */
+.prose :is(blockquote, .attributed-quote) {
   margin: 1.6em 0;
   padding: 0.1em 0 0.1em 1.25em;
   box-shadow: inset 3px 0 0 var(--foreground);
+}
+
+.prose blockquote {
   font-size: 1.1em;
   font-style: italic;
   line-height: 1.45;
@@ -213,7 +222,7 @@ code {
 .prose :not(pre) > code {
   padding: 0.1em 0.35em;
   border-radius: 0.25rem;
-  background-color: var(--inline-code-background);
+  background-color: var(--chip);
   font-size: 0.85em;
 }
 

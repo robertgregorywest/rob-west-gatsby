@@ -30,6 +30,11 @@
             "the_agentic_software_factory_is_the_wrong_metaphor"
           ]
         },
+        "author_bio": {
+          "type": "text",
+          "name": "Author Bio",
+          "value": "Software engineering leader, coach, and competitive masters track cyclist."
+        },
         "meta_data__description": {
           "type": "text",
           "name": "Description",
