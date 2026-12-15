@@ -22,11 +22,16 @@ The planning in these steps stays internal; only the output reaches Rob.
 
 4. **Load the voice.** Invoke the `rob-west-voice` skill and calibrate as it directs.
 
-5. **Build the argument.** Order the reasoning before writing prose. A typical movement: concrete observation, why it matters, the conventional view, what closer examination shows, the mechanism, evidence and counterexamples, implications, considered conclusion. Treat this as a pattern and let the argument set the shape.
+5. **Build the argument.** Outline the piece in Rob's own questions and judgements before choosing which research to include. Explain the mechanism and test it against a plausible counterexample. For each source, identify the step that needs it. Leave background reading in the notes.
+
+   Where a worked example helps, return to it as the argument develops. Check that it exposes the central difficulty. If the obvious fix solves the example but leaves the thesis untouched, develop the example further or choose another.
 
 6. **Draft** against the `rob-west-voice` rules and the Reference below.
 
-7. **Edit.** Re-read the draft against every `rob-west-voice` rule and every rule in the Reference. Done when each rule holds, every section advances the argument, and the conclusion follows from what precedes it.
+7. **Edit.** Re-read against `rob-west-voice` and the Reference below. Make two passes before saving.
+
+   - **Read for runs of references.** Scan adjacent paragraphs for names, books, frameworks and quotations introduced in quick succession. What has Rob worked out between one reference and the next? If the answer is “another author agrees”, cut the redundant material. Keep attribution for any idea you retain. Check that a reader could follow the reasoning without recognising a single name.
+   - **Read for movement.** Say what each section adds in one sentence. Cut repeated explanations, unused taxonomies and detours that could be articles in their own right. Check that each proposed remedy addresses the problem the example exposed. End on the consequence or question the argument has earned. Cut any recap that merely restates the introduction.
 
 8. **Output** in the Kontent format at the end of this file.
 

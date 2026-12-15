@@ -19,9 +19,13 @@ Strong writing climbs the **ladder of abstraction** and back down: from experien
 
 Frameworks are tools for thinking: explain the useful part, connect it to the problem, test it against experience, note its limits, adapt it where needed. Explain every concept the intended reader may not know.
 
+Keep Rob's reasoning in the foreground. Introduce a writer when their idea helps Rob make a move he couldn't otherwise make as clearly. Stay with it long enough to show what it changes about the example, what Rob questions or where he takes it further. A succession of “X argues”, “Y describes” and “Z agrees” reads like a literature review. If several writers make the same point, usually one will do. Bring them together when the difference between their views matters to the argument.
+
 ## Evidence
 
 Keep evidence, inference, interpretation and opinion distinguishable. For every claim that something happens, give the mechanism: what would have to be happening underneath for us to observe this? Where evidence is mixed, say so; where Rob's conclusion is speculative, keep it speculative. Claim exactly as much as the evidence supports. Citations, quotations and findings come only from sources actually read.
+
+Credit borrowed ideas and quotations. Where a source simply substantiates a fact, link the relevant words and keep the sentence about the finding. Say what a study measured and how far that takes Rob towards his conclusion. A result consistent with a proposed explanation may fit several others too.
 
 ## Personal experience
 
