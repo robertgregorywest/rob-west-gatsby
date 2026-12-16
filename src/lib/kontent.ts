@@ -65,6 +65,12 @@ const kontent = () => (client ??= createClient());
 
 const language = KONTENT_LANGUAGE_CODENAMES.split(',')[0]?.trim() ?? '';
 
+// Sent with every query. Kontent's build hook fires as soon as an item is
+// published, before the Delivery API's cache has the new version, so without
+// this a hook-triggered build fetched, and deployed, the old content. The
+// header makes the API skip its cache and wait for the newest content.
+const headers = { 'X-KC-Wait-For-Loading-New-Content': true } as const;
+
 /** Runs `load` on the first call and hands every caller that promise. */
 const once = <T>(load: () => Promise<T>): (() => Promise<T>) => {
   let result: Promise<T> | undefined;
@@ -93,6 +99,7 @@ const fetchSingle = async <TType extends 'home' | 'philosophy'>(
   const response = await kontent()
     .listContentItems({
       ofContentTypes: [type],
+      headers,
       query: { language, limit: 1 },
     })
     .fetchPage();
@@ -110,6 +117,7 @@ const allArticles = once(async () => {
   const { responses } = await kontent()
     .listContentItems({
       ofContentTypes: ['article'],
+      headers,
       query: {
         language,
         depth: 2,
@@ -152,6 +160,7 @@ export const getSection = oncePerKey(
     const response = await kontent()
       .listContentItems({
         ofContentTypes: ['section'],
+        headers,
         filters: [
           { property: 'system.codename', operator: 'eq', value: codename },
         ],
@@ -174,6 +183,7 @@ export const getTagSummaries = once(async (): Promise<TagSummary[]> => {
   const { responses } = await kontent()
     .listContentItems({
       ofContentTypes: ['tag_summary'],
+      headers,
       query: { language },
     })
     .fetchAllPages();

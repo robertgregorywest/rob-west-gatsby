@@ -21,6 +21,7 @@ vi.mock('astro:env/server', () => {
 });
 
 const requests: URL[] = [];
+const requestHeaders: Headers[] = [];
 
 const respond = (url: URL): unknown => {
   const type = url.searchParams.get('system.type[in]');
@@ -34,15 +35,21 @@ const respond = (url: URL): unknown => {
 };
 
 beforeAll(() => {
-  vi.stubGlobal('fetch', (input: string | URL | Request) => {
-    const url = new URL(input instanceof Request ? input.url : input);
-    requests.push(url);
-    return Promise.resolve(
-      new Response(JSON.stringify(respond(url)), {
-        headers: { 'Content-Type': 'application/json' },
-      })
-    );
-  });
+  vi.stubGlobal(
+    'fetch',
+    (input: string | URL | Request, init?: RequestInit) => {
+      const url = new URL(input instanceof Request ? input.url : input);
+      requests.push(url);
+      requestHeaders.push(
+        new Headers(input instanceof Request ? input.headers : init?.headers)
+      );
+      return Promise.resolve(
+        new Response(JSON.stringify(respond(url)), {
+          headers: { 'Content-Type': 'application/json' },
+        })
+      );
+    }
+  );
 });
 
 afterAll(() => {
@@ -223,5 +230,22 @@ describe('memoisation', () => {
     ]);
     const searches = requests.map((url) => url.search);
     expect(searches).toHaveLength(new Set(searches).size);
+  });
+});
+
+describe('freshness', () => {
+  it('asks the Delivery API to wait for newly published content', async () => {
+    const k = await kontent();
+    await Promise.all([
+      k.getArticles(),
+      k.getHome(),
+      k.getPhilosophy(),
+      k.getSection('about_me'),
+      k.getTagSummaries(),
+    ]);
+    expect(requestHeaders.length).toBeGreaterThan(0);
+    for (const headers of requestHeaders) {
+      expect(headers.get('X-KC-Wait-For-Loading-New-Content')).toBe('true');
+    }
   });
 });
