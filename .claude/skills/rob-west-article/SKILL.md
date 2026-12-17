@@ -14,9 +14,9 @@ Parameters Rob supplies (audience, length, thesis, research, personal context, s
 
 The planning in these steps stays internal; only the output reaches Rob.
 
-1. **Gather.** Read the session and any supplied notes. Sort each item as evidence, Rob's judgement, usable personal experience, open question, or obsolete intermediate position. Done when every item is sorted. Drop obsolete positions unless the change of mind itself teaches the reader something.
+1. **Gather.** Read the article's brief and research in `writing/articles/<slug>/`, if they exist (see the README in `writing/`, a private git repo; `git pull` it first), along with the session and any supplied notes. Facts under **Known** are usable experience, and **Decisions** bind. Sort each item as evidence, Rob's judgement, usable personal experience, open question, or obsolete intermediate position. Done when every item is sorted. Drop obsolete positions unless the change of mind itself teaches the reader something.
 
-2. **Find the article.** Pin down the trigger, central question, thesis (tentative where Rob's is), mechanism and implications. If the material holds several articles, choose the strongest and leave the rest. Done when each of the five fits in one sentence.
+2. **Find the article.** Pin down the trigger, central question, thesis (tentative where Rob's is), mechanism and implications. If the material holds several articles, choose the strongest and leave the rest. Done when each of the five fits in one sentence. A brief's **Believed** and **Shape** sections are the starting point. Where the article departs from them, update the brief and add a dated decision saying why, and tell Rob.
 
 3. **Research.** Verify every claim that is current, quantitative, scientific, historical, technical, attributed to a named researcher or framework, or contested. Prefer primary research, then official documentation, then the framework's original author, then strong secondary analysis. Rob's experience and judgement need no citation; label them as experience or interpretation. Done when each such claim is verified, softened to what the evidence supports, or listed in the editorial note.
 
@@ -35,7 +35,9 @@ The planning in these steps stays internal; only the output reaches Rob.
 
 8. **Output** in the Kontent format at the end of this file.
 
-9. **Create the Kontent draft.** Create the article as an unpublished draft item via the Kontent MCP, following [kontent-article.md](kontent-article.md). Done when the variant exists with every element filled and each component in place; report the item ID and anything Kontent rejected. Skip this step if Rob asked for output only or the MCP is unavailable.
+9. **Create the Kontent draft.** Create the article as an unpublished draft item via the Kontent MCP, following [kontent-article.md](kontent-article.md). Done when the variant exists with every element filled and each component in place; report the item ID and anything Kontent rejected. Then record the item ID in the brief, delete any `draft.md` (Kontent is now the source of truth for the text), and commit and push the writing repo. Skip this step if Rob asked for output only or the MCP is unavailable.
+
+10. **Review.** Invoke the `review-article` skill on the new draft, passing only the item ID and Rob's thesis if he stated one in this session; it reads the brief itself. Leave out any account of what you intended, which would defeat the cold read. Present its report after your own output. Act on the findings only when Rob asks. Skip this step if step 9 was skipped.
 
 ## Reference
 
