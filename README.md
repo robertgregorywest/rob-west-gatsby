@@ -46,8 +46,10 @@ Installing runs the `prepare` script, which copies `.env.template` to `.env` if 
 | `KONTENT_LANGUAGE_CODENAMES` | Comma-separated language codenames. The site uses the first. |
 | `KONTENT_PREVIEW_ENABLED` | `true` to fetch unpublished content from the Preview API. |
 | `KONTENT_PREVIEW_KEY` | Preview API key. Required when preview is enabled; never commit it. |
+| `KONTENT_API_KEY` | Management API key for the Kontent MCP server in `.mcp.json`. Not used by the build; never commit it. |
+| `KONTENT_ENVIRONMENT_ID` | Environment ID for the Kontent MCP server. |
 
-The `KONTENT_PROJECT_ID` in `.env.template` is a placeholder that Kontent returns a 404 for, so set `KONTENT_PROJECT_ID` and `KONTENT_LANGUAGE_CODENAMES` in `.env` to the site's real values before building. Only add the preview variables to preview drafts.
+`.env.template` leaves the IDs and keys empty, so set `KONTENT_PROJECT_ID` in `.env` before building. Only set `KONTENT_PREVIEW_ENABLED` to preview drafts, and the MCP variables to use the Kontent MCP server.
 
 ## Scripts
 
